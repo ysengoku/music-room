@@ -1,0 +1,44 @@
+name: Feature (PM only)
+description: 'For the PM: create an issue from a story in docs/STORIES.md. Use "Bug report" for anything else.'
+title: "[Feature]: "
+labels: ["feature"]
+
+body:
+  - type: input
+    id: story-id
+    attributes:
+      label: Story ID
+      description: Section and ID in docs/STORIES.md
+      placeholder: "Music Track Vote #5"
+    validations:
+      required: true
+  - type: textarea
+    id: story
+    attributes:
+      label: Story
+      placeholder: As a <persona>, I want <goal>, so that <reason>.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: Acceptance criteria
+      description: When is this story done?
+      placeholder: |
+        - [ ] ...
+        - [ ] ...
+    validations:
+      required: true
+  - type: textarea
+    id: tasks
+    attributes:
+      label: Tasks
+      description: Back-end / mobile / database work needed (optional)
+      placeholder: |
+        - [ ] backend: ...
+        - [ ] mobile: ...
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Links, open questions, design, etc.
