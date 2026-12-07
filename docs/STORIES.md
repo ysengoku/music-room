@@ -1,0 +1,92 @@
+# Features & user/technical stories
+
+## User
+
+| ID | Feature | Persona | Story |
+| -- | ------- | ------- | ----- |
+| 1  | Account required on first launch | new user | I want to be asked to create an account when I first open the app, so that I can start using it. |
+| 2  | Signup (email/password) | new user | I want to create an account with my email and a password, so that I can use the app. |
+| 3  | Email verification | user who signed up with email | I want to verify my email address, so that my account is linked to an email I own. |
+| 4  | Login | user | I want to log in with my email and password, so that I can use the app. |
+| 5  | Reset password | user who forgot my password | I want to change my password, so that I can use my account again. |
+| 6  | Social signup (Facebook or Google) | new user | I want to sign up with my Facebook or Google account, so that I don't need a new password. |
+| 7  | Social login | user | I want to log in with my Facebook or Google account, so that I can use the app. |
+| 8  | Link social account | logged-in user | I want to connect my Facebook or Google account to my Music Room one, so that I can also log in with it. |
+| 9  | Profile: public info | logged-in user | I want to set and update my public info, so that all users can see it. |
+| 10 | Profile: friends-only info | logged-in user | I want to set and update info for my friends, so that only my friends can see it. |
+| 11 | Profile: private info | logged-in user | I want to set and update my private info, so that only I can see it. |
+| 12 | Profile: music preferences | logged-in user | I want to set and update my music preferences, so that ... ? |
+
+## Services
+
+### Music Track Vote
+
+| ID | Feature | Persona | Story |
+| -- | ------- | ------- | ----- |
+| 1  | Create an event | logged-in user | I want to create an event, so that people at my party can choose the music together |
+| 2  | Find public events | logged-in user | I want to find public events, so that I can join them and vote |
+| 3  | Private event | event owner | I want to make my event private and invite users, so that only invited users can find it and vote |
+| 4  | Suggest a track | guest | I want to suggest a track, so that it can be played at the event |
+| 5  | Vote for a track | guest | I want to vote for the next track, so that the tracks people like most play earlier |
+| 6  | Track order by votes | guest | I want to see the track order change with the votes, so that I know what plays next |
+| 7  | License: invited users only | event owner | I want only invited users to vote, so that only my guests choose the music |
+| 8  | License: place and time | event owner | I want only users in a specific place at a specific time to vote, so that only people at the event choose the music |
+| 9  | Handle "competition" | guest | I want votes to be counted correctly when several people vote for different tracks or the same track, so that the track order is fair |
+
+### Music Control Delegation
+
+| ID | Feature | Persona | Story |
+| -- | ------- | ------- | ----- |
+| 1  | Give control to friends | logged-in user | I want to give music control to different friends, so that they can control the music |
+| 2  | License per device | logged-in user | I want to set a license for each device linked to my account, so that ... |
+
+### Music Playlist Editor
+
+| ID | Feature | Persona | Story |
+| -- | ------- | ------- | ----- |
+| 1  | Create a playlist | logged-in user | I want to create a playlist, so that I can build it with others |
+| 2  | Edit in real time | playlist editor | I want to add and move tracks and see others' changes in real time, so that we can build the playlist together |
+| 3  | Access public playlists | logged-in user | I want to access public playlists, so that I can join and edit them |
+| 4  | Private playlist | playlist owner | I want to make my playlist private and invite users, so that only invited users can access it |
+| 5  | License: invited users only | playlist owner | I want only invited users to edit my playlist, so that other users cannot change it |
+| 6  | Handle "competition" | playlist editor | I want the playlist to stay correct when several people move different tracks or the same track, so that no changes are lost |
+
+## Platform
+
+| ID | Feature | Persona | Story |
+| -- | ------- | ------- | ----- |
+| 1  | Configurable back-end address | evaluator | I want to set the back-end address in the app, so that I can test the app with my own back-end. |
+
+## Security
+
+| ID | Feature | Persona | Story |
+| -- | ------- | ------- | ----- |
+| 1  | Data access control | logged-in user | I want other users to be unable to access my data, so that my account stays safe. |
+
+## Bonus (we will choose some?)
+
+| ID | Feature | Persona | Story |
+| -- | ------- | ------- | ----- |
+| 1  | Multi-platform support | user | I want to use the service in a web browser on any screen size, so that I can use it without the mobile app. |
+| 2  | IoT (e.g. iBeacon) | user near a public event | I want to automatically get info about the event (how to get there, kind of music), so that I can join it easily. |
+| 3  | Free vs. paid plans | logged-in user | I want to choose and switch between a free plan and a paid plan, so that I can get more features when I need them. |
+| 4  | Offline mode & Offline sync | user without mobile network and user back online | I want to use the app offline, so that I can still use some features. I want my offline changes to sync with the back-end, so that nothing is lost.(Beware, sync mechanisms carry their lot of problems!) |
+
+## Technical stories
+
+| ID | Feature | Persona | Story |
+| -- | ------- | ------- | ----- |
+| 1 | API docs (Swagger) | developer | I want API docs that show methods, inputs and outputs, so that any developer can use the API easily. |
+| 2 | Protections | developer | I want to protect the app against attacks (e.g. brute force, session theft) with rate limiting, password hashing, short-lived tokens, HTTPS and input validation, so that users and their data stay safe. |
+| 3 | Find other risks and explain | developer | I want to list other risks and explain how we protect against them, so that we know our weak points and can explain them. |
+| 4 | Action logs | developer | I want every action in the app to be logged on the back-end with platform, device and app version, so that we can track and debug problems. |
+| 5 | Load test + server specs | developer | I want to measure how many users can use the services at the same time and write the server specs, so that we know and can justify the back-end's limits. |
+| 6 | Test for each layer | developer | I want specific tests for each layer, so that we find bugs early and can change code safely. |
+| 7 | Dependency install (Makefile) | developer | I want a Makefile (or similar) that downloads all dependencies from a fresh clone of the repo, so that anyone can set up the project without committed libraries. |
+
+## Constraint
+
+- API: REST + JSON
+- All features can be used from the mobile app
+- The app is only a “remote control”
+- Show agility, question decisions

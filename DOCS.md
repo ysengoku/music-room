@@ -1,7 +1,9 @@
 # Documents
 
-Links to Music Room documents that are kept outside this repository (HackMD, etc.).
-
 | Document | Link |
 | -------- | ---- |
-| Project kickoff | [HackMD](https://hackmd.io/@ysengoku/HymL11jCGe) |
+| Features & user/technical stories | [docs/STORIES.md](docs/STORIES.md) |
+| Tech stack & architecture | [docs/TECH_STACK.md](docs/TECH_STACK.md) |
+| Available music providers | [docs/MUSIC_RESOURCE.md](docs/MUSIC_RESOURCE.md) |
+| Roles, task flow, team conventions | [CONTRIBUTING.md](CONTRIBUTING.md) |
+| Dev environment setup | [docs/DEV_ENVIRONMENT.md](docs/DEV_ENVIRONMENT.md) |
