@@ -56,38 +56,21 @@
 
 ## Tech Stack
 
-**Languages:**   
-
-<div>   
-  <!-- TBD -->
-  <img src="https://img.shields.io/badge/TypeScript-333333?style=for-the-badge&logo=typescript&logoColor=3178C6" />
-  <img src="https://img.shields.io/badge/Go-333333?style=for-the-badge&logo=go&logoColor=00ADD8" />
-</div>
-<br />
-
 **Mobile:**   
 
 <div>
+  <img src="https://img.shields.io/badge/TypeScript-333333?style=for-the-badge&logo=typescript&logoColor=3178C6" />
   <img src="https://img.shields.io/badge/React_Native-333333?style=for-the-badge&logo=react&logoColor=61DAFB" />
   <img src="https://img.shields.io/badge/Expo-333333?style=for-the-badge&logo=expo&logoColor=FFFFFF" />
-  <img src="https://img.shields.io/badge/Android-333333?style=for-the-badge&logo=android&logoColor=3DDC84" />
 </div>
 <br />
 
 **Backend:**   
 
 <div>
-  <!-- TBD: Go (net/http, Gin, Echo, Chi) or Node.js + TypeScript (Express, Fastify, NestJS, Hono) -->
   <img src="https://img.shields.io/badge/Go-333333?style=for-the-badge&logo=go&logoColor=00ADD8" />
-  <img src="https://img.shields.io/badge/Node.js-333333?style=for-the-badge&logo=nodedotjs&logoColor=339933" />
-</div>
-<br />
-
-**API:**   
-
-<div>
+  <img src="https://img.shields.io/badge/Chi-333333?style=for-the-badge&logo=go&logoColor=00ADD8" />
   <img src="https://img.shields.io/badge/REST_API-333333?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/WebSocket-333333?style=for-the-badge" />
   <img src="https://img.shields.io/badge/Swagger-333333?style=for-the-badge&logo=swagger&logoColor=85EA2D" />
 </div>
 <br />
@@ -102,23 +85,25 @@
 **Music Source:**   
 
 <div>
-  <!-- TBD: Audius or Jamendo -->
-  <img src="https://img.shields.io/badge/Audius-333333?style=for-the-badge&logo=audius&logoColor=CC0FE0" />
-  <img src="https://img.shields.io/badge/Jamendo-333333?style=for-the-badge" />
+  <!-- TODO-->
 </div>
 <br />
 
 **Tools:**   
 <div>
   <img src="https://img.shields.io/badge/GitHub_Actions-333333?style=for-the-badge&logo=github-actions&logoColor=2088FF" />
-  <!-- TBD: linter / formatter, test framework, load-testing tool (Gatling, Tsung or JMeter for WebSocket) -->
+  <img src="https://img.shields.io/badge/golangci--lint-333333?style=for-the-badge&logo=go&logoColor=00ADD8" />
+  <img src="https://img.shields.io/badge/ESLint-333333?style=for-the-badge&logo=eslint&logoColor=4B32C3" />
+  <img src="https://img.shields.io/badge/Prettier-333333?style=for-the-badge&logo=prettier&logoColor=F7B93E" />
+  <img src="https://img.shields.io/badge/pnpm-333333?style=for-the-badge&logo=pnpm&logoColor=F69220" />
+  <!-- TBD: load-testing tool (k6?) -->
 </div>
 <br />
 
 **Infrastructure:**   
 <div>
-  <!-- TBD: reverse proxy (nginx, Caddy or none) -->
-  <!-- <img src="https://img.shields.io/badge/nginx-333333?style=for-the-badge&logo=nginx&logoColor=009639" /> -->
+  <img src="https://img.shields.io/badge/Docker-333333?style=for-the-badge&logo=docker&logoColor=2496ED" />
+  <!-- Reverse proxy: none for now, add Caddy if needed -->
 </div>
 <br />
 
