@@ -5,6 +5,9 @@
 The school machines have Node v12 (`/usr/bin/node`), which is too old for Expo/React Native, and we can't upgrade it without sudo.
 Instead, we install nvm, Node and pnpm in our home directory.
 
+**Rule:**   
+**Use only `pnpm`** in this repo. **Don't run `npm install`**, because it creates a second lockfile.
+
 **Check first**
 
 ```sh
@@ -39,8 +42,6 @@ Everything goes in ~/.nvm, so it stays on your machine until you remove it.
 - **Less disk space**: pnpm keeps one copy of each package in a shared store and links it into every project. React Native project's `node_modules` takes several hundred MB, so this helps when we have several clones or projects.
 
 Expo supports pnpm. If a React Native library has problems with pnpm's strict layout, add `node-linker=hoisted` to `.npmrc`. It gives an npm-style `node_modules` and keeps the other benefits.
-
-Rule: use only `pnpm` in this repo. Don't run `npm install`, because it creates a second lockfile.
 
 ## Android emulator (no Android Studio)
 

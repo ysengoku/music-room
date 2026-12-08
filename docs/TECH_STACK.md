@@ -7,7 +7,7 @@
 | Database     | PostgreSQL | PostgreSQL |
 | Reverse proxy | nginx, Caddy, none | Start with nothing, add Caddy if needed|
 | Auth         | JWT, sessions | Sessions |
-| Social login | [Google SDK or Sign in with Google](https://developer.android.com/identity/sign-in/credential-manager-siwg-implementation), [Facebook SDK](https://developers.facebook.com/docs/android) or [Facebook Login](https://developers.facebook.com/documentation/facebook-login) | Google |
+| Social login | [Google SDK or Sign in with Google](https://developer.android.com/identity/sign-in/credential-manager-siwg-implementation), [Facebook SDK](https://developers.facebook.com/docs/android) or [Facebook Login](https://developers.facebook.com/documentation/facebook-login) | [Google SDK or Sign in with Google](https://developer.android.com/identity/sign-in/credential-manager-siwg-implementation) |
 | API     | REST + JSON, Swagger(Doc) | REST + JSON and Swagger |
 | Real-time    | WebSocket | WebSocket |
 | Music source | Audius, Jamendo (see [MUSIC_RESOURCE.md](MUSIC_RESOURCE.md)) | **TODO** |
