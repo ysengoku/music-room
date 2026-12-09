@@ -13,6 +13,6 @@
 | Music source | Audius, Jamendo (see [MUSIC_RESOURCE.md](MUSIC_RESOURCE.md)) | **TODO** |
 | Logging | Go: log/slog, zap, zerolog / Node.js: pino, winston. Store in files, PostgreSQL, or a log tool | slog |
 | Load-testing tool | AB, Siege, Gatling, Tsung, JMeter (Only Gatling, Tsung and JMeter can test WebSockets.) | k6? |
-| Tests        |   | Native golang testing lib |
+| Tests        |   | Native golang testing lib,  Jest + jest-expo |
 | Linting      |   | golangci-lint |
 | CI           | GitHub Actions | linting + testing |
