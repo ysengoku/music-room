@@ -26,6 +26,8 @@
 | ID | Feature | Persona | Story |
 | -- | ------- | ------- | ----- |
 | 1  | Search music | logged-in user | I want to search tracks from the music source, so that I can suggest them at an event or add them to a playlist. |
+| 2  | Music player | logged-in user | I want to play and pause a track and see what is playing (title, artist, artwork), so that I can listen to the music and know what it is. |
+| 3  | Invite users | event / playlist owner | I want to invite users to my event or playlist, so that they can join it. |
 
 ### Music Track Vote
 
@@ -36,10 +38,12 @@
 | 3  | Private event | event owner | I want to make my event private and invite users, so that only invited users can find it and vote |
 | 4  | Suggest a track | guest | I want to suggest a track, so that it can be played at the event |
 | 5  | Vote for a track | guest | I want to vote for the next track, so that the tracks people like most play earlier |
-| 6  | Track order by votes | guest | I want to see the track order change with the votes, so that I know what plays next |
+| 6  | Track order by votes | guest | I want to see the track order change with the votes, the top track play when the current one ends, and played tracks stay marked as played, so that I know what plays next and what already played |
 | 7  | License: invited users only | event owner | I want only invited users to vote, so that only my guests choose the music |
 | 8  | License: place and time | event owner | I want only users in a specific place at a specific time to vote, so that only people at the event choose the music |
 | 9  | Handle "competition" | guest | I want votes to be counted correctly when several people vote for different tracks or the same track, so that the track order is fair |
+
+再生済みの曲に、もう一度投票できるか：たとえば、もう一度提案されたら、また流せるようにするか。
 
 ### Music Control Delegation
 
@@ -60,6 +64,7 @@ Seems the most complex
 | 4  | Private playlist | playlist owner | I want to make my playlist private and invite users, so that only invited users can access it |
 | 5  | License: invited users only | playlist owner | I want only invited users to edit my playlist, so that other users cannot change it |
 | 6  | Handle "competition" | playlist editor | I want the playlist to stay correct when several people move different tracks or the same track, so that no changes are lost |
+| 7  | Play a playlist | logged-in user | I want to play a playlist I can access, track by track in its order, so that I can listen to it |
 
 ## Platform
 

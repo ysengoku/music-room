@@ -266,7 +266,6 @@ Display
 - [ ] Friend list (link to the list) is shown according to its visibility, like the fields above. Placeholder until User#14 (the list itself is made there).
 - [ ] A hidden field is not shown at all (no empty label).
 - [ ] The profile is read-only: editing is done in Settings.
-- [ ] Playlists and Events hosted / joined: placeholders only for now.
 
 Security
 - [ ] The back end sends only the fields the viewer is allowed to see. Hidden fields are never in the API response.
@@ -291,7 +290,6 @@ mobile
 - [ ] Show: username + avatar with initials, City, Music preferences (only the fields returned by the back end)
 - [ ] Friend list link: placeholder, shown according to its visibility (the list screen comes in User#14)
 - [ ] "Add friend" button on other users' profiles: UI only, no request sent yet (logic in User#14)
-- [ ] Placeholders for later: Playlists, Events hosted / joined (preview + link)
 - [ ] Tests: own profile, other user's profile with hidden fields
 
 ### Notes
@@ -307,11 +305,6 @@ Public
 Private/Friends only/Public
 - City
 - Music preferences
-
-Add contents later (only skelton)
-Readonly (Visibility will be handled in playlist / event screens)
-- Playlist (only preview + link to playlist screen)
-- Events hosted / joined (Track Vote, only preview + link to event screen)
 
 ---
 
@@ -444,5 +437,5 @@ dev data
 
 - Last issue of this epic: depends on the Profile screen and User search (User#13).
 - Endpoint names are proposals.
-- Later, other features use the friend list (invite friends to a private event or playlist, give music control to friends).
+- Later, other features use the friend list (invite friends to a private event or playlist).
 

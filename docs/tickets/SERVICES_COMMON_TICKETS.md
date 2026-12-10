@@ -1,0 +1,174 @@
+## [Feature / Services Common] Music source connection
+
+### Story ID
+
+N/A
+
+### Story
+
+N/A (technical). The back end gets music (search, track info, audio) from an external music source.
+
+### Acceptance criteria
+
+- [ ] The music source is chosen (Audius or Jamendo, see `docs/MUSIC_RESOURCE.md`) and written in `docs/TECH_STACK.md`.
+- [ ] Only the back end talks to the music source API. The app talks only to our back end.
+- [ ] The API key / client ID is read from `.env.dev` / `.env.prod`, never committed.
+- [ ] Errors from the music source (down, timeout, rate limit) give a clear error to the app, never a crash.
+- [ ] How the app gets the audio: TBD (stream URL from the music source given by our back end, or audio relayed by our back end).
+
+### Tasks
+
+backend
+- [ ] Music source client (search, track info, audio URL)
+- [ ] Settings in `.env.example`
+- [ ] Tests (Go `testing`) with a fake music source (no real network calls in tests): success, source error, timeout
+
+### Notes
+
+- First issue of this epic: Search music and Music player depend on it.
+- Check the music source's limits (requests per second / month) and terms of use.
+- Be ready to explain during the evaluation why the app is still a "remote control" of the back end.
+
+---
+
+## [Feature / Services Common] Search music
+
+### Story ID
+
+Services Common#1
+
+### Story
+
+As a logged-in user, I want to search tracks from the music source, so that I can suggest them at an event or add them to a playlist.
+
+### Acceptance criteria
+
+- [ ] A logged-in user can search tracks by text (title, artist).
+- [ ] Each result shows at least title, artist and artwork.
+- [ ] The search goes through our back end, never directly to the music source.
+- [ ] No results → a clear message. Music source error → a clear error message.
+- [ ] Minimum characters and number of results: TBD.
+- [ ] The search can be reused by other screens (suggest a track at an event, add a track to a playlist).
+
+### Tasks
+
+backend
+- [ ] Search tracks through the music source client
+- [ ] Tests: results, no results, music source error, not logged in (401)
+
+mobile
+- [ ] Reusable search field + results list
+- [ ] Tests: results, no results, error
+
+### Notes
+
+- Depends on Music source connection.
+- Where it is used is done in each service (Track Vote#4, Playlist Editor#2).
+
+---
+
+## [Feature / Services Common] Music player
+
+### Story ID
+
+Services Common#2
+
+### Story
+
+As a logged-in user, I want to play and pause a track and see what is playing (title, artist, artwork), so that I can listen to the music and know what it is.
+
+### Acceptance criteria
+
+- [ ] The user can play and pause a track.
+- [ ] The player shows title, artist and artwork of the current track.
+- [ ] Only one track plays at a time.
+- [ ] The player tells the screen when a track ends, so each service can play the next one (Track Vote#6, Playlist Editor#7).
+- [ ] A track that cannot be played → a clear error message.
+- [ ] Progress bar / seek, background play: TBD.
+
+### Tasks
+
+mobile
+- [ ] Choose a playback library and write it in `docs/TECH_STACK.md`
+- [ ] Reusable player (play, pause, current track info, end of track)
+- [ ] Tests: play / pause, end of track, error
+
+### Notes
+
+- Depends on Music source connection (audio) and Search music (to get a track to play).
+- What plays next is decided by each service, not by the player.
+
+---
+
+## [Feature / Services Common] WebSocket connection
+
+### Story ID
+
+N/A
+
+### Story
+
+N/A (technical). Real-time base for both services: the back end can push updates to the app.
+
+### Acceptance criteria
+
+- [ ] The app connects with its session token. No token, invalid or expired token → refused.
+- [ ] When the session ends (logout, expiry), the connection is closed.
+- [ ] The back end can send a message to the users of one group (e.g. one event or one playlist).
+- [ ] Dead connections are detected and cleaned up.
+- [ ] The app reconnects after a network loss.
+- [ ] Connections and disconnections are logged.
+
+### Tasks
+
+backend
+- [ ] Choose a WebSocket library and write it in `docs/TECH_STACK.md`
+- [ ] Connection with session auth, groups, send to a group
+- [ ] Tests: connect with a valid token, refused without / with a bad token, message received by the group only
+
+mobile
+- [ ] Connection with the session token, reconnect
+- [ ] Tests: connect, reconnect
+
+### Notes
+
+- Not used by the other issues of this epic: check it with a test client until the first real-time service issue (Track Vote#6, Playlist Editor#2).
+- WSS (secure) is in the HTTPS and WSS setup issue.
+
+---
+
+Not in Common Epic
+
+## [Feature / Services] Invite users
+
+### Story ID
+
+Services Common#3
+
+### Story
+
+As an event / playlist owner, I want to invite users to my event or playlist, so that they can join it.
+
+### Acceptance criteria
+
+- [ ] Only the owner can invite users.
+- [ ] The owner chooses users from their friends or with user search.
+- [ ] The owner cannot invite themselves or a user already invited.
+- [ ] Invited users can find and access the private event / playlist.
+- [ ] Users who are not invited cannot access a private event / playlist.
+- [ ] Accept / decline an invitation, remove an invitation: TBD.
+
+### Tasks
+
+backend
+- [ ] Invitations for events and playlists
+- [ ] Tests: invite, owner only, already invited, access with / without invitation
+
+mobile
+- [ ] User picker (friends / search) on the event and playlist screens
+- [ ] Tests: invite flow, errors
+
+### Notes
+
+- Depends on Track Vote#1 and Playlist Editor#1 (events and playlists exist) and User#13, User#14 (user search, friends).
+- Base for invites, reused by Track Vote#3 and Playlist Editor#4 (they come after this issue).
