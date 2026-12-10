@@ -14,13 +14,18 @@
 | 8  | Link social account | logged-in user | I want to connect my Google account to my Music Room one, so that I can also log in with it. |
 | 9  | Change email | logged-in user | I want to change my email address and verify the new one, so that my account stays linked to an email I own. |
 | 10 | Change password | logged-in user | I want to change my password, so that I can keep my account safe. |
-| 11 | Friends | logged-in user | I want to send friend requests to other users and accept or decline the requests I receive, so that I can choose who my friends are. |
-| 12 | Profile: public info | logged-in user | I want to set and update my public info, so that all users can see it. |
-| 13 | Profile: friends-only info | logged-in user | I want to set and update info for my friends, so that only my friends can see it. |
-| 14 | Profile: private info | logged-in user | I want to set and update my private info, so that only I can see it. |
-| 15 | Profile: music preferences | logged-in user | I want to set and update my music preferences, so that ... ? |
+| 11 | Profile: info & visibility | logged-in user | I want to set and update my profile info and choose who can see each item (everyone, friends only, only me), so that only the users I allow can see it. |
+| 12 | Profile: music preferences | logged-in user | I want to set and update my music preferences, so that I can find people with the same music taste. |
+| 13 | Search users | logged-in user | I want to search other users by username, so that I can see their profile and send them a friend request. |
+| 14 | Friends | logged-in user | I want to send friend requests to other users, accept or decline the requests I receive, and remove friends, so that I can choose who my friends are. |
 
-## Services
+## Services (Choose 2)
+
+### Common (used by every service)
+
+| ID | Feature | Persona | Story |
+| -- | ------- | ------- | ----- |
+| 1  | Search music | logged-in user | I want to search tracks from the music source, so that I can suggest them at an event or add them to a playlist. |
 
 ### Music Track Vote
 
@@ -37,6 +42,8 @@
 | 9  | Handle "competition" | guest | I want votes to be counted correctly when several people vote for different tracks or the same track, so that the track order is fair |
 
 ### Music Control Delegation
+
+Seems the most complex
 
 | ID | Feature | Persona | Story |
 | -- | ------- | ------- | ----- |
