@@ -4,9 +4,14 @@
 - Short description
 - nav buttons: login, sign up, continue with google 
 
-## Home
+## Main navigation (after login)
 
-## Auth
+- Bottom tabs: Events, Playlists, (others TBD: Friends, Profile...)
+- Landing tab: Events.
+- Each tab is a list screen (filters, sort, infinite scroll).
+- Web (Bonus#1): same structure. Wide screens: sidebar or top bar instead of bottom tabs (TBD).
+
+## User
 
 ### Signup
 
@@ -37,7 +42,7 @@ Email input.
 
 First Google signup only.
 
-## Settings
+### Settings
 
 Fields:
 - email:
@@ -53,7 +58,7 @@ Fields:
 
 - Google-only users: email and password are deactivated
 
-## Profile
+### Profile
 
 Own profile and other users' profiles. On other users' profiles, fields hidden by their visibility settings are not shown.
 
@@ -67,10 +72,22 @@ Fields:
 A Friend Button according to the relation (other users' profiles only):
 - Add friend / Request sent / Accept request / Remove friend
 
-## Friends
+### Friends
 
 - 3 lists: received requests, sent requests, friends
 - Includes user search.
+
+## Music
+
+### Music Player
+
+### Playlist
+
+### Playlist settings
+
+
+### Event
+https://www.songvote.club/
 
 ## Server settings
 

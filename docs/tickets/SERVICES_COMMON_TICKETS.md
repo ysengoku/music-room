@@ -115,6 +115,8 @@ N/A (technical). Real-time base for both services: the back end can push updates
 - [ ] The app connects with its session token. No token, invalid or expired token → refused.
 - [ ] When the session ends (logout, expiry), the connection is closed.
 - [ ] The back end can send a message to the users of one group (e.g. one event or one playlist).
+- [ ] The app joins a group when it opens an event / playlist, and leaves it when it closes it.
+- [ ] Joining is refused if the user cannot access the event / playlist (e.g. private and not invited). The access check itself comes from each service.
 - [ ] Dead connections are detected and cleaned up.
 - [ ] The app reconnects after a network loss.
 - [ ] Connections and disconnections are logged.
@@ -132,7 +134,7 @@ mobile
 
 ### Notes
 
-- Not used by the other issues of this epic: check it with a test client until the first real-time service issue (Track Vote#6, Playlist Editor#2).
+- Not used by the other issues of this epic: check it with a test client until the first real-time service issue (Track Vote#6, Playlist Editor#5).
 - WSS (secure) is in the HTTPS and WSS setup issue.
 
 ---
@@ -171,4 +173,4 @@ mobile
 ### Notes
 
 - Depends on Track Vote#1 and Playlist Editor#1 (events and playlists exist) and User#13, User#14 (user search, friends).
-- Base for invites, reused by Track Vote#3 and Playlist Editor#4 (they come after this issue).
+- Base for invites, reused by Track Vote#3 and Playlist Editor#3 (they come after this issue).
