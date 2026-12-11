@@ -10,8 +10,8 @@ Table email_verifications [headercolor: #175e7a] {
 	attempts integer [ not null, default: 0 ]
 	pending_email varchar(255)
 	expires_at timestamptz [ not null ]
-	created_at timestamptz [ not null, default: `CURRENT_TIMESTAMP` ]
-	user_id uuid [ not null ]
+	created_at timestamptz [ not null, default: `CURRENT_TIMESTAMP`]
+	user_id uuid [ not null, unique ]
 }
 
 Table password_reset [headercolor: #175e7a] {
@@ -20,7 +20,7 @@ Table password_reset [headercolor: #175e7a] {
 	attempts integer [ not null, default: 0 ]
 	expires_at timestamptz [ not null ]
 	created_at timestamptz [ not null, default: `CURRENT_TIMESTAMP` ]
-	user_id uuid [ not null ]
+	user_id uuid [ not null, unique ]
 }
 
 Table sessions [headercolor: #175e7a] {
@@ -45,9 +45,9 @@ Table user_profiles [headercolor: #175e7a] {
 	id bigserial [ pk, not null ]
 	city varchar(255)
 	city_visibility visibility [ not null, default: 'friends' ]
-	music_genre_visibility visibility [ not null, default: 'private' ]
+	music_genre_visibility visibility [ not null, default: 'private']
 	friend_list_visibility visibility [ not null, default: 'friends' ]
-	user_id uuid [ not null ]
+	user_id uuid [ not null, unique ]
 }
 
 Table friends [headercolor: #175e7a] {
@@ -67,40 +67,36 @@ Table music_genres [headercolor: #175e7a] {
 }
 
 Table user_music_genres [headercolor: #175e7a] {
-	user_id uuid [ not null ]
-	music_genre_id integer [ not null ]
-
-	indexes {
-		(user_id, music_genre_id) [ pk ]
-	}
+	user_id uuid [ pk, not null ]
+	music_genre_id integer [ pk, not null ]
 }
 
 Ref fk_password_reset_users_id_users {
-	password_reset.user_id > users.id [ delete: no action, update: no action ]
+	password_reset.user_id > users.id [ delete: cascade, update: no action ]
 }
 
 Ref fk_email_verifications_users_id_users {
-	email_verifications.user_id > users.id [ delete: no action, update: no action ]
+	email_verifications.user_id > users.id [ delete: cascade, update: no action ]
 }
 
 Ref fk_sessions_users_id_users {
-	sessions.user_id > users.id [ delete: no action, update: no action ]
+	sessions.user_id > users.id [ delete: cascade, update: no action ]
 }
 
 Ref fk_user_profiles_user_id_users {
-	user_profiles.user_id - users.id [ delete: no action, update: no action ]
+	user_profiles.user_id - users.id [ delete: cascade, update: no action ]
 }
 
 Ref fk_friends_sender_id_users {
-	friends.sender_id > users.id [ delete: no action, update: no action ]
+	friends.sender_id > users.id [ delete: cascade, update: no action ]
 }
 
 Ref fk_friends_receiver_id_users {
-	friends.receiver_id > users.id [ delete: no action, update: no action ]
+	friends.receiver_id > users.id [ delete: cascade, update: no action ]
 }
 
 Ref fk_user_music_genres_user_id_users {
-	user_music_genres.user_id > users.id [ delete: no action, update: no action ]
+	user_music_genres.user_id > users.id [ delete: cascade, update: no action ]
 }
 
 Ref fk_user_music_genres_music_genre_id_music_genres {
