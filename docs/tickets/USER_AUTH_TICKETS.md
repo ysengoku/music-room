@@ -1,6 +1,4 @@
-# User tickets (draft)
-
-Proposed tickets for the **User** section of [STORIES.md](STORIES.md), in the Feature issue template format (Story / Acceptance criteria / Tasks / Notes).
+# User auth tickets
 
 We go step by step. **Step 1: email/password auth with email verification**, in the order of STORIES.md: Signup → Email verification → Login.
 
@@ -11,11 +9,11 @@ We go step by step. **Step 1: email/password auth with email verification**, in 
 | How the session is sent | Opaque token in the `Authorization: Bearer <token>` header. The DB stores only a hash of the token. |
 | After signup | Show a message asking the user to check their email (no automatic login). |
 | Email verification | Its own ticket (B), done before Login. Verification by code typed in the app (same for password reset). A new request replaces the old code. |
-| Unverified email | The user cannot log in until the email is verified. |
+| Unverified email | The user cannot log in until the email is verified. Trying to log in leads to the code input screen (with resend). |
 
 ---
 
-## A. Signup (STORIES #2)
+## [Feature / User auth Step1]: Signup
 
 ### Story ID
 
@@ -29,21 +27,21 @@ As a new user, I want to create an account with my email and a password, so that
 
 - [ ] Signup takes email, password and username.
 - [ ] Email must be valid and unique (case-insensitive).
+- [ ] The email is converted to lowercase before it is saved.
 - Username:
     - [ ] Unique (case-insensitive: TBD).
     - [ ] Length: TBD (max 50, the DB limit).
     - [ ] Allowed characters: TBD (e.g. letters, numbers, `_`, `-`, `.`).
 - Password strength: 
     - [ ] 16–64 characters, no character-type rules.
+    - [ ] The password must not contain the username or the email (case-insensitive).
     - [ ] Check on the back end with [zxcvbn](https://github.com/trustelem/zxcvbn) (score ≥ 3), using email and username as user inputs.
-- [ ] Errors are clear ("email already used", "username already used", "password too short", etc.).
+    - [ ] While typing, the app checks the password with zxcvbn too and shows the strength and why it is weak (warning / suggestions). The back end check stays the final one.
+- [ ] Errors are clear ("email already used", "password too short", etc.).
 - [ ] The user is created with `email_verified_at = NULL` (not verified).
 - [ ] After signup, the app shows a message asking the user to check their email.
 
 ### Tasks
-
-db:
-- [ ] `users` table as in [er-diagram.dbml](er-diagram.dbml)
 
 backend:
 - [ ] `POST /auth/signup` (input validation, password hashing with argon2id or bcrypt)
@@ -52,6 +50,7 @@ backend:
   - Password is stored hashed, never in plain text
   - Invalid email format → error
   - Email already used, also with different case (`Foo@x.com` / `foo@x.com`) → error
+  - Signup with `Foo@x.com` → saved as `foo@x.com`
   - Username already used → error
   - Username too short / too long / with characters not allowed → error
   - Missing field (email, password or username) → error
@@ -61,12 +60,16 @@ backend:
  
 mobile: 
 - [ ] Signup screen with form validation
+- [ ] Password strength feedback while typing, with a JS zxcvbn library (proposal: [zxcvbn-ts](https://github.com/zxcvbn-ts/zxcvbn)). Scores can differ a little from the Go version: if the back end still rejects, show its error.
 - [ ] Tests for the form validation
 
+### Notes
+
+- Emails are always lowercase in the DB. Login, password reset and resend also convert the typed email to lowercase before searching.
 
 ---
 
-## B. Email verification (STORIES #3)
+## [Feature / User auth Step2]: Email verification
 
 ### Story ID
 
@@ -81,6 +84,7 @@ As a user who signed up with email, I want to verify my email address, so that m
 2. The user gets an email with a code
 3. The user types the code in the app → email verified → Login screen
 4. If the code didn't arrive or expired → "Resend" → a new email with a new code
+5. If the user leaves before verifying → next login with the unverified email → back to the "Check your email" screen (see #15 )
 
 ### Acceptance criteria
 
@@ -111,9 +115,6 @@ Email
 
 ### Tasks
 
-db
-- [ ] `email_verifications` table as in [er-diagram.dbml](er-diagram.dbml)
-
 backend
 - [ ] Mailer with Go standard library `net/smtp`, settings from `.env.dev` / `.env.prod`:
       `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM`
@@ -136,10 +137,11 @@ mobile
 ### Notes
 
 - Depends on #13 
+- The code input screen and code logic are reused for email change (User#9).
 
 ---
 
-## C. Login / Logout / Stay logged in (STORIES #4 + #1)
+## [Feature / User auth Step 3]: Login / Logout / Stay logged in
 
 ### Story ID
 
@@ -152,29 +154,31 @@ As a user, I want to log in with my email and password and stay logged in, so th
 ### Acceptance criteria
 
 - [ ] A correct email and password create a session and open Home.
-- [ ] A wrong email or wrong password gives the same generic error.
-- [ ] A user with an unverified email cannot log in and is told to verify the email.
+- [ ] A wrong email or wrong password gives the same generic error (e.g. email or password is incorrect).
+- [ ] A user with an unverified email (correct password) cannot log in and goes to the "Check your email" screen (code input + resend, see #14 ).
 - [ ] When the app restarts with a valid session, it opens Home directly.
 - [ ] Without a valid session, the app shows Welcome (Sign up / Log in) and no other screen can be used.
 - [ ] If an API call returns 401, the stored token is deleted and the app goes back to Welcome.
 - [ ] Logout deletes the session on the server and the token on the device.
-- Session expiry:
-    - [ ] A session expires after a set time (TBD, e.g. 30 days), stored in `sessions.expires_at`.
-    - [ ] Expiry is renewed when the session is used (sliding expiry): TBD.
-    - [ ] An expired session is rejected (401) and the user must log in again.
+- [ ] Session expiry:
+    - A session expires after a set time (TBD, e.g. 30 days), stored in `sessions.expires_at`.
+    - Expiry is renewed when the session is used (sliding expiry): TBD.
+    - An expired session is rejected (401) and the user must log in again.
 
 ### Tasks
 
-- [ ] db: `sessions` table as in [er-diagram.dbml](er-diagram.dbml)
-- [ ] backend: `POST /auth/login` (returns the token), `POST /auth/logout`, `GET /me`
-- [ ] backend: auth middleware (reads `Authorization: Bearer`, attaches the user, returns 401 otherwise)
-- [ ] backend: tests (Go `testing`)
+backend
+- [ ] `POST /auth/login` (returns the token), `POST /auth/logout`, `GET /me`
+- [ ] auth middleware (reads `Authorization: Bearer`, attaches the user, returns 401 otherwise)
+- [ ] tests (Go `testing`)
   - Login: success, wrong credentials, unverified email
   - Session: token stored hashed, expired session rejected
   - Middleware: valid / missing / invalid / expired token
   - Logout: session deleted, token no longer works
-- [ ] mobile: Welcome and Login screens
-- [ ] mobile: store the token in `expo-secure-store`; send it in the `Authorization` header; check `GET /me` at startup; handle 401
+
+mobile
+- [ ] Welcome and Login screens
+- [ ] store the token in `expo-secure-store`; send it in the `Authorization` header; check `GET /me` at startup; handle 401
 
 ### Notes
 
@@ -183,7 +187,7 @@ As a user, I want to log in with my email and password and stay logged in, so th
 
 ---
 
-## D. Reset password (STORIES #5)
+## [Feature / User auth Step 4]: Reset password
 
 ### Story ID
 
@@ -222,11 +226,8 @@ Reset
 
 ### Tasks
 
-db
-- [ ] `password_reset` table as in [er-diagram.dbml](er-diagram.dbml)
-
 backend
-- [ ] Reuse the mailer and the code generation/hashing from #14
+- [ ] Reuse the mailer and the code generation/hashing from #14 
 - [ ] `POST /auth/password/forgot` (body: email)
 - [ ] `POST /auth/password/reset` (body: email + code + new password)
 - [ ] Reuse the password validation from #13 
@@ -253,7 +254,7 @@ mobile
 
 ---
 
-## E. Signup & login with Google (STORIES #6 + #7)
+## [Feature / User auth Step5]: Signup & login with Google
 
 ### Story ID
 
@@ -293,15 +294,12 @@ Back end
 
 ### Tasks
 
-db
-- [ ] `users.google_id` as in [er-diagram.dbml](er-diagram.dbml) (no change expected)
-
 mobile
 - [ ] Google sign-in in the app (method TBD: Google SDK or browser OAuth, see Notes)
 - [ ] "Continue with Google" button on Welcome
 - [ ] "Choose a username" screen
 - [ ] Store the session token like #15 
-- [ ] Tests (test tool set up in the project setup epic): button flow, username screen, cancel case
+- [ ] Tests: button flow, username screen, cancel case
 
 backend
 - [ ] `POST /auth/google` (body: ID token) → session token, or "username needed"
@@ -330,21 +328,10 @@ infra
 Web (Bonus: multi-platform): the back end works the same for every platform (it only checks the ID token; add the web OAuth client ID to the accepted audiences). Only getting the token in the app differs:
   - The native Google SDK may not support web (check its docs). If we use it, add a web-only version of the Google button (`GoogleButton.web.tsx`) with Google Identity Services or `expo-auth-session`. Both send the ID token to the same `POST /auth/google`.
   - `expo-auth-session` alone works on Android and web with one code, but opens a browser on Android too and is not a Google SDK integration.
+
 ---
 
 ## Later steps (not now)
 
 - Back-end address setting on the Welcome screen (Platform #1)
-- Device/app-version headers for action logs (Tech #4)
 - Rate limiting on login (Tech #2)
-- User settings & profile epic (User #8–#15): link Google account (#8), change email (#9), change password (#10), friends (#11), profile info (#12–#14), music preferences (#15)
-
-5. 未認証のユーザーがコード入力画面に戻る方法がありません。 登録したあとアプリを閉じると、C で「メールを確認してください」と言われるだけで、コードを入力したり再送したりする画面に行けません。C か B に「未認証でログインしようとしたら、コード入力画面（再送あり）に進む」が必要だと思います。
-
-決めたことと合っていないもの
-8. A のテスト「パスワードにメールアドレスやユーザー名が含まれていたらエラー」（54）：前に話したとおり、zxcvbn はスコアを下げるだけなので、このテストは失敗する可能性があります。確実にエラーにするなら、受け入れ条件に別のルールとして追加する必要があります。
-
-er-diagram.dbml
-12. email の一意制約が大文字小文字を区別します：A では「case-insensitive」としていますが、unique だけだと Foo@x.com と foo@x.com を別々に登録できてしまいます。マイグレーションで lower(email) の一意インデックスにするか、保存する前に小文字に変換する必要があります。
-13. 外部キーが delete: no action：このままだと、セッションやコードが残っているユーザーは削除できません。意図したものなら問題ありません。
-14. **「新しいリクエストで古いコードを置き換える」**と決めましたが、email_verifications と password_reset の user_id に unique がありません。消してから追加する、という処理で実現するなら、このままでも大丈夫です。

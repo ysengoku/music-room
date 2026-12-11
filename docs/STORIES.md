@@ -85,13 +85,13 @@ Seems the most complex
 
 | ID | Feature | Persona | Story |
 | -- | ------- | ------- | ----- |
-| ✅ 1 | API docs (Swagger) | developer | I want API docs that show methods, inputs and outputs, so that any developer can use the API easily. |
-| ✅ 2 | Protections | developer | I want to protect the app against attacks (e.g. brute force, session theft) with rate limiting, password hashing, short-lived tokens, HTTPS and input validation, so that users and their data stay safe. |
-| ✅ 3 | Find other risks and explain | developer | I want to list other risks and explain how we protect against them, so that we know our weak points and can explain them. |
-| ✅ 4 | Action logs | developer | I want every action in the app to be logged on the back-end with platform, device and app version, so that we can track and debug problems. |
-| ✅ 5 | Load test + server specs | developer | I want to measure how many users can use the services at the same time and write the server specs, so that we know and can justify the back-end's limits. |
-| ✅ 6 | Test for each layer | developer | I want specific tests for each layer, so that we find bugs early and can change code safely. |
-| ✅ 7 | Dependency install (Makefile) | developer | I want a Makefile (or similar) that downloads all dependencies from a fresh clone of the repo, so that anyone can set up the project without committed libraries. |
+| 1 | API docs (Swagger) | developer | I want API docs that show methods, inputs and outputs, so that any developer can use the API easily. |
+| 2 | Protections | developer | I want to protect the app against attacks (e.g. brute force, session theft) with rate limiting, password hashing, short-lived tokens, HTTPS and input validation, so that users and their data stay safe. |
+| 3 | Find other risks and explain | developer | I want to list other risks and explain how we protect against them, so that we know our weak points and can explain them. |
+| 4 | Action logs | developer | I want every action in the app to be logged on the back-end with platform, device and app version, so that we can track and debug problems. |
+| 5 | Load test + server specs | developer | I want to measure how many users can use the services at the same time and write the server specs, so that we know and can justify the back-end's limits. |
+| 6 | Test for each layer | developer | I want specific tests for each layer, so that we find bugs early and can change code safely. |
+| 7 | Dependency install (Makefile) | developer | I want a Makefile (or similar) that downloads all dependencies from a fresh clone of the repo, so that anyone can set up the project without committed libraries. |
 
 ## Constraint
 

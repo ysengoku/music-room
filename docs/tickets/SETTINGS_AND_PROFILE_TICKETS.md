@@ -92,12 +92,22 @@ User#9
 
 As a logged-in user, I want to change my email address and verify the new one, so that my account stays linked to an email I own.
 
+**User flow**
+1. Settings → Email → the user enters a new email → a code is sent to the new email → redirect to code screen (same code input screen as #14)
+2. The user types the code → email changed → back to Settings with a success message
+3. If the code didn't arrive or expired → "Resend"
+4. If the user leaves before verifying → the Email section of Settings shows the pending email → code input and resend from there, or enter another email to replace it
+5. Until verification, the user still logs in with the current email
+
 ### Acceptance criteria
 
 - [ ] The user enters a new email address.
 - [ ] The new email must be valid, unique (case-insensitive) and different from the current one.
+- [ ] The new email is converted to lowercase before it is saved (same as Signup).
 - [ ] A verification code is sent to the new email. Same code rules as #14 (expiry, max attempts, resend).
 - [ ] The email changes only after the code is verified. Until then, the current email stays and still works for login.
+- [ ] If the user leaves before verifying, the Email section of Settings still shows the pending email, with code input and resend. The user can also enter another email: it replaces the pending email and the old code.
+- [ ] When the code expires, the pending email is no longer shown (checked when reading `expires_at`, no background job).
 - [ ] After the change, the user logs in with the new email.
 - [ ] Users without an email (Google only) cannot use this feature: it is deactivated for them.
 
