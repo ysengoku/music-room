@@ -231,7 +231,7 @@ As a logged-in user, I want to set and update my music preferences, so that I ca
 
 - [ ] In Settings, the user can choose one or more genres from the genre list, and change them later.
 - [ ] Only genres from the list are accepted.
-- [ ] The user can choose the visibility of their music preferences (Private / Friends only / Public). Default: Private.
+- [ ] The user can choose the visibility of their music preferences (Private / Friends only / Public). Default: Public.
 - [ ] A user can only change their own music preferences.
 - [ ] The saved preferences and visibility are kept after restarting the app.
 
@@ -344,11 +344,13 @@ As a logged-in user, I want to search other users by username, so that I can see
 - [ ] No result → clear "No user found" message.
 - [ ] Results include every registered user, whether they are online or not.
 - [ ] The person who searches must be logged in (401 otherwise).
+- [ ] Filter by city (partial match, case-insensitive) and/or by music genres. Filters can be used with or without a username.
+- [ ] Only city and preferences the searcher is allowed to see are used: **Public** values, and **Friends only** values when the searcher is a friend. Other users are not found by that filter.
 
 ### Tasks
 
 backend
-- [ ] `GET /users?search=<query>` → list of users (ID + username only)
+- [ ] `GET /users?search=&city=&genres=` → list of users (ID + username only)
 - [ ] Case-insensitive search on `username`, with an index so it stays fast
 - [ ] Tests (Go `testing`)
   - Match: exact, partial, different case
@@ -356,6 +358,7 @@ backend
   - Query too short → error or empty list (TBD)
   - Limit on the number of results
   - Searcher not logged in → 401; offline users are found
+  - Filter by city / genres: public value matched; friends-only value matched by a friend, not by a non-friend; private value never matched (create friendships directly in the DB)
 
 mobile
 - [ ] Create the Friends screen with the search form + results list (friend list and requests are added in User#14)
@@ -366,7 +369,6 @@ mobile
 
 - Depends on the Profile screen (tap a result → open the profile).
 - Comes before Friend system (User#14): users find each other with this search, then send a friend request from the profile.
-- Searching by music preferences (User#12) can be added later.
 - Endpoint name is a proposal.
 
 ---

@@ -85,13 +85,15 @@ As a logged-in user, I want to play and pause a track and see what is playing (t
 - [ ] The player tells the screen when a track ends, so each service can play the next one (Track Vote#6, Playlist Editor#7).
 - [ ] A track that cannot be played → a clear error message.
 - [ ] Progress bar / seek, background play: TBD.
+- [ ] Player actions (play, pause, error) are logged on the back-end (Tech#4), because they don't call the API.
 
 ### Tasks
 
 mobile
 - [ ] Choose a playback library and write it in `docs/TECH_STACK.md`
 - [ ] Reusable player (play, pause, current track info, end of track)
-- [ ] Tests: play / pause, end of track, error
+- [ ] Send player actions with the action log helper (`POST /logs`, from the logging base issue)
+- [ ] Tests: play / pause, end of track, error, action log sent
 
 ### Notes
 
@@ -119,17 +121,18 @@ N/A (technical). Real-time base for both services: the back end can push updates
 - [ ] Joining is refused if the user cannot access the event / playlist (e.g. private and not invited). The access check itself comes from each service.
 - [ ] Dead connections are detected and cleaned up.
 - [ ] The app reconnects after a network loss.
-- [ ] Connections and disconnections are logged.
+- [ ] Connections, disconnections and messages from the app are logged, with platform / device / app version (Tech#4).
 
 ### Tasks
 
 backend
 - [ ] Choose a WebSocket library and write it in `docs/TECH_STACK.md`
 - [ ] Connection with session auth, groups, send to a group
+- [ ] Read platform / device / app version at connection, add them to every log of this connection
 - [ ] Tests: connect with a valid token, refused without / with a bad token, message received by the group only
 
 mobile
-- [ ] Connection with the session token, reconnect
+- [ ] Connection with the session token and platform / device / app version, reconnect
 - [ ] Tests: connect, reconnect
 
 ### Notes
