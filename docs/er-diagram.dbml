@@ -62,7 +62,7 @@ Table user_profiles [headercolor: #175e7a] {
 	id bigserial [ pk, not null ]
 	city varchar(255)
 	city_visibility visibility [ not null, default: 'friends' ]
-	music_genre_visibility visibility [ not null, default: 'private' ]
+	music_genre_visibility visibility [ not null, default: 'public' ]
 	friend_list_visibility visibility [ not null, default: 'friends' ]
 	user_id uuid [ not null, unique ]
 }
@@ -141,12 +141,14 @@ Table playlist_invitations [headercolor: #175e7a] {
 	playlist_id uuid [ pk, not null ]
 	user_id uuid [ pk, not null ]
 	created_at timestamptz [ not null, default: `CURRENT_TIMESTAMP` ]
+	seen_at timestamptz [ null, note: 'NULL until the invited user opens the playlist (notification badge)' ]
 }
 
 Table event_invitations [headercolor: #175e7a] {
 	event_id uuid [ pk, not null ]
 	user_id uuid [ pk, not null ]
 	created_at timestamptz [ not null, default: `CURRENT_TIMESTAMP` ]
+	seen_at timestamptz [ null, note: 'NULL until the invited user opens the event (notification badge)' ]
 }
 
 Ref fk_password_reset_users_id_users {
