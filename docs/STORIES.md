@@ -8,32 +8,42 @@
 | 2  | Signup (email/password) | new user | I want to create an account with my email and a password, so that I can use the app. |
 | 3  | Email verification | user who signed up with email | I want to verify my email address, so that my account is linked to an email I own. |
 | 4  | Login | user | I want to log in with my email and password, so that I can use the app. |
-| 5  | Reset password | user who forgot my password | I want to change my password, so that I can use my account again. |
-| 6  | Social signup (Facebook or Google) | new user | I want to sign up with my Facebook or Google account, so that I don't need a new password. |
-| 7  | Social login | user | I want to log in with my Facebook or Google account, so that I can use the app. |
-| 8  | Link social account | logged-in user | I want to connect my Facebook or Google account to my Music Room one, so that I can also log in with it. |
-| 9  | Profile: public info | logged-in user | I want to set and update my public info, so that all users can see it. |
-| 10 | Profile: friends-only info | logged-in user | I want to set and update info for my friends, so that only my friends can see it. |
-| 11 | Profile: private info | logged-in user | I want to set and update my private info, so that only I can see it. |
-| 12 | Profile: music preferences | logged-in user | I want to set and update my music preferences, so that ... ? |
+| 5  | Reset password | user who forgot my password | I want to set a new password, so that I can use my account again. |
+| 6  | Social signup (Google) | new user | I want to sign up with Google account, so that I don't need a new password. |
+| 7  | Social login | user | I want to log in with my Google account, so that I can use the app. |
+| 8  | Link social account | logged-in user | I want to connect my Google account to my Music Room one, so that I can also log in with it. |
+| 9  | Change email | logged-in user | I want to change my email address and verify the new one, so that my account stays linked to an email I own. |
+| 10 | Change password | logged-in user | I want to change my password, so that I can keep my account safe. |
+| 11 | Profile: info & visibility | logged-in user | I want to set and update my profile info and choose who can see each item (everyone, friends only, only me), so that only the users I allow can see it. |
+| 12 | Profile: music preferences | logged-in user | I want to set and update my music preferences, so that I can find people with the same music taste. |
+| 13 | Search users | logged-in user | I want to search other users by username, so that I can see their profile and send them a friend request. |
+| 14 | Friends | logged-in user | I want to send friend requests to other users, accept or decline the requests I receive, and remove friends, so that I can choose who my friends are. |
 
-## Services
+## Services (Choose 2)
+
+### Common (used by every service)
+
+| ID | Feature | Persona | Story |
+| -- | ------- | ------- | ----- |
+| 1  | Search music | logged-in user | I want to search tracks from the music source, so that I can suggest them at an event or add them to a playlist. |
+| 2  | Music player | logged-in user | I want to play and pause a track and see what is playing (title, artist, artwork), so that I can listen to the music and know what it is. |
+| 3  | Invite users | event / playlist owner | I want to invite users to my event or playlist, so that they can join it. |
 
 ### Music Track Vote
 
 | ID | Feature | Persona | Story |
 | -- | ------- | ------- | ----- |
 | 1  | Create an event | logged-in user | I want to create an event, so that people at my party can choose the music together |
-| 2  | Find public events | logged-in user | I want to find public events, so that I can join them and vote |
-| 3  | Private event | event owner | I want to make my event private and invite users, so that only invited users can find it and vote |
-| 4  | Suggest a track | guest | I want to suggest a track, so that it can be played at the event |
-| 5  | Vote for a track | guest | I want to vote for the next track, so that the tracks people like most play earlier |
-| 6  | Track order by votes | guest | I want to see the track order change with the votes, so that I know what plays next |
+| 2  | Visibility: public / private | event owner | I want to make my event public or private (only invited users can see it, see Common#3), so that I control who can see it |
+| 3  | Find events | logged-in user | I want to see public events, my events and the private ones I'm invited to, so that I can join them and vote |
+| 4  | Suggest a track + handle "competition" | guest | I want to suggest a track, and the same track suggested by several people at the same time must not be duplicated, so that it can be played at the event |
+| 5  | Vote for a track + handle "competition" | guest | I want to vote for the next track, and votes must be counted correctly when several people vote at the same time, so that the tracks people like most play earlier and the order is fair |
+| 6  | Track order by votes | guest | I want to see the track order change with the votes, the top track play when the current one ends, and played tracks removed from the list, so that I know what plays next |
 | 7  | License: invited users only | event owner | I want only invited users to vote, so that only my guests choose the music |
 | 8  | License: place and time | event owner | I want only users in a specific place at a specific time to vote, so that only people at the event choose the music |
-| 9  | Handle "competition" | guest | I want votes to be counted correctly when several people vote for different tracks or the same track, so that the track order is fair |
-
 ### Music Control Delegation
+
+Seems the most complex
 
 | ID | Feature | Persona | Story |
 | -- | ------- | ------- | ----- |
@@ -44,24 +54,18 @@
 
 | ID | Feature | Persona | Story |
 | -- | ------- | ------- | ----- |
-| 1  | Create a playlist | logged-in user | I want to create a playlist, so that I can build it with others |
-| 2  | Edit in real time | playlist editor | I want to add and move tracks and see others' changes in real time, so that we can build the playlist together |
-| 3  | Access public playlists | logged-in user | I want to access public playlists, so that I can join and edit them |
-| 4  | Private playlist | playlist owner | I want to make my playlist private and invite users, so that only invited users can access it |
-| 5  | License: invited users only | playlist owner | I want only invited users to edit my playlist, so that other users cannot change it |
-| 6  | Handle "competition" | playlist editor | I want the playlist to stay correct when several people move different tracks or the same track, so that no changes are lost |
+| 1  | Create a playlist | logged-in user | I want to create a playlist (public and editable by everyone by default) and add, move and remove its tracks, so that I can build it with others |
+| 2  | Visibility: public / private | playlist owner | I want to make my playlist public or private (only invited users can see it, see Common#3), so that I control who can see it |
+| 3  | Find playlists | logged-in user | I want to see public playlists, my playlists and the private ones I'm invited to, so that I can open them |
+| 4  | License: everyone / invited only | playlist owner | I want to choose if everyone or only invited users can edit my playlist, so that I control who can change it |
+| 5  | Edit in real time + handle "competition" | playlist editor | I want to see others' changes in real time, and the playlist must stay correct when several people edit the same or different tracks at the same time, so that we can build it together without losing changes |
+| 6  | Play a playlist | logged-in user | I want to play a playlist I can access, track by track in its order, so that I can listen to it |
 
 ## Platform
 
 | ID | Feature | Persona | Story |
 | -- | ------- | ------- | ----- |
-| 1  | Configurable back-end address | evaluator | I want to set the back-end address in the app, so that I can test the app with my own back-end. |
-
-## Security
-
-| ID | Feature | Persona | Story |
-| -- | ------- | ------- | ----- |
-| 1  | Data access control | logged-in user | I want other users to be unable to access my data, so that my account stays safe. |
+| 1  | Configurable back-end address | developer | I want to set the back-end address in the app, so that the app can reach the back-end on any network. |
 
 ## Bonus (we will choose some?)
 
