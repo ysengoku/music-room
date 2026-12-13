@@ -13,7 +13,6 @@ Track Vote screens are ready, so the other issues of this epic only add their pa
   - My events
 - [ ] Events: "Create event" button → creation modal (name input) → Go to single event screen
 - [ ] Single event screen, filled by later issues:
-  - Now playing (pic, title, artist)
   - Track list (pic, title, artist, vote button with current votes)
   - Track search (music source) to suggest tracks: shown only to users who can vote (license)
   - Event start / end buttons: owner only
@@ -28,6 +27,7 @@ Track Vote screens are ready, so the other issues of this epic only add their pa
 - Skeleton only: empty lists and buttons, no logic yet (no API calls, no real time). Each later issue adds the logic for its part.
 - First issue of this epic: other issues depend on it.
 - Default when an event is created: visibility public, license everyone.
+- No "Now playing" block on the event screen: the mini player (Music player, Common#2) shows it.
 
 ---
 
@@ -239,7 +239,7 @@ backend
 - [ ] Tests: order by votes, tie, next track, played track removed
 
 mobile
-- [ ] Update the list and Now playing from WebSocket messages
+- [ ] Update the list and the mini player (Now playing) from WebSocket messages
 - [ ] Owner's device: play the next track when the current one ends, using the Music player (Common#2)
 - [ ] Tests: list updated by a message from another user, next track
 

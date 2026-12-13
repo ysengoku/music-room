@@ -254,7 +254,7 @@ dev data
 - Depends on the Account settings screen skeleton. Tables come from the DB schema issue (setup epic).
 - Showing the preferences on profiles is done in the Profile screen issue.
 
-- Start with a fixed genre list (Pop, Rock, Electronic, Jazz, Classic), replace it when the music source is chosen (Audius or Jamendo, see `docs/MUSIC_RESOURCE.md`).
+- Start with a fixed genre list (Pop, Rock, Electronic, Jazz, Classic), replace it when the music source is chosen (Audius or Jamendo, see `docs/MUSIC_RESOURCE.md`): then the app keeps its own list (~20–30 genres), mapped to the music source's genres.
 
 ---
 

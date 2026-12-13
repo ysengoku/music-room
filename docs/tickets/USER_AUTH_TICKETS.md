@@ -36,7 +36,10 @@ As a new user, I want to create an account with my email and a password, so that
     - [ ] 16–64 characters, no character-type rules.
     - [ ] The password must not contain the username or the email (case-insensitive).
     - [ ] Check on the back end with [zxcvbn](https://github.com/trustelem/zxcvbn) (score ≥ 3), using email and username as user inputs.
-    - [ ] While typing, the app checks the password with zxcvbn too and shows the strength and why it is weak (warning / suggestions). The back end check stays the final one.
+    - [ ] While typing, the app checks length and "doesn't include username / email" in real time. When both are OK, it asks the server for the third check (zxcvbn) and shows its feedback (warning + suggestions).
+    - [ ] The server checks all 3 rules on signup (and on reset / change).
+    - [ ] The Sign up button is disabled until all 3 are OK.
+    - [ ] "Doesn't include" is checked only when a password is set. Changing the username or email later does not check the password again.
 - [ ] Errors are clear ("email already used", "password too short", etc.).
 - [ ] The user is created with `email_verified_at = NULL` (not verified).
 - [ ] After signup, the app shows a message asking the user to check their email.
@@ -45,6 +48,8 @@ As a new user, I want to create an account with my email and a password, so that
 
 backend:
 - [ ] `POST /auth/signup` (input validation, password hashing with argon2id or bcrypt)
+- [ ] `POST /auth/password-check` (body: password, email, username) → zxcvbn score + warning + suggestions. No account needed, rate limited.
+- [ ] The password is never written in logs
 - [ ] tests
   - Valid signup → user created with  `email_verified_at = NULL` 
   - Password is stored hashed, never in plain text
@@ -57,10 +62,11 @@ backend:
   - Password length: 15 → error, 16 → OK, 64 → OK, 65 → error
   - Weak password (zxcvbn score < 3) → error
   - Password containing the email or username → error
+  - Password check: weak / strong password, rate limit
  
 mobile: 
 - [ ] Signup screen with form validation
-- [ ] Password strength feedback while typing, with a JS zxcvbn library (proposal: [zxcvbn-ts](https://github.com/zxcvbn-ts/zxcvbn)). Scores can differ a little from the Go version: if the back end still rejects, show its error.
+- [ ] Password checklist (✓/✗) under the field: length and "doesn't include" checked in the app while typing. When both are OK, call `POST /auth/password-check` (wait a little after typing) and show the zxcvbn result + feedback. Reused in Reset password (#16).
 - [ ] Tests for the form validation
 
 ### Notes
@@ -90,7 +96,7 @@ As a user who signed up with email, I want to verify my email address, so that m
 
 Code
 - [ ] After signup, an email with a verification code is sent to the user's email address.
-- [ ] The code is a random numeric code (length TBD, e.g. 6 digits), generated with a secure random source.
+- [ ] The code is a random 6-digit numeric code, generated with a secure random source.
 - [ ] The DB stores only a hash of the code, never the code itself.
 - [ ] The code expires after a set time (TBD, e.g. 15 minutes).
 - [ ] After too many wrong attempts (TBD, e.g. 5), the code is invalidated and the user must ask for a new one.
@@ -153,10 +159,10 @@ As a user, I want to log in with my email and password and stay logged in, so th
 
 ### Acceptance criteria
 
-- [ ] A correct email and password create a session and open Home.
+- [ ] A correct email and password create a session and open the Events tab.
 - [ ] A wrong email or wrong password gives the same generic error (e.g. email or password is incorrect).
 - [ ] A user with an unverified email (correct password) cannot log in and goes to the "Check your email" screen (code input + resend, see #14 ).
-- [ ] When the app restarts with a valid session, it opens Home directly.
+- [ ] When the app restarts with a valid session, it opens the Events tab directly.
 - [ ] Without a valid session, the app shows Welcome (Sign up / Log in) and no other screen can be used.
 - [ ] If an API call returns 401, the stored token is deleted and the app goes back to Welcome.
 - [ ] Logout deletes the session on the server and the token on the device.
@@ -242,6 +248,7 @@ mobile
 - [ ] "Forgot password" link on the Login screen
 - [ ] Screen to enter the email
 - [ ] Screen to enter the code and the new password, with "Resend"
+- [ ] Password checklist from #13, Reset button disabled until every item is met
 - [ ] Error messages: wrong code, expired code, too many attempts, weak password
 - [ ] Tests: form validation, navigation after success
 
@@ -270,11 +277,11 @@ First time (signup)
 1. Welcome screen → "Continue with Google"
 2. Google sign-in → the app gets a Google ID token
 3. The back end checks the token, finds no account → "Choose a username" screen
-4. The user chooses a username → account created → Home
+4. The user chooses a username → account created → Events tab
 
 Next times (login)
 1. Welcome screen → "Continue with Google"
-2. Google sign-in → the back end finds the account → Home
+2. Google sign-in → the back end finds the account → Events tab
 
 ### Acceptance criteria
 

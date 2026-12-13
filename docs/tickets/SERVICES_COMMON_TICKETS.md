@@ -81,6 +81,7 @@ As a logged-in user, I want to play and pause a track and see what is playing (t
 
 - [ ] The user can play and pause a track.
 - [ ] The player shows title, artist and artwork of the current track.
+- [ ] A mini player at the bottom shows the current track ("Now playing"). Tapping it opens the Music player screen.
 - [ ] Only one track plays at a time.
 - [ ] The player tells the screen when a track ends, so each service can play the next one (Track Vote#6, Playlist Editor#7).
 - [ ] A track that cannot be played → a clear error message.
@@ -92,6 +93,7 @@ As a logged-in user, I want to play and pause a track and see what is playing (t
 mobile
 - [ ] Choose a playback library and write it in `docs/TECH_STACK.md`
 - [ ] Reusable player (play, pause, current track info, end of track)
+- [ ] Mini player at the bottom: "Now playing" on the first row, then artwork, title, artist. Tap → Music player screen
 - [ ] Send player actions with the action log helper (`POST /logs`, from the logging base issue)
 - [ ] Tests: play / pause, end of track, error, action log sent
 
@@ -177,3 +179,40 @@ mobile
 
 - Depends on Track Vote#1 and Playlist Editor#1 (events and playlists exist) and User#13, User#14 (user search, friends).
 - Base for invites, reused by Track Vote#3 and Playlist Editor#3 (they come after this issue).
+
+---
+
+## [Feature / Services] Notification badges
+
+### Story ID
+
+Services Common#4
+
+### Story
+
+As a logged-in user, I want a red dot on the Events, Playlists and Friends tabs when I have new invites or friend requests, so that I don't miss them.
+
+### Acceptance criteria
+
+- [ ] Friends tab: red dot while I have received friend requests not answered yet.
+- [ ] Events / Playlists tab: red dot while I have invites I haven't opened yet (opening the event / playlist marks the invite as seen).
+- [ ] The dots update when the app comes back to the foreground and when the user changes tab.
+- [ ] Only my own counts are returned.
+
+### Tasks
+
+backend
+- [ ] `GET /me/badges` → `{ "events": n, "playlists": n, "friends": n }`
+- [ ] When the invited user opens the event / playlist, set `seen_at` on the invitation in the DB if it is NULL (`event_invitations` / `playlist_invitations`)
+- [ ] Tests: each count, seen invite not counted, answered request not counted, not logged in → 401
+
+mobile
+- [ ] Red dot on the 3 tabs
+- [ ] Call `GET /me/badges` at startup, when the app comes back to the foreground, and on tab change
+- [ ] Tests: dot shown / hidden
+
+### Notes
+
+- Depends on Invite users (#40) and Friend system (#31).
+- Later (optional): send a WebSocket message to the user when a count changes (user group in #39), so the dots update at once.
+- If accept / decline of invites is added in #40, "seen" can be replaced by "not answered yet".

@@ -28,6 +28,7 @@
 | 1  | Search music | logged-in user | I want to search tracks from the music source, so that I can suggest them at an event or add them to a playlist. |
 | 2  | Music player | logged-in user | I want to play and pause a track and see what is playing (title, artist, artwork), so that I can listen to the music and know what it is. |
 | 3  | Invite users | event / playlist owner | I want to invite users to my event or playlist, so that they can join it. |
+| 4  | Notification badges | logged-in user | I want a red dot on the Events, Playlists and Friends tabs when I have new invites or friend requests, so that I don't miss them. |
 
 ### Music Track Vote
 
