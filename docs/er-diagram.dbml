@@ -55,6 +55,7 @@ Table users [headercolor: #175e7a] {
 	password_hash varchar(255)
 	email_verified_at timestamptz [ default: null ]
 	google_id varchar(255) [ unique ]
+	avatar_url text
 	created_at timestamptz [ not null, default: `CURRENT_TIMESTAMP` ]
 }
 
@@ -106,7 +107,7 @@ Table tracks [headercolor: #175e7a] {
 	id varchar(64) [ pk, not null, unique ]
 	title varchar(100) [ not null ]
 	artist varchar(100) [ not null ]
-	thumbnail varchar(255)
+	thumbnail text
 }
 
 Table events [headercolor: #175e7a] {
