@@ -377,8 +377,8 @@ Keep both low-key: they are settings, not actions. Each item is at least 36px ta
 
 Selected values shown as removable pills: `bg-selected` fill, `text-primary` label (`subheadline`), an × button (32px, `text-secondary`) to remove.
  
-- Music preferences show only the selected genres. “Add genre” (dashed `border-control` pill) opens the Genre picker: an alphabetical checklist, no search.
-- The same chips show active filters in user search (city, genres).
+- Music preferences show only the selected genres. “Add genre” (dashed `border-control` pill) opens the Genre picker: an alphabetical checklist with a search field that filters it while typing (empty search shows all genres).
+- The same chips show active filters in user search (genres).
  
 ## TextField
 

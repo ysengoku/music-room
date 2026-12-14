@@ -51,7 +51,7 @@ Fields:
 - password
 - google (link status, link/unlink button). Unlink is desactivated(refused) if the user has no email and password.
 - username (text input)
-- city (text input) + visibility (segmented control: private/friends only/public)
+- bio (text input, max 160 characters) + visibility (segmented control: private/friends only/public)
 - Music preferences (multi-select) + visibility (segmented control: private/friends only/public)
 - Friend list visibility (segmented control: private/friends only/public)
 - Logout button
@@ -65,7 +65,7 @@ Own profile and other users' profiles. On other users' profiles, fields hidden b
 Fields:
 - avatar (initial of username for now)
 - username
-- city
+- bio
 - Music preferences
 - Friend list
 
@@ -77,7 +77,7 @@ A Friend Button according to the relation (other users' profiles only):
 - 3 lists: received requests, sent requests, friends
 - Includes user search:
   - Username input (results while typing)
-  - Filters: city (text input), music genres (multi-select). Can be used with or without a username.
+  - Filter: music genres (multi-select). Can be used with or without a username.
   - Results: username + avatar. Tap → Profile
   - "No user found" message
 
