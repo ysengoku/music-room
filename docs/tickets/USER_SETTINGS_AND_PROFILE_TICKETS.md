@@ -54,6 +54,7 @@ I want to connect my Google account to my Music Room one, so that I can also log
 - [ ] Unlink: TBD (if we allow it, a user without a password cannot unlink, or they lose access to the account).
 - [ ] A user who has a password (email account) can unlink Google from Settings. After unlinking, Google login no longer works for this account.
 - [ ] A user without a password (Google-only) cannot unlink: the option is not shown, and the back end refuses it.
+- [ ] Linking sets the avatar URL from Google. Unlinking clears it.
 
 ### Tasks
 
@@ -268,12 +269,13 @@ One screen shows my profile and other users' profiles, with only the info the vi
 
 Display
 - [ ] The same screen is used for my profile and for other users' profiles.
-- [ ] Username and avatar with initials are always shown (username is always public).
+- [ ] Username and avatar (initials when empty) are always shown (both are always public).
 - [ ] City and Music preferences are shown according to their visibility:
   - Public → every logged-in user
   - Friends only → friends and the user themselves (friend check added in User#14)
   - Private → only the user themselves
 - [ ] Friend list (link to the list) is shown according to its visibility, like the fields above. Placeholder until User#14 (the list itself is made there).
+- [ ] The user's playlists are shown. On another user's profile, only public ones and private ones I'm invited to (Playlist#7).
 - [ ] A hidden field is not shown at all (no empty label).
 - [ ] The profile is read-only: editing is done in Settings.
 
@@ -311,6 +313,7 @@ mobile
 
 Public
 - username (unique, used for search and display)
+- avatar
 
 Private/Friends only/Public
 - City

@@ -67,6 +67,7 @@ backend:
 mobile: 
 - [ ] Signup screen with form validation
 - [ ] Password checklist (✓/✗) under the field: length and "doesn't include" checked in the app while typing. When both are OK, call `POST /auth/password-check` (wait a little after typing) and show the zxcvbn result + feedback. Reused in Reset password (#16).
+- [ ] Password fields have a show/hide toggle (same in every password field).
 - [ ] Tests for the form validation
 
 ### Notes
@@ -287,13 +288,14 @@ Next times (login)
 
 Google sign-in
 - [ ] "Continue with Google" is on the Welcome screen.
-- [ ] The app asks Google only for the user ID (`openid` scope). We don't get or store the Google email.
+- [ ] The app asks Google for the user ID and the profile picture (`openid` and `profile` scopes). We don't get or store the Google email.
 - [ ] If the user cancels the Google sign-in, the app stays on the same screen without error.
 
 Back end
 - [ ] The back end checks the Google ID token: signature (Google public keys), issuer, audience (our client ID), expiry.
 - [ ] An invalid or expired token is rejected (401).
 - [ ] The Google user ID (`sub`) is stored in `users.google_id`.
+- [ ] The Google profile picture URL is stored as the user's avatar URL (nullable), and refreshed on each Google login.
 - [ ] Known `google_id` → a session is created (same session as #15).
 - [ ] Unknown `google_id` → the user chooses a username before the account is created (same as signup with email in #13).
 - [ ] The username follows the same rules as #13: unique, same validation.
@@ -331,6 +333,7 @@ infra
 - Endpoint names are proposals.
 - Google users choose their username at signup, like email users (#13 ). Username stays unique (simpler for search). Changing it is part of the Profile / Settings group.
 - Linking Google to an existing email account (User#8) is in the Profile / Settings group, not here.
+- Empty avatar URL → the app shows initials. Generated avatars may be added later without a data change.
 
 Web (Bonus: multi-platform): the back end works the same for every platform (it only checks the ID token; add the web OAuth client ID to the accepted audiences). Only getting the token in the app differs:
   - The native Google SDK may not support web (check its docs). If we use it, add a web-only version of the Google button (`GoogleButton.web.tsx`) with Google Identity Services or `expo-auth-session`. Both send the ID token to the same `POST /auth/google`.

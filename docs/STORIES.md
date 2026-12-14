@@ -61,6 +61,7 @@ Seems the most complex
 | 4  | License: everyone / invited only | playlist owner | I want to choose if everyone or only invited users can edit my playlist, so that I control who can change it |
 | 5  | Edit in real time + handle "competition" | playlist editor | I want to see others' changes in real time, and the playlist must stay correct when several people edit the same or different tracks at the same time, so that we can build it together without losing changes |
 | 6  | Play a playlist | logged-in user | I want to play a playlist I can access, track by track in its order, so that I can listen to it |
+| 7  | Playlists on the profile | logged-in user | I want to see a user's playlists on their profile (on another user's profile, only the public ones and the private ones I'm invited to), so that I can find and open their playlists |
 
 ## Platform
 
