@@ -1,0 +1,9 @@
+pnpm-lock.yaml
+.expo/
+dist/
+web-build/
+ios/
+android/
+coverage/
+expo-env.d.ts
+assets/
