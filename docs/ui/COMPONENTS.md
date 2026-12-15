@@ -1,0 +1,326 @@
+# Components
+
+Reusable components found in the Music Room mockups. Each one is built once and shared by every screen that uses it. Images of every component and state are on the mockup canvas, section "0. Components".
+
+## Build order
+
+1. **Tokens first.** Turn the Token reference in DESIGN_SYSTEM.md into a theme object (dark and light), picked with `useColorScheme()`. Nothing else is started before this exists.
+2. Foundations: Screen, Icon, GlowBackground.
+3. Basics: Button, IconButton, ListRow, Avatar, Artwork, Divider.
+4. Navigation: TabBar, NavBar, LargeTitleHeader, SectionHeader.
+5. Inputs: TextField, PasswordField, PasswordChecklist, CodeField, SearchField, SegmentedControl, FilterTabs.
+6. Composites: MiniPlayer, MediaHeader, Notice, InvitationCard, ConfirmDialog, HorizontalList, settings sections.
+
+Building ListRow before the rows means TrackRow, UserRow, EventRow, PlaylistRow and InvitationRow are all assembled on top of it.
+
+---
+
+## How to build a component
+
+These rules apply to every component below.
+
+**Values**
+- Every color, font size, spacing, radius and size comes from the theme. No hex codes or raw numbers in a component, except the few sizes listed in a component's spec that have no token (they are marked "fixed").
+- Read colors from the current theme, so the component works in dark and light with no extra code.
+
+**Variants and states**
+- One component per purpose. Differences in look are a `variant` or `size` prop (Button primary / outline), and differences in state are props too (`disabled`, `selected`, `error`, `voted`).
+- Make a separate component only when the structure is different (TrackRow vs UserRow). Build those on a shared base (ListRow) so spacing and dividers stay the same.
+- Every pressable component has these states: default, pressed (opacity 0.7, or `bg-subtle` behind rows), disabled, and keyboard focus (2 px `focus-ring` outline, 2 px outside). On the web, add hover (see DESIGN_SYSTEM.md, Web).
+
+**Layout**
+- Components never set their own outer margin. The screen decides the space around them.
+- Width: full width of the parent unless the spec says otherwise. Text never has a fixed height; let it wrap or truncate as specified.
+- Long text: titles in rows truncate to one line with an ellipsis; secondary lines truncate to one line. Body text wraps.
+
+**Accessibility**
+- Hit area at least `size-hit` (44 × 44), even when the visible shape is smaller.
+- Set the accessibility role (button, link, header, checkbox, tab) and a label for every icon-only control (for example "Back", "Remove Holocene").
+- State goes into the accessibility state (`selected`, `checked`, `disabled`), not only into the color.
+- Never tell states apart by color alone; the spec always adds a shape, icon or word.
+- Support the user's text size: no fixed heights on text containers.
+
+**Platform**
+- Gradients: `expo-linear-gradient` with the values from the `gradient` tokens.
+- Icons: Phosphor through `IconContext` (see Icon).
+- SVG images (for example generated avatars later): `react-native-svg`.
+
+---
+
+## 1. Foundations
+
+<img src="img/components/foundations.webp" alt="Foundations" width="600">
+
+### Theme
+Provides the token values for the current color scheme (dark or light, from the device). Exposes colors, type styles, spacing, radius, sizes, gradients and shadow by token name.
+
+### Screen
+Outer frame of every screen.
+- Background `bg-page`; safe-area padding top and bottom.
+- Prop `glow`: when true, renders GlowBackground behind the content (place screens only; see DESIGN_SYSTEM.md, Principles, 2).
+- Scrolling content scrolls under a transparent top area; the glow scrolls away with the content.
+
+### GlowBackground
+Two gradient layers at the top of a place screen, height `size-glow` (420), behind the content. Values and directions: DESIGN_SYSTEM.md, GlowBackground. Not pressable, hidden from accessibility.
+
+### Icon
+- Phosphor, set once with `IconContext`: weight `regular`, color from the context.
+- Sizes: 24 default, 22 in the TabBar, 18 inside buttons, 16 inside small labels.
+- Weight `fill` only for an "on" state: the active tab, the voted heart.
+- Decorative icons are hidden from accessibility; icon-only controls get a label on the control.
+
+## 2. Navigation
+
+<img src="img/components/navigation.webp" alt="Navigation" width="600">
+
+### TabBar
+- Four tabs: Events, Playlists, Friends, Profile. Background `bg-page`, top hairline `border-subtle`, safe area below.
+- Tab: icon 22 over a `caption` label, at least 48 tall. Inactive: `regular` icon, `text-secondary`. Active: `fill` icon, `brand-text`, label bold.
+- New items: 10 px `danger` dot at the icon's top right, ringed 2 px in `bg-page`; only on inactive tabs. Accessibility label adds ", new items".
+- Role `tab`, selected state on the active tab.
+- Wide web: becomes a left sidebar (DESIGN_SYSTEM.md, Web).
+
+### NavBar
+- Used on task screens. Height 44 below the safe area.
+- Left: IconButton back (or close). Right: optional action (IconButton, or a text Button such as "Done"), else an empty 44 px space so the title stays centered.
+- Title `title-3`, centered, one line with ellipsis. Optional subtitle `footnote`, `text-secondary`, under the title.
+- No background (transparent over the page).
+
+### LargeTitleHeader
+- Used on tab screens. Title `large-title`, left-aligned, side padding `space-4`.
+- Optional right action: Button primary size 36 (for example "Create" with a plus icon).
+- Title has the `header` role.
+
+### SectionHeader
+- Label: `label-caps`, `text-secondary`, left padding `space-4`, row at least 44 tall when it has a link.
+- Optional right element: a text Button ("See all") in `brand-text` semibold, or a caption in `footnote` `text-secondary`.
+- "See all" appears only when there are more items than the section shows.
+
+## 3. Buttons
+
+<img src="img/components/buttons.webp" alt="Buttons" width="600">
+
+### Button
+- Pill (`radius-pill`), label `headline` (`subheadline` semibold at size 36). Optional leading icon 18, `space-1`–`space-2` from the label.
+- Sizes: 48 (`size-button`, default, full width on forms), 44 (in cards and sheets), 36 (in rows and headers; hit area still 44).
+- Variants:
+  - `primary`: `gradient-action` fill, `text-on-action` label. One per screen.
+  - `outline`: transparent, 1.5 px `border-control`, `text-primary` label.
+  - `text`: no border, `brand-text` label (links like "Forgot password?", "Add genre").
+  - `destructive`: transparent, 1.5 px border and label in `danger-text` (Log out).
+- Disabled (any variant): `bg-subtle` fill, `text-secondary` label, no border. Explain why next to it when the reason is not obvious.
+- Pressed: opacity 0.7.
+
+### IconButton
+- 44 × 44 round hit area, icon 24 (20 for remove / decline in rows), color `text-primary` in headers and `text-secondary` in rows.
+- Always has an accessibility label.
+
+### PlayButton
+- Circle with `gradient-action`, icon in `text-on-action` (filled play / pause glyph).
+- Sizes: 44 (MiniPlayer, icon 18), 72 (Player, icon 28).
+- Label "Play" or "Pause" by state.
+
+### VoteButton
+- Heart icon 24 and the vote count `subheadline` semibold, right-aligned, min width 64, height 48.
+- States: not voted (outline heart, `text-secondary`, count `text-secondary`); voted (`fill` heart in `accent-text`, count `text-primary`); disabled (as not voted, not pressable).
+- Label "Vote, 12 votes" / "Remove vote, 12 votes"; pressed state in accessibility.
+
+## 4. Inputs
+
+<img src="img/components/inputs.webp" alt="Inputs" width="600">
+
+### TextField
+- Label above (`subheadline` semibold, `text-primary`), `space-1`–`space-2` (6) gap.
+- Field: height `size-button` (48), `radius-md`, 1.5 px `border-control`, fill `bg-raised`, value `body` `text-primary`, placeholder `text-secondary`, horizontal padding 14 (fixed).
+- Focused: `focus-ring` outline 2 px, 2 px outside the field.
+- Error: border `danger-text`; message under the field in `footnote` `danger-text`, linked to the field for screen readers.
+- Multiline variant (Bio): same look, 3 lines tall, padding 12 / 14, with a character counter "52/160" under it, right-aligned, `footnote` `text-secondary`.
+
+### PasswordField
+- TextField with an IconButton at the right inside the field (eye / eye-slash, `text-secondary`); value padding leaves room for it.
+- Hidden by default. Label "Show password" / "Hide password".
+
+### PasswordChecklist
+- List under the new-password field, 4 px below it, 6 px between rows.
+- Rule row: icon 16 + text `footnote`. Met: check in `success-text`, text `text-secondary`. Not met: × in `danger-text`, text `text-primary` semibold. Each row also reads "(done)" / "(not yet)" for screen readers.
+- Hint: zxcvbn warning or suggestion in `footnote` `text-secondary`, only under "Not easy to guess", only while it is unmet and the field is not empty.
+- Updates as the user types; the list is a polite live region.
+
+### CodeField
+- One field for the whole code, not one box per digit. Numeric keyboard, one-time-code autofill, max 6 digits.
+- Height 56 (fixed), value `title-2` semibold, letter spacing 0.2em. Otherwise as TextField.
+
+### SearchField
+- Pill (`radius-pill`), height `size-hit` (44), fill `bg-raised`, 1.5 px `border-control`.
+- Search icon 22 at the left (`text-secondary`); a clear IconButton (× 18) at the right when it has a value.
+- Placeholder says what is searched ("Search genres", "Search users by username").
+
+### Switch
+- On / off for a whole group of settings (for example "Limit voting to a place and time").
+- Row at least 44 tall: label `body` `text-primary` on the left, switch on the right. Tapping the label toggles it too.
+- Switch: 51 × 31 pill with a 27 px white knob. On: `brand` track, knob right. Off: `border-control` track (3:1 against the page), knob left.
+- Role switch with the checked state; the row label is its label.
+
+### SegmentedControl
+- Track `bg-subtle`, `radius-lg`, padding 3. Segments share the width equally, height 36.
+- Selected segment: gray-6 fill in dark, white with a light shadow in light (see note below), `text-primary` semibold. Others: `text-secondary`.
+- Text `subheadline` (2 segments) or `footnote` (3 segments, so "Friends only" fits).
+- Role: radio group; selected state on the selected segment.
+
+Note: `bg-raised` and `bg-subtle` are the same color in dark, so the selected segment uses gray-6. Add a semantic token for it (for example `bg-segment-selected`) when the Token reference is next updated.
+
+### VisibilityControl
+- "Visible to" label with an eye icon 16 (`footnote`, `text-secondary`), then a 3-segment SegmentedControl: Private / Friends only / Public.
+- Placed under the field it controls.
+
+### FilterTabs
+- Text tabs in one row, `space-5` (20) apart, 44 tall, with a hairline `border-subtle` under the row.
+- Selected: `text-primary` semibold with a 2 px `brand` underline. Others: `text-secondary`.
+
+### SortButton
+- Current sort ("Recent") in `subheadline` `text-secondary` with a caret 16. Opens a menu of sort options.
+- The menu lists the options with a check on the current one; choosing one closes the menu and reloads the list from the top.
+
+### FilterButton
+- Pill, height 40 (hit area 44), 1.5 px `border-control`, label `subheadline` semibold with a caret 16.
+- Active (a filter is set): border `brand`, fill `bg-selected`, label shows the count ("Genres · 2").
+
+### CheckboxRow
+- Row at least 48 tall, padding `space-4`, hairline below. Box 22, `radius-sm`; text `body`.
+- Unchecked: 1.5 px `border-control`. Checked: `brand` fill, white check.
+- The whole row is the checkbox (role checkbox, checked state).
+
+### Slider, DateTimeField
+- Platform controls. Slider uses `brand` as the active color. DateTimeField looks like TextField and opens the platform picker.
+
+## 5. Rows and images
+
+<img src="img/components/rows-and-images.webp" alt="Rows and images" width="600">
+
+### ListRow
+- Base of every row. Leading slot, a text block (title + optional subtitle), trailing slot, hairline `border-subtle` below.
+- Padding: left `space-4` (16), top and bottom 8, right 8 (trailing controls carry their own 44 hit area). Gap between parts `space-3` (12). Min height 64 with a 48 leading image, 60 with a 40 avatar.
+- Title `headline` `text-primary`, one line. Subtitle `subheadline` `text-secondary`, one line.
+- Optional `highlighted` background `bg-selected` (used for "just moved").
+- When the whole row opens something, it is one pressable with a chevron 18 in `text-secondary` as trailing.
+
+### TrackRow
+- ListRow with Artwork 48.
+- Trailing by context: VoteButton (Event); remove IconButton (trash) + drag handle (Playlist editor); Button outline 36 "Add" or "In list" with a check in `text-secondary` (Add track); nothing (view only).
+- Highlighted while it was just moved by someone else.
+
+### UserRow
+- ListRow with Avatar 40.
+- Trailing by context: chevron (opens the profile); Button outline 36 "Accept" + IconButton decline; text Button "Cancel"; Button outline 36 "Invite"; status text "Pending" / "Guest" / "Collaborator" in `subheadline` `text-secondary`; IconButton remove.
+
+### EventRow, PlaylistRow
+- ListRow with a 48 tile (EventRow: calendar icon tile; PlaylistRow: Artwork of the first track, or the playlist tile).
+- EventRow text: name (+ LiveBadge when live), date · time · place, "by host · VisibilityLabel". PlaylistRow: name, "N tracks · by owner · VisibilityLabel".
+- Trailing chevron; the row opens the event or playlist.
+
+### InvitationRow
+- ListRow with a tile in `bg-selected` / `brand-text`, name, "{user} invited you · {date}" (or "invited you to edit").
+- Trailing: Button outline 36 "Accept" + IconButton decline.
+
+### Artwork
+- Square, sizes 40 (`size-artwork-mini`), 48 (`size-artwork`), 120, 334. Radius `radius-md` up to 48, `radius-lg` at 120, `radius-xl` at 334.
+- With an image: the image, cover-cropped. Without: `bg-subtle` tile with a music-note icon in `text-secondary`. Playlist tile (no artwork): list icon.
+- Decorative in rows (hidden from accessibility); labelled on the Player.
+
+### Avatar
+- Circle, sizes 26, 40, 56, 96.
+- With a picture URL (Google): the picture. Without: `bg-selected` circle with the first letter in `brand-text` bold (font about 0.4 × size).
+- If the picture fails to load, fall back to initials.
+
+### HorizontalList
+- Horizontally scrolling row, side padding `space-4`, `space-3` between tiles, no visible scroll bar. Shows at most 10 items.
+- FriendTile: Avatar 56, name `footnote` under it, width 64, one line.
+- PlaylistCard: Artwork 120, name `subheadline` semibold, "N tracks" `footnote` `text-secondary`, width 120.
+
+## 6. Chips and small labels
+
+<img src="img/components/chips-and-small-labels.webp" alt="Chips and small labels" width="600">
+
+### Chip
+- Removable value. Height 36, pill, fill `bg-selected`, label `subheadline` `text-primary`, IconButton × 16 (32 visible, 44 hit) at the right in `text-secondary`. Label "Remove {value}".
+
+### Tag
+- Read-only value. Height 36, pill, fill `bg-subtle`, label `subheadline` `text-primary`.
+
+### Add genre
+- Not a separate component: Button `text` with a plus icon 16 ("Add genre").
+
+### LiveBadge
+- Height 20, pill, fill `accent`, a 6 px white dot and "Live" in `caption` bold, `text-on-action`.
+
+### VisibilityLabel
+- Globe (Public) or lock (Private) icon 14 with the word, `footnote` `text-secondary`. Inline in secondary lines.
+
+## 7. Feedback
+
+<img src="img/components/feedback.webp" alt="Feedback" width="600">
+
+### Notice
+- Inline message: icon 20 + text `subheadline`, padding 12 / 14, `radius-md`.
+- `error`: `danger-text` on red-3. `warning`: `warning-text` on amber-3. Bold lead sentence, then the explanation.
+- `info`: no background, eye icon 14 + `footnote` `text-secondary`.
+- Error uses the alert role; warning and info are plain text.
+
+Note: red-3 and amber-3 have no semantic tokens yet. Add them (for example `bg-danger`, `bg-warning`) when the Token reference is next updated.
+
+### InvitationCard
+- Card `bg-surface`, `radius-lg`, padding 14. Text `subheadline`: inviter's name semibold, then what accepting allows.
+- Two buttons side by side, size 44: primary "Accept", outline "Decline".
+
+### ConfirmDialog
+- Our own modal, used on iOS, Android and web alike (not the platform alert or `window.confirm()`), so it looks and behaves the same everywhere.
+- Built on React Native's `Modal` (transparent, fade animation), which also works on the web.
+- Backdrop: full screen, black at 60% opacity. Tapping the backdrop or pressing Escape (web) is the same as the cancel button.
+- Card: centered, width 320 (max 480 on wide web), `bg-surface`, `radius-xl`, padding `space-6` (24), `shadow-sheet`.
+- Title `title-3` `text-primary`; message `subheadline` `text-secondary`, `space-3` (12) below it.
+- Two buttons side by side, size 44: cancel as Button outline (left), confirm on the right as Button destructive for destructive actions, otherwise Button primary.
+- Role alertdialog, labelled by the title and described by the message. Focus moves into the dialog when it opens (to the cancel button) and returns to where it was when it closes; focus stays inside while it is open.
+
+### StatusText
+- One line in `footnote` `text-secondary`: result count, "Loading more…", empty state, resend countdown.
+- Success variant ("Available"): check icon 16 + `success-text`.
+- Result counts and "Loading more…" are a status live region.
+
+### ActivityLine
+- Arrows icon 14 + "{track} moved by {user} just now", `footnote` `brand-text`. Live region (polite).
+
+### Divider
+- Hairline: 1 px `border-subtle`.
+- With text: two 1 px `border` lines with "or" in `footnote` `text-secondary` between, `space-3` gaps.
+
+## 8. Composites
+
+<img src="img/components/composites.webp" alt="Composites" width="600">
+
+### MediaHeader
+- Header of Event and Playlist screens. Transparent; the screen's GlowBackground shows behind it.
+- Type label: icon 16 + `label-caps` `text-secondary` ("Event" with a calendar icon, "Playlist" with a list icon); LiveBadge next to it when live.
+- Name `title-1`. Info line `subheadline` semibold `text-primary` (Event: date · time · place; Playlist: N tracks · duration). Owner line `subheadline` `text-secondary`.
+- Playlist variant: Artwork 120 (or the playlist tile) at the left, text at the right; a Button outline "Play" (height 40) below.
+
+### MiniPlayer
+- Bar above the TabBar on Event and Playlist; fill `bg-surface`, top hairline `border-subtle`, padding 10 / 16 / 12.
+- Row 1: "Now playing" `label-caps` `text-secondary`.
+- Row 2: Artwork 40 (`gradient-action` tile when there is no artwork), title `subheadline` semibold, artist `footnote` `text-secondary`, ProgressBar (thin) under the text, PlayButton 44 at the right.
+- Tapping the bar (outside the PlayButton) opens the Player.
+
+### ProgressBar
+- Track `border`, fill `gradient-progress`, fully rounded. Thin: 3 px (MiniPlayer). Regular: 4 px (Player), with elapsed and total time under it in `footnote` `text-secondary`, tabular numbers.
+- Role progressbar with min, max and current value.
+
+### SettingsGroup
+- Used only on Settings. Section label `label-caps` `text-secondary` (padding-left 4), then a group on `bg-surface`, `radius-lg`, padding `space-5`, `space-4` between items, hairlines `border-subtle` between sub-items.
+
+### SettingsSection
+- Used on Event settings and Playlist settings. Same section label, content directly on the page (no surface), `space-3`–`space-4` between items.
+
+### LinkRow
+- Row at least 44 tall: label `body`, value `subheadline` `text-secondary`, chevron 18. Opens another screen.
+
+### MapPreview
+- 180 tall, full width, `radius-md`. Shows the event location pin (`accent`) and the radius as a circle (`brand` outline, translucent `brand` fill). Labelled with the place and radius.

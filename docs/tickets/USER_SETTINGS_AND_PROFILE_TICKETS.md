@@ -12,7 +12,7 @@ Settings screen (current user only) is ready, so the other issues of this epic o
   - Public Profile field:
     - Username (used for search and display)
   - Profile fields with visibility selector (Private / Friends only / Public):
-    - City
+    - Bio
     - Music preferences
   - Visibility selector:
     - Friend list
@@ -54,6 +54,7 @@ I want to connect my Google account to my Music Room one, so that I can also log
 - [ ] Unlink: TBD (if we allow it, a user without a password cannot unlink, or they lose access to the account).
 - [ ] A user who has a password (email account) can unlink Google from Settings. After unlinking, Google login no longer works for this account.
 - [ ] A user without a password (Google-only) cannot unlink: the option is not shown, and the back end refuses it.
+- [ ] Linking sets the avatar URL from Google. Unlinking clears it.
 
 ### Tasks
 
@@ -185,9 +186,9 @@ Username
 - [ ] The user can change their username. Same rules as signup (#13): unique, same validation.
 - [ ] Username is always public (no visibility choice).
 
-City
-- [ ] The user can set, change and clear their city.
-- [ ] The user can choose its visibility (Private / Friends only / Public). Default: TBD.
+Bio
+- [ ] The user can set, change and clear a bio (free text, max 160 characters).
+- [ ] The user can choose its visibility (Private / Friends only / Public). Default: Friends only.
 
 Friend list
 - [ ] The user can choose the visibility of their friend list (Private / Friends only / Public). Default: TBD.
@@ -199,7 +200,7 @@ Common
 ### Tasks
 
 backend
-- [ ] Update username, city and visibilities of the current user
+- [ ] Update username, bio and visibilities of the current user
 - [ ] Reuse the username validation from #13
 - [ ] Tests: update each field, username already used, invalid values, visibility saved, another user's profile cannot be changed
 
@@ -208,7 +209,7 @@ mobile
 - [ ] Tests: edit fields, change visibility, error messages
 
 dev data
-- [ ] Add city and visibilities to the seed
+- [ ] Add bio and visibilities to the seed
 
 ### Notes
 
@@ -230,6 +231,7 @@ As a logged-in user, I want to set and update my music preferences, so that I ca
 ### Acceptance criteria
 
 - [ ] In Settings, the user can choose one or more genres from the genre list, and change them later.
+- [ ] The genre picker has a search field that filters the list while typing. Empty search shows all genres.
 - [ ] Only genres from the list are accepted.
 - [ ] The user can choose the visibility of their music preferences (Private / Friends only / Public). Default: Public.
 - [ ] A user can only change their own music preferences.
@@ -254,7 +256,7 @@ dev data
 - Depends on the Account settings screen skeleton. Tables come from the DB schema issue (setup epic).
 - Showing the preferences on profiles is done in the Profile screen issue.
 
-- Start with a fixed genre list (Pop, Rock, Electronic, Jazz, Classic), replace it when the music source is chosen (Audius or Jamendo, see `docs/MUSIC_RESOURCE.md`).
+- Start with a fixed genre list (Pop, Rock, Electronic, Jazz, Classic), replace it when the music source is chosen (Audius or Jamendo, see `docs/MUSIC_RESOURCE.md`): then the app keeps its own list (~20–30 genres), mapped to the music source's genres.
 
 ---
 
@@ -268,12 +270,13 @@ One screen shows my profile and other users' profiles, with only the info the vi
 
 Display
 - [ ] The same screen is used for my profile and for other users' profiles.
-- [ ] Username and avatar with initials are always shown (username is always public).
-- [ ] City and Music preferences are shown according to their visibility:
+- [ ] Username and avatar (initials when empty) are always shown (both are always public).
+- [ ] Bio and Music preferences are shown according to their visibility:
   - Public → every logged-in user
   - Friends only → friends and the user themselves (friend check added in User#14)
   - Private → only the user themselves
 - [ ] Friend list (link to the list) is shown according to its visibility, like the fields above. Placeholder until User#14 (the list itself is made there).
+- [ ] The user's playlists are shown. On another user's profile, only public ones and private ones I'm invited to (Playlist#7).
 - [ ] A hidden field is not shown at all (no empty label).
 - [ ] The profile is read-only: editing is done in Settings.
 
@@ -293,11 +296,11 @@ backend
 - [ ] Tests (Go `testing`): self / friend / other user, unknown user (404), not logged in (401)
 
 dev data
-- [ ] Add dummy data to the seed (`make seed`, set up in the first migration issue): users with City, Music preferences and Friend list set to each visibility, and some friendships
+- [ ] Add dummy data to the seed (`make seed`, set up in the first migration issue): users with Bio, Music preferences and Friend list set to each visibility, and some friendships
 
 mobile
 - [ ] Open my profile (own ID from `GET /me`) and other users' profiles
-- [ ] Show: username + avatar with initials, City, Music preferences (only the fields returned by the back end)
+- [ ] Show: username + avatar with initials, Bio, Music preferences (only the fields returned by the back end)
 - [ ] Friend list link: placeholder, shown according to its visibility (the list screen comes in User#14)
 - [ ] "Add friend" button on other users' profiles: UI only, no request sent yet (logic in User#14)
 - [ ] Tests: own profile, other user's profile with hidden fields
@@ -311,9 +314,10 @@ mobile
 
 Public
 - username (unique, used for search and display)
+- avatar
 
 Private/Friends only/Public
-- City
+- Bio
 - Music preferences
 
 ---
@@ -344,13 +348,13 @@ As a logged-in user, I want to search other users by username, so that I can see
 - [ ] No result → clear "No user found" message.
 - [ ] Results include every registered user, whether they are online or not.
 - [ ] The person who searches must be logged in (401 otherwise).
-- [ ] Filter by city (partial match, case-insensitive) and/or by music genres. Filters can be used with or without a username.
-- [ ] Only city and preferences the searcher is allowed to see are used: **Public** values, and **Friends only** values when the searcher is a friend. Other users are not found by that filter.
+- [ ] Filter by music genres. The filter can be used with or without a username.
+- [ ] Only preferences the searcher is allowed to see are used: **Public** values, and **Friends only** values when the searcher is a friend. Other users are not found by that filter.
 
 ### Tasks
 
 backend
-- [ ] `GET /users?search=&city=&genres=` → list of users (ID + username only)
+- [ ] `GET /users?search=&genres=` → list of users (ID + username only)
 - [ ] Case-insensitive search on `username`, with an index so it stays fast
 - [ ] Tests (Go `testing`)
   - Match: exact, partial, different case
@@ -358,7 +362,7 @@ backend
   - Query too short → error or empty list (TBD)
   - Limit on the number of results
   - Searcher not logged in → 401; offline users are found
-  - Filter by city / genres: public value matched; friends-only value matched by a friend, not by a non-friend; private value never matched (create friendships directly in the DB)
+  - Filter by genres: public value matched; friends-only value matched by a friend, not by a non-friend; private value never matched (create friendships directly in the DB)
 
 mobile
 - [ ] Create the Friends screen with the search form + results list (friend list and requests are added in User#14)

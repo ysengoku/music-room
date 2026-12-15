@@ -5,12 +5,14 @@
 - API key gives higher limits (bearer token in backend)
 - 10 requests/second, 500,000 requests/month
 - Carries artists who upload their own music, so no big-label artists
+- Genres: the SDK has a list of 51 known genres ([Genre.ts](https://github.com/AudiusProject/audius-protocol/blob/main/packages/sdk/src/sdk/types/Genre.ts)), but a track's genre can be any string. We can use the list for our genre choices.
 
 ## [Jamendo](https://developer.jamendo.com/v3.0)
 
 - Call REST API with `client_id` in the query string.
 - Up to 35,000 requests a month for non-commercial apps
 - Carries artists who upload their own music, so no big-label artists
+- Genres: no fixed list. Genres are free tags (`tags` parameter), the docs only suggest a few (rock, pop, jazz, electronic...). We would need to make our own list.
 
 ## Other providers
 

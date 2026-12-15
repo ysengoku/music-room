@@ -28,6 +28,7 @@
 | 1  | Search music | logged-in user | I want to search tracks from the music source, so that I can suggest them at an event or add them to a playlist. |
 | 2  | Music player | logged-in user | I want to play and pause a track and see what is playing (title, artist, artwork), so that I can listen to the music and know what it is. |
 | 3  | Invite users | event / playlist owner | I want to invite users to my event or playlist, so that they can join it. |
+| 4  | Notification badges | logged-in user | I want a red dot on the Events, Playlists and Friends tabs when I have new invites or friend requests, so that I don't miss them. |
 
 ### Music Track Vote
 
@@ -60,6 +61,7 @@ Seems the most complex
 | 4  | License: everyone / invited only | playlist owner | I want to choose if everyone or only invited users can edit my playlist, so that I control who can change it |
 | 5  | Edit in real time + handle "competition" | playlist editor | I want to see others' changes in real time, and the playlist must stay correct when several people edit the same or different tracks at the same time, so that we can build it together without losing changes |
 | 6  | Play a playlist | logged-in user | I want to play a playlist I can access, track by track in its order, so that I can listen to it |
+| 7  | Playlists on the profile | logged-in user | I want to see a user's playlists on their profile (on another user's profile, only the public ones and the private ones I'm invited to), so that I can find and open their playlists |
 
 ## Platform
 

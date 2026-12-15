@@ -126,6 +126,7 @@ As a logged-in user, I want to see public playlists, my playlists and the privat
 
 - [ ] The Playlists screen shows the playlist list with 4 filters: all (default: public + invited private + mine), public, invited private, mine.
 - [ ] Each item shows at least the name and the owner.
+- [ ] Cover: the first track's artwork. No cover upload.
 - [ ] Private playlists appear only for the owner and invited users.
 - [ ] Tapping a playlist opens it.
 - [ ] Empty list → a clear message.
@@ -204,6 +205,7 @@ As a playlist editor, I want to see others' changes in real time, and the playli
 Real time
 - [ ] Every user who has the playlist open sees the changes of others without reloading.
 - [ ] After a network loss, the app gets the current playlist again.
+- [ ] A move update includes the user who moved the track. No "who is editing now" indicator (out of scope).
 
 Competition
 - [ ] The back end is the only source of truth: changes are applied one after the other.
