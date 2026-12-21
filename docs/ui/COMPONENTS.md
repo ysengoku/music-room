@@ -163,11 +163,9 @@ Two gradient layers at the top of a place screen, height `size-glow` (420), behi
 
 ### SegmentedControl
 - Track `bg-subtle`, `radius-lg`, padding 3. Segments share the width equally, height 36.
-- Selected segment: gray-6 fill in dark, white with a light shadow in light (see note below), `text-primary` semibold. Others: `text-secondary`.
+- Selected segment: `bg-segment-selected` fill, `text-primary` semibold. Others: `text-secondary`.
 - Text `subheadline` (2 segments) or `footnote` (3 segments, so "Friends only" fits).
 - Role: radio group; selected state on the selected segment.
-
-Note: `bg-raised` and `bg-subtle` are the same color in dark, so the selected segment uses gray-6. Add a semantic token for it (for example `bg-segment-selected`) when the Token reference is next updated.
 
 ### VisibilityControl
 - "Visible to" label with an eye icon 16 (`footnote`, `text-secondary`), then a 3-segment SegmentedControl: Private / Friends only / Public.

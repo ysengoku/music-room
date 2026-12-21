@@ -96,17 +96,18 @@ Themes: `dark` and `light`, following the device. In code, keep these as a theme
  
 | Token | Dark | Light | Alias | Usage |
 |---|---|---|---|---|
-| `bg-page` | `#0b0610` | `#ffffff` | `gray-1` | Screen background. |
+| `bg-page` | `#0b0610` | `#fcfcff` | `gray-1` | Screen background. |
 | `bg-surface` | `#1a191d` | `#faf9fe` | `gray-2` | Grouped sections, sheets and the tab bar on the page. |
-| `bg-raised` | `#232228` | `#ffffff` | `gray-3` | Cards and inputs that sit on bg-surface. |
+| `bg-raised` | `#232228` | `#fcfcff` | `gray-3`/`gray-1` | Cards and inputs that sit on bg-surface. |
 | `bg-subtle` | `#232228` | `#f0eff8` | `gray-3` | Placeholder fills: missing artwork, avatars, skeletons. |
 | `bg-selected` | `#291a4d` | `#f3f0ff` | `violet-3` | Selected rows and the active item in the web sidebar. |
+| `bg-segment-selected` | `#3b3943` | `#fcfcff` | `gray-6`/`gray-1` | Selected segment of the SegmentedControl. |
 | `border` | `#3b3943` | `#dad8e5` | `gray-6` | Dividers between groups and around cards (decorative, not a control edge). |
 | `border-control` | `#6f6c7c` | `#8e8b9d` | `gray-9` | Edges of inputs, outline buttons and unchecked boxes (3:1 against the page). |
 | `border-subtle` | `#2a2930` | `#e8e7f1` | `gray-4` | Hairlines between list rows. |
 | `text-primary` | `#eeedf3` | `#201f29` | `gray-12` | Titles and body text on bg-page and bg-surface. |
 | `text-secondary` | `#b4b2c1` | `#656271` | `gray-11` | Supporting text: artist names, helper text, timestamps, inactive tabs. |
-| `text-on-action` | `#ffffff` | `#ffffff` |  | Text and icons on the action gradient, brand and accent fills. |
+| `text-on-action` | `#ffffff` | `#ffffff` | `white` | Text and icons on the action gradient, brand and accent fills. |
 | `brand` | `#7c3aed` | `#7c3aed` | `violet-9` | Brand violet as a solid: the action gradient's first stop, progress, focus rings, the logo mark. |
 | `brand-text` | `#bba4ff` | `#6d49be` | `violet-11` | Brand-colored text and icons: links, the active tab, selected filter tab. |
 | `accent` | `#c620d3` | `#c620d3` | `magenta-9` | Accent magenta as a solid: the action gradient's second stop, Live badge. |
@@ -368,7 +369,7 @@ Bottom navigation with four tabs: Events, Playlists, Friends, Profile. Icon 22px
 
 Two quiet selectors.
  
-- **Segmented control** (iOS style): a `bg-subtle` track, `radius-lg`; the selected item is a raised pill (`bg-raised`, `text-primary`, semibold), the rest `text-secondary`. Used for visibility (Private / Friends only / Public) under each Settings field, labelled “Visible to”, and for Public / Private and license settings.
+- **Segmented control** (iOS style): a `bg-subtle` track, `radius-lg`; the selected item is a raised pill (`bg-segment-selected`, `text-primary`, semibold), the rest `text-secondary`. Used for visibility (Private / Friends only / Public) under each Settings field, labelled “Visible to”, and for Public / Private and license settings.
 - **Filter tabs**: text tabs with a 2px `brand` underline on the selected one. Used on the Event and Playlist lists: All / Public / Mine / Invited.
  
 Keep both low-key: they are settings, not actions. Each item is at least 36px tall inside a 44px row.
