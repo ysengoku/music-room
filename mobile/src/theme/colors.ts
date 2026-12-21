@@ -51,3 +51,8 @@ const light = {
 } as const satisfies ThemeColors;
 
 export const colors = { dark, light } as const;
+
+export const shadow = {
+  dark: { sheet: "0 -8px 24px rgba(0,0,0,0.5)" },
+  light: { sheet: "0 -8px 24px rgba(32,31,41,0.12)" },
+} as const;

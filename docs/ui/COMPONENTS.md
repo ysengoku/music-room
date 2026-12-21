@@ -41,7 +41,7 @@ These rules apply to every component below.
 - Support the user's text size: no fixed heights on text containers.
 
 **Platform**
-- Gradients: `expo-linear-gradient` with the values from the `gradient` tokens.
+- Gradients: `backgroundImage` with the values from the `gradient` tokens.
 - Icons: Phosphor through `IconContext` (see Icon).
 - SVG images (for example generated avatars later): `react-native-svg`.
 

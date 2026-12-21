@@ -45,14 +45,13 @@ Don't:
 - use the gradient on more than one button per screen;
 - tell states apart by hue alone (always add an icon or a word).
 
-## Gradients (Expo)
+## Gradients
  
-All gradients are `expo-linear-gradient` (iOS, Android, web, Expo Go). Values are in the `gradient` token family.
- 
-- **Action**: `gradient-action`, colors [#7c3aed, #c620d3], start {x:0,y:0}, end {x:1,y:1}.
+All gradients use React Native's `backgroundImage` style on a `View` (iOS, Android, web), with the CSS `linear-gradient()` values from the `gradient` token family. No extra package.
+
+- **Action**: `gradient-action`, top-left to bottom-right.
 - **Progress**: `gradient-progress`, left to right.
-- **Glow**: two layers, absolutely positioned at the top, height `size-glow` (420px), behind the content. See the GlowBackground component for locations and start/end points. Put them in the list header so they scroll away; make a native large-title bar transparent.
-- Don't use React Native's `experimental_backgroundImage` (experimental).
+- **Glow**: two layers, absolutely positioned at the top, height `size-glow` (420px), behind the content. See the GlowBackground component. Put them in the list header so they scroll away; make a native large-title bar transparent.
  
 ## Typography
  
@@ -240,12 +239,12 @@ Warnings. Text uses step 11; step 9 needs dark text on top.
  
 | Token | Value | Usage |
 |---|---|---|
-| `gradient-action` | `linear-gradient(135deg, #7c3aed 0%, #c620d3 100%)` | The one primary action per screen, the play button and mini-player art. expo-linear-gradient colors [brand, accent], start {x:0,y:0}, end {x:1,y:1}. |
-| `gradient-progress` | `linear-gradient(90deg, #7c3aed 0%, #c620d3 100%)` | Playback progress fill. start {x:0,y:0.5}, end {x:1,y:0.5}. |
-| `glow-violet-dark` | `linear-gradient(170deg, rgba(124,58,237,0.80) 0%, rgba(124,58,237,0.32) 35%, rgba(124,58,237,0.10) 65%, rgba(124,58,237,0) 100%)` | Dark theme background glow, layer 1 (from top-left). locations [0, .35, .65, 1], start {x:.1,y:0}, end {x:.3,y:1}. |
-| `glow-magenta-dark` | `linear-gradient(200deg, rgba(198,32,211,0.38) 0%, rgba(198,32,211,0.10) 35%, rgba(198,32,211,0) 60%)` | Dark theme background glow, layer 2 (from top-right). locations [0, .35, .6], start {x:.9,y:0}, end {x:.6,y:1}. |
-| `glow-violet-light` | `linear-gradient(170deg, rgba(124,58,237,0.26) 0%, rgba(124,58,237,0.11) 35%, rgba(124,58,237,0.04) 65%, rgba(124,58,237,0) 100%)` | Light theme glow, layer 1. Same geometry as the dark one. |
-| `glow-magenta-light` | `linear-gradient(200deg, rgba(198,32,211,0.16) 0%, rgba(198,32,211,0.05) 35%, rgba(198,32,211,0) 60%)` | Light theme glow, layer 2. Same geometry as the dark one. |
+| `gradient-action` | `linear-gradient(135deg, #7c3aed 0%, #c620d3 100%)` | The one primary action per screen, the play button and mini-player art. |
+| `gradient-progress` | `linear-gradient(90deg, #7c3aed 0%, #c620d3 100%)` | Playback progress fill. |
+| `glow-violet-dark` | `linear-gradient(170deg, rgba(124,58,237,0.80) 0%, rgba(124,58,237,0.32) 35%, rgba(124,58,237,0.10) 65%, rgba(124,58,237,0) 100%)` | Dark theme background glow, layer 1 (from top-left). |
+| `glow-magenta-dark` | `linear-gradient(200deg, rgba(198,32,211,0.38) 0%, rgba(198,32,211,0.10) 35%, rgba(198,32,211,0) 60%)` | Dark theme background glow, layer 2 (from top-right). |
+| `glow-violet-light` | `linear-gradient(170deg, rgba(124,58,237,0.26) 0%, rgba(124,58,237,0.11) 35%, rgba(124,58,237,0.04) 65%, rgba(124,58,237,0) 100%)` | Light theme glow, layer 1. |
+| `glow-magenta-light` | `linear-gradient(200deg, rgba(198,32,211,0.16) 0%, rgba(198,32,211,0.05) 35%, rgba(198,32,211,0) 60%)` | Light theme glow, layer 2. |
  
 ## Typography
  
@@ -297,6 +296,10 @@ Font: `-apple-system, BlinkMacSystemFont, "SF Pro Text", Roboto, "Segoe UI", sys
 | `size-artwork` | 48px | Track artwork in list rows. |
 | `size-artwork-mini` | 40px | Artwork in the mini player. |
 | `size-glow` | 420px | Height of the background glow layers. |
+| `size-column` | 680px | Max width of the centered column on the web (Auth, Settings, Profile). |
+| `size-dialog` | 480px | Max width of a dialog that replaces a sheet at ≥ 768px. |
+| `size-player-bar` | 72px | Height of the mini-player bar on the web. |
+| `size-sidebar` | 240px | Width of the left sidebar at ≥ 768px. |
  
 ## Shadow
  
@@ -324,19 +327,17 @@ In React Native, draw the primary fill with `expo-linear-gradient` using the val
 ## GlowBackground
 
 The soft light at the top of place screens (see Principles, 2). Task screens don't use it.
- 
-Build it from two `expo-linear-gradient` layers, absolutely positioned at the top (height `size-glow`, 420px), placed BEFORE the content so they sit behind it:
- 
-| Layer | Dark | Light | locations | start → end |
-|---|---|---|---|---|
-| 1, violet, from top-left | `glow-violet-dark` | `glow-violet-light` | [0, .35, .65, 1] | {x:.1,y:0} → {x:.3,y:1} |
-| 2, magenta, from top-right | `glow-magenta-dark` | `glow-magenta-light` | [0, .35, .6] | {x:.9,y:0} → {x:.6,y:1} |
- 
+
+Build it from two layers with `backgroundImage`, absolutely positioned at the top (height `size-glow`, 420px), placed BEFORE the content so they sit behind it:
+
+| Layer | Dark | Light |
+|---|---|---|
+| 1, violet, from top-left | `glow-violet-dark` | `glow-violet-light` |
+| 2, magenta, from top-right | `glow-magenta-dark` | `glow-magenta-light` |
+
 - Put the glow inside the list header so it scrolls away with the content.
 - With a native large-title navigation bar, make the bar transparent so the glow shows under it.
-- On the web, start/end only set the angle; keep the directions near-vertical as above.
 - Text on the glow keeps `text-primary` / `text-secondary`; both pass 4.5:1 at the glow's strongest point.
-- Do not use React Native's `experimental_backgroundImage` yet; it is experimental.
  
 ## TrackRow
 
@@ -448,8 +449,7 @@ What comes from outside, and what was decided or calculated for this project. Ch
 - 44 × 44 minimum target: Apple design tips, Hit Targets. https://developer.apple.com/design/tips/
  
 **Gradients and navigation (implementation)**
-- `expo-linear-gradient` (iOS, Android, web, Expo Go. start/end act as an angle on the web): https://docs.expo.dev/versions/latest/sdk/linear-gradient/
-- React Native `experimental_backgroundImage` is marked experimental: https://reactnative.dev/docs/view-style-props
+- React Native `backgroundImage` style (`linear-gradient()`, iOS, Android, web; stable since it dropped the `experimental_` prefix): https://reactnative.dev/docs/view-style-props
 - Tabs as a left sidebar on wide screens (`tabBarPosition`): React Navigation bottom tabs. https://reactnavigation.org/docs/bottom-tab-navigator/
 - Gradient colors, alpha stops and directions: project decisions from the color review.
  
