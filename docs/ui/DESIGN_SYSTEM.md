@@ -69,7 +69,7 @@ Icons come from [Phosphor](https://phosphoricons.com), installed with the packag
  
 - Default weight `regular` (a 1.5px line at 24px, rounded ends). Set it once with `IconContext.Provider`.
 - `fill` only for an "on" state: the active tab and the voted heart. Everything else stays `regular`. Don't use `thin`, `light`, `bold` or `duotone`.
-- Sizes: 24px by default, 22px in the tab bar, 18px inside buttons.
+- Sizes: `icon-size-md` (24) by default, `icon-size-sm` (22) in the tab bar, `icon-size-xxs` (18) inside buttons. All sizes: see Icon sizes.
 - Color: pass the text color of the context (`text-primary`, `text-secondary`, `brand-text`, `accent-text`). Icons have no colors of their own.
 - **No emoji**.
  
@@ -300,7 +300,17 @@ Font: `-apple-system, BlinkMacSystemFont, "SF Pro Text", Roboto, "Segoe UI", sys
 | `size-dialog` | 480px | Max width of a dialog that replaces a sheet at ≥ 768px. |
 | `size-player-bar` | 72px | Height of the mini-player bar on the web. |
 | `size-sidebar` | 240px | Width of the left sidebar at ≥ 768px. |
- 
+
+## Icon sizes
+
+| Token | Value | Usage |
+|---|---|---|
+| `icon-size-xxs` | 18px | Leading icon in buttons, the mini-player play button, the clear button in search fields. |
+| `icon-size-xs` | 20px | Remove and decline buttons in rows, inline messages. |
+| `icon-size-sm` | 22px | Tab bar, the search icon in search fields. |
+| `icon-size-md` | 24px | Default (`IconContext`), header icon buttons, the vote heart. |
+| `icon-size-lg` | 28px | The play button in the full player. |
+
 ## Shadow
  
 | Token | Dark | Light | Usage |

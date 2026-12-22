@@ -1,4 +1,4 @@
 export { typography } from "./typography";
-export { space, radius, size } from "./metrics";
+export { space, radius, size, iconSize } from "./metrics";
 export { gradient } from "./gradients";
 export { useTheme } from "./useTheme";

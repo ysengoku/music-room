@@ -28,3 +28,11 @@ export const size = {
   playerBar: 72,
   sidebar: 240,
 } as const;
+
+export const iconSize = {
+  xxs: 18,
+  xs: 20,
+  sm: 22,
+  md: 24,
+  lg: 28,
+} as const;
