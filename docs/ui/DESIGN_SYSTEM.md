@@ -56,7 +56,7 @@ All gradients use React Native's `backgroundImage` style on a `View` (iOS, Andro
 ## Typography
  
 The OS font everywhere: San Francisco on iOS, Roboto on Android, the system font on the web (`--font-sans`). No font files. Sizes and line heights follow the iOS Dynamic Type text styles at the default size: `large-title` 34, `title-1` 28, `title-2` 22, `title-3` 20, `headline` 17 semibold, `body` 17, `callout` 16, `subheadline` 15, `footnote` 13, `caption` 12. Two project choices differ from iOS: the title styles are bold (iOS uses regular; `title-3` is semibold here), and `label-caps` (12 bold uppercase, for NOW PLAYING and UP NEXT) is our own. Support Dynamic Type: let these scale with the user's setting.
- 
+
 ## Space, shape and size
  
 - Spacing on a 4px grid: `space-1` 4 … `space-10` 40. Screen side padding `space-4` (16).
@@ -263,7 +263,18 @@ Font: `-apple-system, BlinkMacSystemFont, "SF Pro Text", Roboto, "Segoe UI", sys
 | `footnote` | 13px | 18px | 400 |  | Helper text, password rules, timestamps. |
 | `caption` | 12px | 16px | 500 |  | Tab labels, small metadata. |
 | `label-caps` | 12px | 16px | 700 | 0.06em | Uppercase section labels: NOW PLAYING, UP NEXT, EVENT. |
- 
+
+### Font weights
+
+Use these to change only the weight of a text style (for example, "label bold" or "semibold" in COMPONENTS.md).
+
+| Token | Value |
+|---|---|
+| `font-weight-regular` | 400 |
+| `font-weight-medium` | 500 |
+| `font-weight-semibold` | 600 |
+| `font-weight-bold` | 700 |
+
 ## Spacing
  
 | Token | Value | Usage |
