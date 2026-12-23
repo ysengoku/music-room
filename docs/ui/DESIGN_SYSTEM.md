@@ -308,9 +308,9 @@ Use these to change only the weight of a text style (for example, "label bold" o
 | `size-artwork-mini` | 40px | Artwork in the mini player. |
 | `size-glow` | 420px | Height of the background glow layers. |
 | `size-column` | 680px | Max width of the centered column on the web (Auth, Settings, Profile). |
-| `size-dialog` | 480px | Max width of a dialog that replaces a sheet at ≥ 768px. |
+| `size-dialog` | 480px | Max width of a dialog that replaces a sheet at ≥ `breakpoint-md`. |
 | `size-player-bar` | 72px | Height of the mini-player bar on the web. |
-| `size-sidebar` | 240px | Width of the left sidebar at ≥ 768px. |
+| `size-sidebar` | 240px | Width of the left sidebar at ≥ `breakpoint-md`. |
 
 ## Icon sizes
 
@@ -430,17 +430,17 @@ The web build is the same app (React Native Web) with the same tokens and compon
 
 **Breakpoints** (read with `useWindowDimensions()`)
 
-| Width | Layout |
-|---|---|
-| < 768px | Mobile layout: bottom tab bar, one column. |
-| ≥ 768px | Left sidebar (`size-sidebar`) instead of the tab bar. |
-| ≥ 1024px | Event and Playlist lists use the wide layout (see below). |
+| Token | Width | Layout |
+|---|---|---|
+| — | < 768px | Mobile layout: bottom tab bar, one column. |
+| `breakpoint-md` | ≥ 768px | Left sidebar (`size-sidebar`) instead of the tab bar. Sheets become dialogs. |
+| `breakpoint-lg` | ≥ 1024px | Event and Playlist lists use the wide layout (see below). |
 
 **Layouts**
 - Auth, Settings, Profile: one centered column, max width `size-column` (680px). Empty space on the sides is fine.
 - Event and Playlist lists: grid of cards (A) or list + detail side by side (B). Not decided yet. Build each screen from parts (header, track list, mini player) so the detail can sit in a right pane later.
 - Mini player: a full-width bar at the bottom, height `size-player-bar` (72px), `bg-surface` with `shadow-sheet`.
-- Sheets become centered dialogs ≥ 768px: max width `size-dialog` (480px), `radius-xl`, page dimmed behind.
+- Sheets become centered dialogs ≥ `breakpoint-md`: max width `size-dialog` (480px), `radius-xl`, page dimmed behind.
 
 **Pointer and keyboard states**
 - Hover: rows, sidebar items, outline/text buttons and icon buttons get a `bg-subtle` fill. The primary (gradient) button goes to 90% opacity. Track it with `onHoverIn` / `onHoverOut` of `Pressable` (the `style` callback only gets `pressed`).

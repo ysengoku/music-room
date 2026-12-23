@@ -41,3 +41,8 @@ export const opacity = {
   pressed: 0.7,
   disabled: 0.4,
 } as const;
+
+export const breakpoint = {
+  md: 768,
+  lg: 1024,
+} as const;
