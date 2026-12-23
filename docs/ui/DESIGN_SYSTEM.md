@@ -322,6 +322,13 @@ Use these to change only the weight of a text style (for example, "label bold" o
 | `icon-size-md` | 24px | Default (`IconContext`), header icon buttons, the vote heart. |
 | `icon-size-lg` | 28px | The play button in the full player. |
 
+## Opacity
+
+| Token | Value | Usage |
+|---|---|---|
+| `opacity-pressed` | 0.7 | Any pressable while it is pressed (rows use a `bg-subtle` fill instead). |
+| `opacity-disabled` | 0.4 | Disabled controls without a fill, such as IconButton. |
+
 ## Shadow
  
 | Token | Dark | Light | Usage |
@@ -436,7 +443,7 @@ The web build is the same app (React Native Web) with the same tokens and compon
 - Sheets become centered dialogs ≥ 768px: max width `size-dialog` (480px), `radius-xl`, page dimmed behind.
 
 **Pointer and keyboard states**
-- Hover: rows, sidebar items, outline/text buttons and icon buttons get a `bg-subtle` fill. The primary (gradient) button goes to 90% opacity. Use the `hovered` state of `Pressable`.
+- Hover: rows, sidebar items, outline/text buttons and icon buttons get a `bg-subtle` fill. The primary (gradient) button goes to 90% opacity. Track it with `onHoverIn` / `onHoverOut` of `Pressable` (the `style` callback only gets `pressed`).
 - Cursor: `pointer` on everything you can press.
 - Focus: on keyboard focus only (`:focus-visible`), a 2px `focus-ring` outline, 2px outside the control. Never remove it. This applies on mobile too (external keyboards, switch control).
 - Keyboard: every control can be reached with Tab in reading order. Enter or Space presses; Escape closes dialogs and menus.

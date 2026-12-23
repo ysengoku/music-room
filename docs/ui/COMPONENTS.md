@@ -6,7 +6,7 @@ Reusable components found in the Music Room mockups. Each one is built once and 
 
 1. **Tokens first.** Turn the Token reference in DESIGN_SYSTEM.md into a theme object (dark and light), picked with `useColorScheme()`. Nothing else is started before this exists.
 2. Foundations: Screen, Icon, GlowBackground.
-3. Basics: Button, IconButton, ListRow, Avatar, Artwork, Divider.
+3. Basics: Button, IconButton, BackButton, ListRow, Avatar, Artwork, Divider.
 4. Navigation: TabBar, NavBar, LargeTitleHeader, SectionHeader.
 5. Inputs: TextField, PasswordField, PasswordChecklist, CodeField, SearchField, SegmentedControl, FilterTabs.
 6. Composites: MiniPlayer, MediaHeader, Notice, InvitationCard, ConfirmDialog, HorizontalList, settings sections.
@@ -26,7 +26,8 @@ These rules apply to every component below.
 **Variants and states**
 - One component per purpose. Differences in look are a `variant` or `size` prop (Button primary / outline), and differences in state are props too (`disabled`, `selected`, `error`, `voted`).
 - Make a separate component only when the structure is different (TrackRow vs UserRow). Build those on a shared base (ListRow) so spacing and dividers stay the same.
-- Every pressable component has these states: default, pressed (opacity 0.7, or `bg-subtle` behind rows), disabled, and keyboard focus (2 px `focus-ring` outline, 2 px outside). On the web, add hover (see DESIGN_SYSTEM.md, Web).
+- Every pressable component has these states: default, pressed (`opacity-pressed`, or `bg-subtle` behind rows), disabled, and keyboard focus (2 px `focus-ring` outline, 2 px outside). On the web, add hover (see DESIGN_SYSTEM.md, Web).
+- Track hover and keyboard focus with the `usePressableState` hook (`src/hooks/usePressableState.ts`). On the web it shows the focus ring for keyboard focus only.
 
 **Layout**
 - Components never set their own outer margin. The screen decides the space around them.
@@ -109,13 +110,17 @@ Two gradient layers at the top of a place screen, height `size-glow` (420), behi
   - `text`: no border, `brand-text` label (links like "Forgot password?", "Add genre").
   - `destructive`: transparent, 1.5 px border and label in `danger-text` (Log out).
 - Disabled (any variant): `bg-subtle` fill, `text-secondary` label, no border. Explain why next to it when the reason is not obvious.
-- Pressed: opacity 0.7.
+- Pressed: `opacity-pressed`.
 
 ### IconButton
 - 44 × 44 round hit area, icon 24 (20 for remove / decline in rows), color `text-primary` in headers and `text-secondary` in rows.
 - Always has an accessibility label.
-- Disabled: opacity 0.4.
+- Disabled: `opacity-disabled`.
 - Hover (web): `bg-subtle` circle behind the icon.
+
+### BackButton
+- IconButton with a caret-left icon and the label "Back". Goes back one screen.
+- Used inside NavBar, and alone on screens without a NavBar (event and playlist details, another user's profile).
 
 ### PlayButton
 - Circle with `gradient-action`, icon in `text-on-action` (filled play / pause glyph).
