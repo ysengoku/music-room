@@ -57,9 +57,15 @@ Provides the token values for the current color scheme (dark or light, from the 
 
 ### Screen
 Outer frame of every screen.
-- Background `bg-page`; safe-area padding top and bottom.
+- Background `bg-page`; safe-area padding top and bottom (no bottom padding inside the tabs: the TabBar has it).
 - Prop `glow`: when true, renders GlowBackground behind the content (place screens only; see DESIGN_SYSTEM.md, Principles, 2).
 - Scrolling content scrolls under a transparent top area; the glow scrolls away with the content.
+  - Prop `scroll`: the whole screen scrolls (ScrollView). The glow and the padding scroll with the content.
+  - Prop `list`: the child is a FlatList or SectionList that scrolls by itself. Screen adds no padding. Put ListHeader in `ListHeaderComponent`, and `paddingBottom` from `useScreenPadding` in `contentContainerStyle`. `glow` and `scroll` can't be used with `list`.
+  - Prop `header`: a fixed top bar such as NavBar. It stays in place while the content scrolls, and takes the top safe-area padding. Works with `scroll` and `list` (ListHeader then adds no top padding).
+
+### ListHeader
+Top of a FlatList or SectionList on a `list` screen. Adds the top safe-area padding, and GlowBackground when `glow` is true, so they scroll away with the list.
 
 ### GlowBackground
 Two gradient layers at the top of a place screen, height `size-glow` (420), behind the content. Values and directions: DESIGN_SYSTEM.md, GlowBackground. Not pressable, hidden from accessibility.

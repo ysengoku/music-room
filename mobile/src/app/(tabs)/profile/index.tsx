@@ -10,7 +10,7 @@ export default function ProfileScreen() {
   const theme = useTheme();
   const router = useRouter();
   return (
-    <Screen glow>
+    <Screen glow scroll>
       <View style={styles.settingsButton}>
         <IconButton icon={GearIcon} label="Settings" onPress={() => router.push("/settings")} />
       </View>
