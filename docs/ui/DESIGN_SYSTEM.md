@@ -436,7 +436,7 @@ The web build is the same app (React Native Web) with the same tokens and compon
 - Sheets become centered dialogs ≥ 768px: max width `size-dialog` (480px), `radius-xl`, page dimmed behind.
 
 **Pointer and keyboard states**
-- Hover: rows, sidebar items and outline/text buttons get a `bg-subtle` fill. The primary (gradient) button goes to 90% opacity. Use the `hovered` state of `Pressable`.
+- Hover: rows, sidebar items, outline/text buttons and icon buttons get a `bg-subtle` fill. The primary (gradient) button goes to 90% opacity. Use the `hovered` state of `Pressable`.
 - Cursor: `pointer` on everything you can press.
 - Focus: on keyboard focus only (`:focus-visible`), a 2px `focus-ring` outline, 2px outside the control. Never remove it. This applies on mobile too (external keyboards, switch control).
 - Keyboard: every control can be reached with Tab in reading order. Enter or Space presses; Escape closes dialogs and menus.

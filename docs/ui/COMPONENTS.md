@@ -114,6 +114,8 @@ Two gradient layers at the top of a place screen, height `size-glow` (420), behi
 ### IconButton
 - 44 × 44 round hit area, icon 24 (20 for remove / decline in rows), color `text-primary` in headers and `text-secondary` in rows.
 - Always has an accessibility label.
+- Disabled: opacity 0.4.
+- Hover (web): `bg-subtle` circle behind the icon.
 
 ### PlayButton
 - Circle with `gradient-action`, icon in `text-on-action` (filled play / pause glyph).
