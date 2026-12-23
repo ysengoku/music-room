@@ -1,13 +1,10 @@
-import { Text } from "react-native";
-
+import NavBar from "@/components/NavBar";
 import Screen from "@/components/Screen";
-import { useTheme } from "@/theme";
 
 export default function SettingsScreen() {
-  const theme = useTheme();
   return (
     <Screen>
-      <Text style={{ color: theme.colors.textPrimary }}>Settings</Text>
+      <NavBar title="Settings" />
     </Screen>
   );
 }
