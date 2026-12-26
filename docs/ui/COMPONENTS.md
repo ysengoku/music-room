@@ -27,7 +27,8 @@ These rules apply to every component below.
 - One component per purpose. Differences in look are a `variant` or `size` prop (Button primary / outline), and differences in state are props too (`disabled`, `selected`, `error`, `voted`).
 - Make a separate component only when the structure is different (TrackRow vs UserRow). Build those on a shared base (ListRow) so spacing and dividers stay the same.
 - Every pressable component has these states: default, pressed (`opacity-pressed`, or `bg-subtle` behind rows), disabled, and keyboard focus (2 px `focus-ring` outline, 2 px outside). On the web, add hover (see DESIGN_SYSTEM.md, Web).
-- Track hover and keyboard focus with the `usePressableState` hook (`src/hooks/usePressableState.ts`). On the web it shows the focus ring for keyboard focus only.
+- Build every pressable component on `PressableBase` (`src/components/primitives/PressableBase.tsx`). It adds `role="button"`, the cursor, the focus ring (keyboard focus only on the web), and the pressed and hover states. Choose them with `pressedEffect` and `hoveredEffect`: `"opacity"` or `"fill"` (`bg-subtle`). The defaults are pressed `"opacity"` and hover `"fill"`. Rows use `pressedEffect="fill"`; gradient buttons use `hoveredEffect="opacity"`.
+- The component itself sets only its own look: shape, size, colors and the disabled look. `PressableBase` sets only the cursor when disabled.
 
 **Layout**
 - Components never set their own outer margin. The screen decides the space around them.
@@ -47,7 +48,7 @@ These rules apply to every component below.
 - SVG images (for example generated avatars later): `react-native-svg`.
 
 **Files**
-- Put each component in the folder of its category: `src/components/{layout,navigation,buttons,inputs,display,feedback,composites}/`.
+- Put each component in the folder of its category: `src/components/{layout,navigation,buttons,inputs,display,feedback,composites}/`. `primitives/` holds bases for other components (`PressableBase`); screens don't use them directly, so they are not exported from `index.ts`.
 - Export it from `src/components/index.ts`. Screens import from `@/components`; components import each other by relative path (to avoid import cycles).
 
 ---
@@ -114,12 +115,13 @@ Two gradient layers at the top of a place screen, height `size-glow` (420), behi
 
 ### Button
 - Pill (`radius-pill`), label `headline` (`subheadline` semibold at size 36). Optional leading icon 18, `space-1`–`space-2` from the label.
-- Sizes: 48 (`size-button`, default, full width on forms), 44 (in cards and sheets), 36 (in rows and headers; hit area still 44).
+- Sizes: 48 (`size-button`, default, full width on forms), 44 (in cards and sheets), 40 (Play on the playlist header; hit area still 44), 36 (in rows and headers; hit area still 44).
 - Variants:
   - `primary`: `gradient-action` fill, `text-on-action` label. One per screen.
   - `outline`: transparent, 1.5 px `border-control`, `text-primary` label.
   - `text`: no border, `brand-text` label (links like "Forgot password?", "Add genre").
   - `destructive`: transparent, 1.5 px border and label in `danger-text` (Log out).
+- Side padding `space-4` (16) at every size.
 - Disabled (any variant): `bg-subtle` fill, `text-secondary` label, no border. Explain why next to it when the reason is not obvious.
 - Pressed: `opacity-pressed`.
 

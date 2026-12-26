@@ -326,6 +326,7 @@ Use these to change only the weight of a text style (for example, "label bold" o
 
 | Token | Value | Usage |
 |---|---|---|
+| `opacity-hovered` | 0.9 | The primary (gradient) button on web hover. |
 | `opacity-pressed` | 0.7 | Any pressable while it is pressed (rows use a `bg-subtle` fill instead). |
 | `opacity-disabled` | 0.4 | Disabled controls without a fill, such as IconButton. |
 
@@ -350,7 +351,7 @@ Pill buttons, 48px tall, label in `headline` (17px semibold).
 - **Disabled**: `bg-subtle` fill with `text-secondary` label. Only where a rule is not met yet (Sign up until the password checklist passes); say why next to it.
  
 Minimum touch target `size-hit` (44px). Icons are 18px, `space-1`–`space-2` from the label.
-In React Native, draw the primary fill with `expo-linear-gradient` using the values in `gradient-action`.
+In React Native, draw the primary fill with the `backgroundImage` style, using the `gradient-action` value.
  
 ## GlowBackground
 
@@ -443,7 +444,7 @@ The web build is the same app (React Native Web) with the same tokens and compon
 - Sheets become centered dialogs ≥ `breakpoint-md`: max width `size-dialog` (480px), `radius-xl`, page dimmed behind.
 
 **Pointer and keyboard states**
-- Hover: rows, sidebar items, outline/text buttons and icon buttons get a `bg-subtle` fill. The primary (gradient) button goes to 90% opacity. Track it with `onHoverIn` / `onHoverOut` of `Pressable` (the `style` callback only gets `pressed`).
+- Hover: rows, sidebar items, outline/text/destructive buttons and icon buttons get a `bg-subtle` fill. The primary (gradient) button goes to `opacity-hovered` (0.9). Track it with `onHoverIn` / `onHoverOut` of `Pressable` (the `style` callback only gets `pressed`).
 - Cursor: `pointer` on everything you can press.
 - Focus: on keyboard focus only (`:focus-visible`), a 2px `focus-ring` outline, 2px outside the control. Never remove it. This applies on mobile too (external keyboards, switch control).
 - Keyboard: every control can be reached with Tab in reading order. Enter or Space presses; Escape closes dialogs and menus.

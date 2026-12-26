@@ -1,8 +1,8 @@
-import { Pressable, StyleSheet } from "react-native";
+import { StyleSheet } from "react-native";
 import type { Icon } from "phosphor-react-native";
 
 import { iconSize, opacity, radius, size, useTheme } from "@/theme";
-import { usePressableState } from "@/hooks/usePressableState";
+import PressableBase from "../primitives/PressableBase";
 
 export default function IconButton({
   icon: IconComponent,
@@ -18,28 +18,19 @@ export default function IconButton({
   disabled?: boolean;
 }) {
   const theme = useTheme();
-  const { focused, hovered, handlers } = usePressableState();
 
   return (
-    <Pressable
-      style={({ pressed }) => [
-        styles.iconButtonContainer,
-        pressed && { opacity: opacity.pressed },
-        disabled && styles.iconButtonDisabled,
-        focused && [styles.iconButtonFocused, { outlineColor: theme.colors.focusRing }],
-        hovered && !disabled && { backgroundColor: theme.colors.bgSubtle },
-      ]}
-      aria-label={label}
-      role="button"
-      disabled={disabled}
+    <PressableBase
+      style={[styles.iconButtonContainer, disabled && styles.iconButtonDisabled]}
       onPress={onPress}
-      {...handlers}
+      disabled={disabled}
+      aria-label={label}
     >
       <IconComponent
         size={variant === "row" ? iconSize.xs : iconSize.md}
         color={variant === "row" ? theme.colors.textSecondary : theme.colors.textPrimary}
       />
-    </Pressable>
+    </PressableBase>
   );
 }
 
@@ -50,15 +41,8 @@ const styles = StyleSheet.create({
     borderRadius: radius.pill,
     alignItems: "center",
     justifyContent: "center",
-    cursor: "pointer",
-  },
-  iconButtonFocused: {
-    outlineWidth: 2,
-    outlineStyle: "solid",
-    outlineOffset: 2,
   },
   iconButtonDisabled: {
     opacity: opacity.disabled,
-    cursor: "auto",
   },
 });
