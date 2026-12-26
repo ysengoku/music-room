@@ -2,8 +2,7 @@ import { GearIcon } from "phosphor-react-native";
 import { StyleSheet, Text, View } from "react-native";
 import { useRouter } from "expo-router";
 
-import IconButton from "@/components/IconButton";
-import Screen from "@/components/Screen";
+import { IconButton, Screen } from "@/components";
 import { space, useTheme } from "@/theme";
 
 export default function ProfileScreen() {

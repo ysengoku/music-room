@@ -2,7 +2,7 @@ import { Tabs } from "expo-router";
 import { Platform, Text, useWindowDimensions } from "react-native";
 import { CalendarBlankIcon, PlaylistIcon, UsersIcon, UserCircleIcon } from "phosphor-react-native";
 
-import TabIcon from "@/components/TabIcon";
+import { TabIcon } from "@/components";
 import { breakpoint, fontWeight, size, typography, useTheme } from "@/theme";
 
 export default function TabLayout() {

@@ -1,7 +1,6 @@
 import { Text } from "react-native";
 
-import NavBar from "@/components/NavBar";
-import Screen from "@/components/Screen";
+import { NavBar, Screen } from "@/components";
 import { useTheme } from "@/theme";
 
 export default function SettingsScreen() {

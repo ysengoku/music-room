@@ -3,7 +3,7 @@ import { useRouter } from "expo-router";
 import { XIcon } from "phosphor-react-native";
 
 import BackButton from "./BackButton";
-import IconButton from "./IconButton";
+import IconButton from "../buttons/IconButton";
 import { size, typography, useTheme } from "@/theme";
 
 export default function NavBar({

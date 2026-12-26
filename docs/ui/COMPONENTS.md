@@ -46,6 +46,10 @@ These rules apply to every component below.
 - Icons: Phosphor through `IconContext` (see Icon).
 - SVG images (for example generated avatars later): `react-native-svg`.
 
+**Files**
+- Put each component in the folder of its category: `src/components/{layout,navigation,buttons,inputs,display,feedback,composites}/`.
+- Export it from `src/components/index.ts`. Screens import from `@/components`; components import each other by relative path (to avoid import cycles).
+
 ---
 
 ## 1. Foundations

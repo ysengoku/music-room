@@ -1,7 +1,7 @@
 import { ScrollView, StyleSheet, View } from "react-native";
 
 import GlowBackground from "./GlowBackground";
-import MiniPlayer from "./MiniPlayer";
+import MiniPlayer from "../composites/MiniPlayer";
 import { ScreenHeaderContext, useScreenPadding } from "@/hooks/useScreenPadding";
 import { useTheme } from "@/theme";
 

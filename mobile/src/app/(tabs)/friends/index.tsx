@@ -1,7 +1,6 @@
 import { SectionList, Text } from "react-native";
 
-import ListHeader from "@/components/ListHeader";
-import Screen from "@/components/Screen";
+import { ListHeader, Screen } from "@/components";
 import { useScreenPadding } from "@/hooks/useScreenPadding";
 import { useTheme } from "@/theme";
 
