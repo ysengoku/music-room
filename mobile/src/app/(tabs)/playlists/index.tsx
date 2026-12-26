@@ -11,7 +11,7 @@ export default function PlaylistsScreen() {
 
   // List screen pattern: Screen list + FlatList + ListHeader. See COMPONENTS.md, Screen. (Remove this comment)
   return (
-    <Screen list>
+    <Screen list miniPlayer>
       <FlatList
         // TODO: playlists from the API
         data={[]}

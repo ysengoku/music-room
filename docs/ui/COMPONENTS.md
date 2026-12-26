@@ -63,6 +63,7 @@ Outer frame of every screen.
   - Prop `scroll`: the whole screen scrolls (ScrollView). The glow and the padding scroll with the content.
   - Prop `list`: the child is a FlatList or SectionList that scrolls by itself. Screen adds no padding. Put ListHeader in `ListHeaderComponent`, and `paddingBottom` from `useScreenPadding` in `contentContainerStyle`. `glow` and `scroll` can't be used with `list`.
   - Prop `header`: a fixed top bar such as NavBar. It stays in place while the content scrolls, and takes the top safe-area padding. Works with `scroll` and `list` (ListHeader then adds no top padding).
+  - Prop `miniPlayer`: shows the MiniPlayer under the content (Event and Playlist screens). It stays in place while the content scrolls; on mobile it sits right above the TabBar.
 
 ### ListHeader
 Top of a FlatList or SectionList on a `list` screen. Adds the top safe-area padding, and GlowBackground when `glow` is true, so they scroll away with the list.

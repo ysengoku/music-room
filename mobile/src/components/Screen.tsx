@@ -1,6 +1,7 @@
 import { ScrollView, StyleSheet, View } from "react-native";
 
 import GlowBackground from "./GlowBackground";
+import MiniPlayer from "./MiniPlayer";
 import { ScreenHeaderContext, useScreenPadding } from "@/hooks/useScreenPadding";
 import { useTheme } from "@/theme";
 
@@ -8,6 +9,8 @@ type ScreenProps = {
   children: React.ReactNode;
   /** Fixed top bar, such as NavBar. It doesn't scroll; the top safe-area padding goes above it. */
   header?: React.ReactNode;
+  /** Shows the MiniPlayer under the content. It doesn't scroll. */
+  miniPlayer?: boolean;
 } & (
   | {
       /** Glow at the top of place screens. Not with `list`: put it in ListHeader. */
@@ -24,7 +27,7 @@ type ScreenProps = {
     }
 );
 
-export default function Screen({ children, glow, scroll, list, header }: ScreenProps) {
+export default function Screen({ children, glow, scroll, list, header, miniPlayer }: ScreenProps) {
   const theme = useTheme();
   const { paddingTop, paddingBottom } = useScreenPadding();
   const Container = scroll ? ScrollView : View;
@@ -45,6 +48,7 @@ export default function Screen({ children, glow, scroll, list, header }: ScreenP
           </View>
         </Container>
       </ScreenHeaderContext.Provider>
+      {miniPlayer && <MiniPlayer />}
     </View>
   );
 }
