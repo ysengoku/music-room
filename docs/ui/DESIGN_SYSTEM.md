@@ -56,7 +56,7 @@ All gradients use React Native's `backgroundImage` style on a `View` (iOS, Andro
 ## Typography
  
 The OS font everywhere: San Francisco on iOS, Roboto on Android, the system font on the web (`--font-sans`). No font files. Sizes and line heights follow the iOS Dynamic Type text styles at the default size: `large-title` 34, `title-1` 28, `title-2` 22, `title-3` 20, `headline` 17 semibold, `body` 17, `callout` 16, `subheadline` 15, `footnote` 13, `caption` 12. Two project choices differ from iOS: the title styles are bold (iOS uses regular; `title-3` is semibold here), and `label-caps` (12 bold uppercase, for NOW PLAYING and UP NEXT) is our own. Support Dynamic Type: let these scale with the user's setting.
- 
+
 ## Space, shape and size
  
 - Spacing on a 4px grid: `space-1` 4 … `space-10` 40. Screen side padding `space-4` (16).
@@ -69,7 +69,7 @@ Icons come from [Phosphor](https://phosphoricons.com), installed with the packag
  
 - Default weight `regular` (a 1.5px line at 24px, rounded ends). Set it once with `IconContext.Provider`.
 - `fill` only for an "on" state: the active tab and the voted heart. Everything else stays `regular`. Don't use `thin`, `light`, `bold` or `duotone`.
-- Sizes: 24px by default, 22px in the tab bar, 18px inside buttons.
+- Sizes: `icon-size-md` (24) by default, `icon-size-sm` (22) in the tab bar, `icon-size-xxs` (18) inside buttons. All sizes: see Icon sizes.
 - Color: pass the text color of the context (`text-primary`, `text-secondary`, `brand-text`, `accent-text`). Icons have no colors of their own.
 - **No emoji**.
  
@@ -263,7 +263,18 @@ Font: `-apple-system, BlinkMacSystemFont, "SF Pro Text", Roboto, "Segoe UI", sys
 | `footnote` | 13px | 18px | 400 |  | Helper text, password rules, timestamps. |
 | `caption` | 12px | 16px | 500 |  | Tab labels, small metadata. |
 | `label-caps` | 12px | 16px | 700 | 0.06em | Uppercase section labels: NOW PLAYING, UP NEXT, EVENT. |
- 
+
+### Font weights
+
+Use these to change only the weight of a text style (for example, "label bold" or "semibold" in COMPONENTS.md).
+
+| Token | Value |
+|---|---|
+| `font-weight-regular` | 400 |
+| `font-weight-medium` | 500 |
+| `font-weight-semibold` | 600 |
+| `font-weight-bold` | 700 |
+
 ## Spacing
  
 | Token | Value | Usage |
@@ -297,10 +308,27 @@ Font: `-apple-system, BlinkMacSystemFont, "SF Pro Text", Roboto, "Segoe UI", sys
 | `size-artwork-mini` | 40px | Artwork in the mini player. |
 | `size-glow` | 420px | Height of the background glow layers. |
 | `size-column` | 680px | Max width of the centered column on the web (Auth, Settings, Profile). |
-| `size-dialog` | 480px | Max width of a dialog that replaces a sheet at ≥ 768px. |
+| `size-dialog` | 480px | Max width of a dialog that replaces a sheet at ≥ `breakpoint-md`. |
 | `size-player-bar` | 72px | Height of the mini-player bar on the web. |
-| `size-sidebar` | 240px | Width of the left sidebar at ≥ 768px. |
- 
+| `size-sidebar` | 240px | Width of the left sidebar at ≥ `breakpoint-md`. |
+
+## Icon sizes
+
+| Token | Value | Usage |
+|---|---|---|
+| `icon-size-xxs` | 18px | Leading icon in buttons, the mini-player play button, the clear button in search fields. |
+| `icon-size-xs` | 20px | Remove and decline buttons in rows, inline messages. |
+| `icon-size-sm` | 22px | Tab bar, the search icon in search fields. |
+| `icon-size-md` | 24px | Default (`IconContext`), header icon buttons, the vote heart. |
+| `icon-size-lg` | 28px | The play button in the full player. |
+
+## Opacity
+
+| Token | Value | Usage |
+|---|---|---|
+| `opacity-pressed` | 0.7 | Any pressable while it is pressed (rows use a `bg-subtle` fill instead). |
+| `opacity-disabled` | 0.4 | Disabled controls without a fill, such as IconButton. |
+
 ## Shadow
  
 | Token | Dark | Light | Usage |
@@ -402,20 +430,20 @@ The web build is the same app (React Native Web) with the same tokens and compon
 
 **Breakpoints** (read with `useWindowDimensions()`)
 
-| Width | Layout |
-|---|---|
-| < 768px | Mobile layout: bottom tab bar, one column. |
-| ≥ 768px | Left sidebar (`size-sidebar`) instead of the tab bar. |
-| ≥ 1024px | Event and Playlist lists use the wide layout (see below). |
+| Token | Width | Layout |
+|---|---|---|
+| — | < 768px | Mobile layout: bottom tab bar, one column. |
+| `breakpoint-md` | ≥ 768px | Left sidebar (`size-sidebar`) instead of the tab bar. Sheets become dialogs. |
+| `breakpoint-lg` | ≥ 1024px | Event and Playlist lists use the wide layout (see below). |
 
 **Layouts**
 - Auth, Settings, Profile: one centered column, max width `size-column` (680px). Empty space on the sides is fine.
 - Event and Playlist lists: grid of cards (A) or list + detail side by side (B). Not decided yet. Build each screen from parts (header, track list, mini player) so the detail can sit in a right pane later.
 - Mini player: a full-width bar at the bottom, height `size-player-bar` (72px), `bg-surface` with `shadow-sheet`.
-- Sheets become centered dialogs ≥ 768px: max width `size-dialog` (480px), `radius-xl`, page dimmed behind.
+- Sheets become centered dialogs ≥ `breakpoint-md`: max width `size-dialog` (480px), `radius-xl`, page dimmed behind.
 
 **Pointer and keyboard states**
-- Hover: rows, sidebar items and outline/text buttons get a `bg-subtle` fill. The primary (gradient) button goes to 90% opacity. Use the `hovered` state of `Pressable`.
+- Hover: rows, sidebar items, outline/text buttons and icon buttons get a `bg-subtle` fill. The primary (gradient) button goes to 90% opacity. Track it with `onHoverIn` / `onHoverOut` of `Pressable` (the `style` callback only gets `pressed`).
 - Cursor: `pointer` on everything you can press.
 - Focus: on keyboard focus only (`:focus-visible`), a 2px `focus-ring` outline, 2px outside the control. Never remove it. This applies on mobile too (external keyboards, switch control).
 - Keyboard: every control can be reached with Tab in reading order. Enter or Space presses; Escape closes dialogs and menus.

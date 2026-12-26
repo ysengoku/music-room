@@ -28,3 +28,21 @@ export const size = {
   playerBar: 72,
   sidebar: 240,
 } as const;
+
+export const iconSize = {
+  xxs: 18,
+  xs: 20,
+  sm: 22,
+  md: 24,
+  lg: 28,
+} as const;
+
+export const opacity = {
+  pressed: 0.7,
+  disabled: 0.4,
+} as const;
+
+export const breakpoint = {
+  md: 768,
+  lg: 1024,
+} as const;

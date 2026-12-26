@@ -1,10 +1,5 @@
-import { Text } from "react-native";
-import Screen from "@/components/Screen";
+import { Redirect } from "expo-router";
 
 export default function Index() {
-  return (
-    <Screen glow>
-      <Text>Content</Text>
-    </Screen>
-  );
+  return <Redirect href="/events" />;
 }
