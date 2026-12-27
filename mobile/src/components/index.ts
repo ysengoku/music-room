@@ -45,7 +45,7 @@ export { default as VoteButton } from "./buttons/VoteButton";
 // export { default as TextField } from "./inputs/TextField";
 // export { default as VisibilityControl } from "./inputs/VisibilityControl";
 
-// export { default as Divider } from "./layout/Divider";
+export { default as Divider } from "./layout/Divider";
 export { default as GlowBackground } from "./layout/GlowBackground";
 // export { default as HorizontalList } from "./layout/HorizontalList";
 export { default as ListHeader } from "./layout/ListHeader";
