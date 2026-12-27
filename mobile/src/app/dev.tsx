@@ -1,8 +1,18 @@
+import { PlusIcon } from "phosphor-react-native";
 import { Redirect } from "expo-router";
-import { useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
+import { useState } from "react";
 
-import { Button, Divider, NavBar, PlayButton, Screen, VoteButton } from "@/components";
+import {
+  Button,
+  Divider,
+  LargeTitleHeader,
+  NavBar,
+  PlayButton,
+  Screen,
+  SectionHeader,
+  VoteButton,
+} from "@/components";
 import { space, typography, useTheme } from "@/theme";
 
 // Dev only: a showcase of the shared components. Not reachable in production builds.
@@ -36,6 +46,17 @@ function ComponentsShowcase() {
         <Section title="Layout">
           <Divider />
           <Divider label="or" />
+        </Section>
+
+        <Section title="Navigation">
+          <LargeTitleHeader title="Large Title Header" />
+          <LargeTitleHeader
+            title="Large Title"
+            action={<Button size={36} label="Create" onPress={() => {}} icon={PlusIcon} />}
+          />
+          <SectionHeader label="Section Header" />
+          <SectionHeader label="Section Header" onSeeAll={() => {}} />
+          <SectionHeader label="Section Header" caption="Caption" />
         </Section>
       </View>
     </Screen>

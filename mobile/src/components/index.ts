@@ -54,5 +54,5 @@ export { default as Screen } from "./layout/Screen";
 export { default as BackButton } from "./navigation/BackButton";
 export { default as LargeTitleHeader } from "./navigation/LargeTitleHeader";
 export { default as NavBar } from "./navigation/NavBar";
-// export { default as SectionHeader } from "./navigation/SectionHeader";
+export { default as SectionHeader } from "./navigation/SectionHeader";
 export { default as TabIcon } from "./navigation/TabIcon";
