@@ -16,7 +16,6 @@ export { default as Avatar } from "./display/Avatar";
 // export { default as Chip } from "./display/Chip";
 // export { default as EventRow } from "./display/EventRow";
 // export { default as InvitationRow } from "./display/InvitationRow";
-// export { default as ListRow } from "./display/ListRow";
 // export { default as LiveBadge } from "./display/LiveBadge";
 // export { default as PlaylistRow } from "./display/PlaylistRow";
 // export { default as Tag } from "./display/Tag";

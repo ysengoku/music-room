@@ -35,6 +35,8 @@ export const iconSize = {
   sm: 22,
   md: 24,
   lg: 28,
+  xl: 48,
+  xxl: 120,
 } as const;
 
 export const opacity = {
