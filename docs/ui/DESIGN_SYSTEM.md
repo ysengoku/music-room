@@ -321,6 +321,8 @@ Use these to change only the weight of a text style (for example, "label bold" o
 | `icon-size-sm` | 22px | Tab bar, the search icon in search fields. |
 | `icon-size-md` | 24px | Default (`IconContext`), header icon buttons, the vote heart. |
 | `icon-size-lg` | 28px | The play button in the full player. |
+| `icon-size-xl` | 48px | Placeholder icon on a 120 Artwork tile (about 40% of the tile). |
+| `icon-size-xxl` | 120px | Placeholder icon on a 334 Artwork tile (Player without artwork). |
 
 ## Opacity
 

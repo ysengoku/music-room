@@ -242,13 +242,14 @@ Two gradient layers at the top of a place screen, height `size-glow` (420), behi
 
 ### Artwork
 - Square, sizes 40 (`size-artwork-mini`), 48 (`size-artwork`), 120, 334. Radius `radius-md` up to 48, `radius-lg` at 120, `radius-xl` at 334.
-- With an image: the image, cover-cropped. Without: `bg-subtle` tile with a music-note icon in `text-secondary`. Playlist tile (no artwork): list icon.
+- With an image: the image, cover-cropped. Without: `bg-subtle` tile with a music-note icon in `text-secondary`, icon `icon-size-xxs` at 40, `icon-size-xs` at 48, `icon-size-xl` at 120, `icon-size-xxl` at 334. Playlist tile (no artwork): list icon.
 - Decorative in rows (hidden from accessibility); labelled on the Player.
 
 ### Avatar
 - Circle, sizes 26, 40, 56, 96.
 - With a picture URL (Google): the picture. Without: `bg-selected` circle with the first letter in `brand-text` bold (font about 0.4 × size).
 - If the picture fails to load, fall back to initials.
+- Decorative (hidden from accessibility): the name is always shown next to it.
 
 ### HorizontalList
 - Horizontally scrolling row, side padding `space-4`, `space-3` between tiles, no visible scroll bar. Shows at most 10 items.

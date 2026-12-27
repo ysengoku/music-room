@@ -11,8 +11,8 @@ export { default as VoteButton } from "./buttons/VoteButton";
 // export { default as SettingsGroup } from "./composites/SettingsGroup";
 // export { default as SettingsSection } from "./composites/SettingsSection";
 
-// export { default as Artwork } from "./display/Artwork";
-// export { default as Avatar } from "./display/Avatar";
+export { default as Artwork } from "./display/Artwork";
+export { default as Avatar } from "./display/Avatar";
 // export { default as Chip } from "./display/Chip";
 // export { default as EventRow } from "./display/EventRow";
 // export { default as InvitationRow } from "./display/InvitationRow";

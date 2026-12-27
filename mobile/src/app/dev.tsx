@@ -4,6 +4,8 @@ import { StyleSheet, Text, View } from "react-native";
 import { useState } from "react";
 
 import {
+  Artwork,
+  Avatar,
   Button,
   Divider,
   LargeTitleHeader,
@@ -14,6 +16,8 @@ import {
   VoteButton,
 } from "@/components";
 import { space, typography, useTheme } from "@/theme";
+
+const sampleImage = "https://github.com/ysengoku.png";
 
 // Dev only: a showcase of the shared components. Not reachable in production builds.
 export default function DevScreen() {
@@ -43,10 +47,7 @@ function ComponentsShowcase() {
           <VoteButton voted={voted} voteCount={12} onPress={() => setVoted(!voted)} />
         </Section>
 
-        <Section title="Layout">
-          <Divider />
-          <Divider label="or" />
-        </Section>
+        <Divider />
 
         <Section title="Navigation">
           <LargeTitleHeader title="Large Title Header" />
@@ -58,6 +59,67 @@ function ComponentsShowcase() {
           <SectionHeader label="Section Header" onSeeAll={() => {}} />
           <SectionHeader label="Section Header" caption="Caption" />
         </Section>
+
+        <Divider />
+
+        <Section title="Display">
+          <View style={{ flexDirection: "row", gap: 8 }}>
+            <Artwork size={40} />
+            <Artwork size={40} icon="playlist" />
+            <Artwork size={40} image={sampleImage} />
+            <Artwork size={48} />
+            <Artwork size={48} icon="playlist" />
+            <Artwork size={48} image={sampleImage} />
+          </View>
+          <View style={{ flexDirection: "row", gap: 8 }}>
+            <Artwork size={120} />
+            <Artwork size={120} image={sampleImage} />
+          </View>
+          <View style={{ alignItems: "center" }}>
+            <Artwork size={334} />
+            <Artwork size={334} image={sampleImage} />
+          </View>
+
+          <View style={{ flexDirection: "row", gap: 8 }}>
+            <Avatar size={26} username="Yuko" />
+            <Avatar size={26} username="Yuko" image={sampleImage} />
+            <Avatar size={40} username="Yuko" />
+            <Avatar size={40} username="Yuko" image={sampleImage} />
+            <Avatar size={56} username="Yuko" />
+            <Avatar size={56} username="Yuko" image={sampleImage} />
+          </View>
+          <View style={{ flexDirection: "row", gap: 8 }}>
+            <Avatar size={96} username="Yuko" />
+            <Avatar size={96} username="Yuko" image={sampleImage} />
+          </View>
+        </Section>
+
+        <Divider />
+
+        <Section title="Inputs">
+          <Text>Inputs</Text>
+        </Section>
+
+        <Divider />
+
+        <Section title="Feedback">
+          <Text>Feedback</Text>
+        </Section>
+
+        <Divider />
+
+        <Section title="Composites">
+          <Text>Composites</Text>
+        </Section>
+
+        <Divider />
+
+        <Section title="Layout">
+          <Divider />
+          <Divider label="or" />
+        </Section>
+
+        <Divider />
       </View>
     </Screen>
   );
