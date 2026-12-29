@@ -1,6 +1,7 @@
 import { StyleSheet, Text, View } from "react-native";
 
-import { space, typography, useTheme } from "@/theme";
+import { space, typography, type Theme } from "@/theme";
+import { useThemedStyles } from "@/hooks";
 
 export default function LargeTitleHeader({
   title,
@@ -9,14 +10,11 @@ export default function LargeTitleHeader({
   title: string;
   action?: React.ReactNode;
 }) {
-  const theme = useTheme();
+  const styles = useThemedStyles(createStyles);
 
   return (
     <View style={styles.container}>
-      <Text
-        style={[typography.largeTitle, styles.title, { color: theme.colors.textPrimary }]}
-        role="heading"
-      >
+      <Text style={styles.title} role="heading">
         {title}
       </Text>
       {action}
@@ -24,14 +22,17 @@ export default function LargeTitleHeader({
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flexDirection: "row",
-    alignItems: "center",
-    paddingHorizontal: space[4],
-    gap: space[3],
-  },
-  title: {
-    flex: 1,
-  },
-});
+const createStyles = (theme: Theme) =>
+  StyleSheet.create({
+    container: {
+      flexDirection: "row",
+      alignItems: "center",
+      paddingHorizontal: space[4],
+      gap: space[3],
+    },
+    title: {
+      ...typography.largeTitle,
+      flex: 1,
+      color: theme.colors.textPrimary,
+    },
+  });

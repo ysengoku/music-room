@@ -4,7 +4,8 @@ import { XIcon } from "phosphor-react-native";
 
 import BackButton from "./BackButton";
 import IconButton from "../buttons/IconButton";
-import { size, typography, useTheme } from "@/theme";
+import { size, typography, type Theme } from "@/theme";
+import { useThemedStyles } from "@/hooks";
 
 export default function NavBar({
   title,
@@ -17,7 +18,7 @@ export default function NavBar({
   action?: React.ReactNode;
   close?: boolean;
 }) {
-  const theme = useTheme();
+  const styles = useThemedStyles(createStyles);
   const router = useRouter();
   return (
     <View style={styles.navbar}>
@@ -27,18 +28,11 @@ export default function NavBar({
         <BackButton />
       )}
       <View style={styles.navbarCenter}>
-        <Text
-          style={[styles.navbarText, typography.title3, { color: theme.colors.textPrimary }]}
-          numberOfLines={1}
-          role="heading"
-        >
+        <Text style={styles.title} numberOfLines={1} role="heading">
           {title}
         </Text>
         {subtitle && (
-          <Text
-            style={[styles.navbarText, typography.footnote, { color: theme.colors.textSecondary }]}
-            numberOfLines={1}
-          >
+          <Text style={styles.subtitle} numberOfLines={1}>
             {subtitle}
           </Text>
         )}
@@ -48,19 +42,27 @@ export default function NavBar({
   );
 }
 
-const styles = StyleSheet.create({
-  navbar: {
-    flexDirection: "row",
-    alignItems: "center",
-    minHeight: size.hit,
-  },
-  navbarText: {
-    textAlign: "center",
-  },
-  navbarSide: {
-    width: size.hit,
-  },
-  navbarCenter: {
-    flex: 1,
-  },
-});
+const createStyles = (theme: Theme) =>
+  StyleSheet.create({
+    navbar: {
+      flexDirection: "row",
+      alignItems: "center",
+      minHeight: size.hit,
+    },
+    navbarSide: {
+      width: size.hit,
+    },
+    navbarCenter: {
+      flex: 1,
+    },
+    title: {
+      ...typography.title3,
+      textAlign: "center",
+      color: theme.colors.textPrimary,
+    },
+    subtitle: {
+      ...typography.footnote,
+      textAlign: "center",
+      color: theme.colors.textSecondary,
+    },
+  });

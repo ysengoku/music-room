@@ -2,8 +2,8 @@ import { ScrollView, StyleSheet, View } from "react-native";
 
 import GlowBackground from "./GlowBackground";
 import MiniPlayer from "../composites/MiniPlayer";
-import { ScreenHeaderContext, useScreenPadding } from "@/hooks";
-import { useTheme } from "@/theme";
+import { ScreenHeaderContext, useScreenPadding, useThemedStyles } from "@/hooks";
+import type { Theme } from "@/theme";
 
 type ScreenProps = {
   children: React.ReactNode;
@@ -28,12 +28,12 @@ type ScreenProps = {
 );
 
 export default function Screen({ children, glow, scroll, list, header, miniPlayer }: ScreenProps) {
-  const theme = useTheme();
+  const styles = useThemedStyles(createStyles);
   const { paddingTop, paddingBottom } = useScreenPadding();
   const Container = scroll ? ScrollView : View;
 
   return (
-    <View style={[styles.root, { backgroundColor: theme.colors.bgPage }]}>
+    <View style={styles.root}>
       {header && <View style={{ paddingTop }}>{header}</View>}
       <ScreenHeaderContext.Provider value={header !== undefined}>
         <Container style={styles.container}>
@@ -53,14 +53,16 @@ export default function Screen({ children, glow, scroll, list, header, miniPlaye
   );
 }
 
-const styles = StyleSheet.create({
-  root: {
-    flex: 1,
-  },
-  container: {
-    flex: 1,
-  },
-  content: {
-    flex: 1,
-  },
-});
+const createStyles = (theme: Theme) =>
+  StyleSheet.create({
+    root: {
+      flex: 1,
+      backgroundColor: theme.colors.bgPage,
+    },
+    container: {
+      flex: 1,
+    },
+    content: {
+      flex: 1,
+    },
+  });

@@ -6,8 +6,8 @@ import {
   type ViewStyle,
 } from "react-native";
 
-import { opacity, useTheme } from "@/theme";
-import { usePressableState } from "@/hooks";
+import { opacity, type Theme } from "@/theme";
+import { usePressableState, useThemedStyles } from "@/hooks";
 
 export default function PressableBase({
   style,
@@ -20,16 +20,10 @@ export default function PressableBase({
   pressedEffect?: "opacity" | "fill";
   hoveredEffect?: "opacity" | "fill";
 }) {
-  const theme = useTheme();
+  const styles = useThemedStyles(createStyles);
   const { focused, hovered, handlers } = usePressableState();
-  const pressedStyle =
-    pressedEffect === "opacity"
-      ? { opacity: opacity.pressed }
-      : { backgroundColor: theme.colors.bgSubtle };
-  const hoverStyle =
-    hoveredEffect === "opacity"
-      ? { opacity: opacity.hovered }
-      : { backgroundColor: theme.colors.bgSubtle };
+  const pressedStyle = pressedEffect === "opacity" ? styles.pressedOpacity : styles.fill;
+  const hoveredStyle = hoveredEffect === "opacity" ? styles.hoveredOpacity : styles.fill;
 
   return (
     <Pressable
@@ -37,9 +31,9 @@ export default function PressableBase({
       style={({ pressed }) => [
         styles.pressable,
         style,
-        hovered && !disabled && hoverStyle,
+        hovered && !disabled && hoveredStyle,
         pressed && pressedStyle,
-        focused && [styles.pressableFocused, { outlineColor: theme.colors.focusRing }],
+        focused && styles.pressableFocused,
         disabled && styles.pressableDisabled,
       ]}
       disabled={disabled}
@@ -49,16 +43,27 @@ export default function PressableBase({
   );
 }
 
-const styles = StyleSheet.create({
-  pressable: {
-    cursor: "pointer",
-  },
-  pressableFocused: {
-    outlineWidth: 2,
-    outlineStyle: "solid",
-    outlineOffset: 2,
-  },
-  pressableDisabled: {
-    cursor: "auto",
-  },
-});
+const createStyles = (theme: Theme) =>
+  StyleSheet.create({
+    pressable: {
+      cursor: "pointer",
+    },
+    pressableFocused: {
+      outlineWidth: 2,
+      outlineStyle: "solid",
+      outlineOffset: 2,
+      outlineColor: theme.colors.focusRing,
+    },
+    pressableDisabled: {
+      cursor: "auto",
+    },
+    pressedOpacity: {
+      opacity: opacity.pressed,
+    },
+    hoveredOpacity: {
+      opacity: opacity.hovered,
+    },
+    fill: {
+      backgroundColor: theme.colors.bgSubtle,
+    },
+  });

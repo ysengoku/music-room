@@ -1,7 +1,8 @@
 import { StyleSheet, View } from "react-native";
 import type { Icon } from "phosphor-react-native";
 
-import { iconSize, radius, useTheme } from "@/theme";
+import { iconSize, radius, useTheme, type Theme } from "@/theme";
+import { useThemedStyles } from "@/hooks";
 
 export default function TabIcon({
   focused,
@@ -13,6 +14,7 @@ export default function TabIcon({
   hasNew?: boolean;
 }) {
   const theme = useTheme();
+  const styles = useThemedStyles(createStyles);
   return (
     <View>
       <IconComponent
@@ -20,27 +22,22 @@ export default function TabIcon({
         color={focused ? theme.colors.brandText : theme.colors.textSecondary}
         weight={focused ? "fill" : "regular"}
       />
-      {hasNew && !focused && (
-        <View
-          style={[
-            styles.iconBadge,
-            { backgroundColor: theme.colors.danger, borderColor: theme.colors.bgPage },
-          ]}
-          aria-hidden
-        />
-      )}
+      {hasNew && !focused && <View style={styles.iconBadge} aria-hidden />}
     </View>
   );
 }
 
-const styles = StyleSheet.create({
-  iconBadge: {
-    position: "absolute",
-    top: -2,
-    right: -6,
-    width: 14,
-    height: 14,
-    borderRadius: radius.pill,
-    borderWidth: 2,
-  },
-});
+const createStyles = (theme: Theme) =>
+  StyleSheet.create({
+    iconBadge: {
+      position: "absolute",
+      top: -2,
+      right: -6,
+      width: 14,
+      height: 14,
+      borderRadius: radius.pill,
+      borderWidth: 2,
+      backgroundColor: theme.colors.danger,
+      borderColor: theme.colors.bgPage,
+    },
+  });

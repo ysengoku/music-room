@@ -1,7 +1,8 @@
 import { StyleSheet, Text, View } from "react-native";
 
 import Button from "../buttons/Button";
-import { size, space, typography, useTheme } from "@/theme";
+import { size, space, typography, type Theme } from "@/theme";
+import { useThemedStyles } from "@/hooks";
 
 type SectionHeaderProps = {
   label: string;
@@ -17,37 +18,37 @@ type SectionHeaderProps = {
 );
 
 export default function SectionHeader({ label, onSeeAll, caption }: SectionHeaderProps) {
-  const theme = useTheme();
+  const styles = useThemedStyles(createStyles);
 
   return (
     <View style={[styles.container, onSeeAll && styles.containerWithLink]}>
-      <Text style={[typography.labelCaps, styles.label, { color: theme.colors.textSecondary }]}>
-        {label}
-      </Text>
+      <Text style={styles.label}>{label}</Text>
       {onSeeAll && <Button variant="text" size={36} label="See all" onPress={onSeeAll} />}
-      {caption && (
-        <Text style={[typography.footnote, styles.caption, { color: theme.colors.textSecondary }]}>
-          {caption}
-        </Text>
-      )}
+      {caption && <Text style={styles.caption}>{caption}</Text>}
     </View>
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: space[3],
-  },
-  containerWithLink: {
-    minHeight: size.hit,
-  },
-  label: {
-    flex: 1,
-    paddingLeft: space[4],
-  },
-  caption: {
-    paddingRight: space[4],
-  },
-});
+const createStyles = (theme: Theme) =>
+  StyleSheet.create({
+    container: {
+      flexDirection: "row",
+      alignItems: "center",
+      paddingEnd: space[2],
+      gap: space[3],
+    },
+    containerWithLink: {
+      minHeight: size.hit,
+    },
+    label: {
+      ...typography.labelCaps,
+      flex: 1,
+      paddingLeft: space[4],
+      color: theme.colors.textSecondary,
+    },
+    caption: {
+      ...typography.footnote,
+      paddingRight: space[2],
+      color: theme.colors.textSecondary,
+    },
+  });

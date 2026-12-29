@@ -1,8 +1,9 @@
 import { CaretRightIcon } from "phosphor-react-native";
 import { StyleSheet, Text, View } from "react-native";
 
-import { iconSize, space, typography, useTheme } from "@/theme";
+import { iconSize, space, typography, useTheme, type Theme } from "@/theme";
 import PressableBase from "./PressableBase";
+import { useThemedStyles } from "@/hooks";
 
 export default function ListRow({
   leading,
@@ -22,23 +23,17 @@ export default function ListRow({
   onPress?: () => void;
 }) {
   const theme = useTheme();
-  const rowStyle = [
-    styles.row,
-    { minHeight, borderBottomColor: theme.colors.borderSubtle },
-    highlighted && { backgroundColor: theme.colors.bgSelected },
-  ];
+  const styles = useThemedStyles(createStyles);
+  const rowStyle = [styles.row, { minHeight }, highlighted && styles.highlighted];
   const content = (
     <>
       {leading}
       <View style={styles.textBlock}>
-        <Text style={[typography.headline, { color: theme.colors.textPrimary }]} numberOfLines={1}>
+        <Text style={styles.title} numberOfLines={1}>
           {title}
         </Text>
         {!!subtitle && (
-          <Text
-            style={[typography.subheadline, { color: theme.colors.textSecondary }]}
-            numberOfLines={1}
-          >
+          <Text style={styles.subtitle} numberOfLines={1}>
             {subtitle}
           </Text>
         )}
@@ -58,21 +53,33 @@ export default function ListRow({
       </PressableBase>
     );
   }
-
   return <View style={rowStyle}>{content}</View>;
 }
 
-const styles = StyleSheet.create({
-  row: {
-    flexDirection: "row",
-    alignItems: "center",
-    paddingStart: space[4],
-    paddingEnd: space[2],
-    paddingVertical: space[2],
-    gap: space[3],
-    borderBottomWidth: 1,
-  },
-  textBlock: {
-    flex: 1,
-  },
-});
+const createStyles = (theme: Theme) =>
+  StyleSheet.create({
+    row: {
+      flexDirection: "row",
+      alignItems: "center",
+      paddingStart: space[4],
+      paddingEnd: space[2],
+      paddingVertical: space[2],
+      gap: space[3],
+      borderBottomWidth: 1,
+      borderBottomColor: theme.colors.borderSubtle,
+    },
+    highlighted: {
+      backgroundColor: theme.colors.bgSelected,
+    },
+    textBlock: {
+      flex: 1,
+    },
+    title: {
+      ...typography.headline,
+      color: theme.colors.textPrimary,
+    },
+    subtitle: {
+      ...typography.subheadline,
+      color: theme.colors.textSecondary,
+    },
+  });

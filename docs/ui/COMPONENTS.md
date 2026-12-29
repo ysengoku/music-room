@@ -105,7 +105,7 @@ Two gradient layers at the top of a place screen, height `size-glow` (420), behi
 - Title has the `header` role.
 
 ### SectionHeader
-- Label: `label-caps`, `text-secondary`, left padding `space-4`, row at least 44 tall when it has a link.
+- Label: `label-caps`, `text-secondary`, left padding `space-4`, right padding `space-2` (8; the right element adds its own 8), row at least 44 tall when it has a link.
 - Optional right element: a text Button ("See all") in `brand-text` semibold, or a caption in `footnote` `text-secondary`.
 - "See all" appears only when there are more items than the section shows.
 
@@ -121,7 +121,7 @@ Two gradient layers at the top of a place screen, height `size-glow` (420), behi
   - `outline`: transparent, 1.5 px `border-control`, `text-primary` label.
   - `text`: no border, `brand-text` label (links like "Forgot password?", "Add genre").
   - `destructive`: transparent, 1.5 px border and label in `danger-text` (Log out).
-- Side padding `space-4` (16) at every size.
+- Side padding `space-4` (16) at every size; `space-2` (8) for `text` (no border or fill, so the label lines up with other trailing text).
 - Disabled (any variant): `bg-subtle` fill, `text-secondary` label, no border. Explain why next to it when the reason is not obvious.
 - Pressed: `opacity-pressed`.
 

@@ -1,7 +1,8 @@
 import { MusicNotesIcon, PlaylistIcon } from "phosphor-react-native";
 import { Image, StyleSheet, View } from "react-native";
 
-import { iconSize, radius, useTheme } from "@/theme";
+import { iconSize, radius, useTheme, type Theme } from "@/theme";
+import { useThemedStyles } from "@/hooks";
 
 type ArtworkSize = 40 | 48 | 120 | 334;
 type ArtworkIcon = "musicNote" | "playlist";
@@ -25,6 +26,7 @@ export default function Artwork({
   icon?: ArtworkIcon;
 }) {
   const theme = useTheme();
+  const styles = useThemedStyles(createStyles);
   const IconElement = icon === "playlist" ? PlaylistIcon : MusicNotesIcon;
 
   return (
@@ -32,7 +34,7 @@ export default function Artwork({
       style={[
         styles.container,
         { width: size, height: size, borderRadius: sizeStyle[size].radius },
-        !image && { backgroundColor: theme.colors.bgSubtle },
+        !image && styles.placeholder,
       ]}
       aria-label={label}
       aria-hidden={!label}
@@ -46,10 +48,14 @@ export default function Artwork({
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    alignItems: "center",
-    justifyContent: "center",
-    overflow: "hidden",
-  },
-});
+const createStyles = (theme: Theme) =>
+  StyleSheet.create({
+    container: {
+      alignItems: "center",
+      justifyContent: "center",
+      overflow: "hidden",
+    },
+    placeholder: {
+      backgroundColor: theme.colors.bgSubtle,
+    },
+  });

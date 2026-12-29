@@ -1,23 +1,34 @@
 import { StyleSheet, View } from "react-native";
-import { size, useTheme } from "@/theme";
+
+import { size, type Theme } from "@/theme";
+import { useThemedStyles } from "@/hooks";
 
 export default function GlowBackground() {
-  const theme = useTheme();
+  const styles = useThemedStyles(createStyles);
   return (
     <View style={styles.glowBackground} aria-hidden>
-      <View style={[StyleSheet.absoluteFill, { backgroundImage: theme.glow.violet }]} />
-      <View style={[StyleSheet.absoluteFill, { backgroundImage: theme.glow.magenta }]} />
+      <View style={styles.violet} />
+      <View style={styles.magenta} />
     </View>
   );
 }
 
-const styles = StyleSheet.create({
-  glowBackground: {
-    position: "absolute",
-    top: 0,
-    left: 0,
-    right: 0,
-    height: size.glow,
-    pointerEvents: "none",
-  },
-});
+const createStyles = (theme: Theme) =>
+  StyleSheet.create({
+    glowBackground: {
+      position: "absolute",
+      top: 0,
+      left: 0,
+      right: 0,
+      height: size.glow,
+      pointerEvents: "none",
+    },
+    violet: {
+      ...StyleSheet.absoluteFill,
+      backgroundImage: theme.glow.violet,
+    },
+    magenta: {
+      ...StyleSheet.absoluteFill,
+      backgroundImage: theme.glow.magenta,
+    },
+  });

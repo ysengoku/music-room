@@ -1,7 +1,8 @@
 import { Image, StyleSheet, Text, View } from "react-native";
 import { useState } from "react";
 
-import { fontWeight, radius, useTheme } from "@/theme";
+import { fontWeight, radius, type Theme } from "@/theme";
+import { useThemedStyles } from "@/hooks";
 
 type AvatarSize = 26 | 40 | 56 | 96;
 
@@ -14,21 +15,15 @@ export default function Avatar({
   username: string;
   image?: string;
 }) {
-  const theme = useTheme();
+  const styles = useThemedStyles(createStyles);
   const initialSize = Math.round(size * 0.4);
   const [failedImage, setFailedImage] = useState<string>();
   const showImage = image && image !== failedImage;
 
   return (
-    <View
-      style={[
-        styles.container,
-        { width: size, height: size, backgroundColor: theme.colors.bgSelected },
-      ]}
-      aria-hidden
-    >
+    <View style={[styles.container, { width: size, height: size }]} aria-hidden>
       {!showImage && (
-        <Text style={[styles.initial, { color: theme.colors.brandText, fontSize: initialSize }]}>
+        <Text style={[styles.initial, { fontSize: initialSize }]}>
           {username.slice(0, 1).toUpperCase()}
         </Text>
       )}
@@ -44,14 +39,17 @@ export default function Avatar({
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    alignItems: "center",
-    justifyContent: "center",
-    borderRadius: radius.pill,
-    overflow: "hidden",
-  },
-  initial: {
-    fontWeight: fontWeight.bold,
-  },
-});
+const createStyles = (theme: Theme) =>
+  StyleSheet.create({
+    container: {
+      alignItems: "center",
+      justifyContent: "center",
+      borderRadius: radius.pill,
+      overflow: "hidden",
+      backgroundColor: theme.colors.bgSelected,
+    },
+    initial: {
+      color: theme.colors.brandText,
+      fontWeight: fontWeight.bold,
+    },
+  });
