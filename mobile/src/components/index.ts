@@ -48,7 +48,7 @@ export { default as UserRow } from "./display/UserRow";
 
 export { default as Divider } from "./layout/Divider";
 export { default as GlowBackground } from "./layout/GlowBackground";
-// export { default as HorizontalList } from "./layout/HorizontalList";
+export { default as HorizontalList } from "./layout/HorizontalList";
 export { default as ListHeader } from "./layout/ListHeader";
 export { default as Screen } from "./layout/Screen";
 

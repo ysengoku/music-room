@@ -9,6 +9,7 @@ import {
   Button,
   Divider,
   FriendTile,
+  HorizontalList,
   LargeTitleHeader,
   NavBar,
   PlayButton,
@@ -21,6 +22,23 @@ import {
 import { space, typography, useTheme } from "@/theme";
 
 const sampleImage = "https://github.com/ysengoku.png";
+
+const sampleFriends = [
+  { id: "1", username: "mika" },
+  { id: "2", username: "noa", image: sampleImage },
+  { id: "3", username: "rio" },
+  { id: "4", username: "tom" },
+  { id: "5", username: "a_very_long_username" },
+  { id: "6", username: "sam" },
+];
+
+const samplePlaylists = [
+  { id: "1", name: "Sunday Chill", image: sampleImage, trackCount: 12 },
+  { id: "2", name: "Focus", trackCount: 8 },
+  { id: "3", name: "A playlist with a very long name", trackCount: 1 },
+  { id: "4", name: "Workout", image: sampleImage, trackCount: 24 },
+  { id: "5", name: "Late Night", trackCount: 0 },
+];
 
 // Dev only: a showcase of the shared components. Not reachable in production builds.
 export default function DevScreen() {
@@ -163,6 +181,32 @@ function ComponentsShowcase() {
         <Section title="Layout">
           <Divider />
           <Divider label="or" />
+
+          <Subsection title="HorizontalList">
+            <View style={{ marginHorizontal: -space[4], marginVertical: space[1] }}>
+              <HorizontalList
+                data={sampleFriends}
+                keyExtractor={(friend) => friend.id}
+                renderItem={(friend) => (
+                  <FriendTile username={friend.username} image={friend.image} onPress={() => {}} />
+                )}
+              />
+            </View>
+            <View style={{ marginHorizontal: -space[4], marginVertical: space[1] }}>
+              <HorizontalList
+                data={samplePlaylists}
+                keyExtractor={(playlist) => playlist.id}
+                renderItem={(playlist) => (
+                  <PlaylistCard
+                    name={playlist.name}
+                    image={playlist.image}
+                    trackCount={playlist.trackCount}
+                    onPress={() => {}}
+                  />
+                )}
+              />
+            </View>
+          </Subsection>
         </Section>
 
         <Divider />
