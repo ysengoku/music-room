@@ -1,6 +1,6 @@
 import { View } from "react-native";
 
-import { useScreenPadding } from "@/hooks/useScreenPadding";
+import { useScreenPadding } from "@/hooks";
 import GlowBackground from "./GlowBackground";
 
 export default function ListHeader({

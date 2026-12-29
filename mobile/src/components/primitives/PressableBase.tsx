@@ -5,8 +5,9 @@ import {
   type StyleProp,
   type ViewStyle,
 } from "react-native";
+
 import { opacity, useTheme } from "@/theme";
-import { usePressableState } from "@/hooks/usePressableState";
+import { usePressableState } from "@/hooks";
 
 export default function PressableBase({
   style,

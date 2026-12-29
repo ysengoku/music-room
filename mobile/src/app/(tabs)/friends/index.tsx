@@ -1,7 +1,7 @@
 import { SectionList, Text } from "react-native";
 
 import { ListHeader, Screen } from "@/components";
-import { useScreenPadding } from "@/hooks/useScreenPadding";
+import { useScreenPadding } from "@/hooks";
 import { useTheme } from "@/theme";
 
 export default function FriendsScreen() {
