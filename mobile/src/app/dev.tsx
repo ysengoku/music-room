@@ -8,9 +8,11 @@ import {
   Avatar,
   Button,
   Divider,
+  FriendTile,
   LargeTitleHeader,
   NavBar,
   PlayButton,
+  PlaylistCard,
   Screen,
   SectionHeader,
   UserRow,
@@ -116,6 +118,25 @@ function ComponentsShowcase() {
             <UserRow username="Milo" trailing={{ kind: "invite", onInvite: () => {} }} />
             <UserRow username="Mika" trailing={{ kind: "status", status: "Collaborator" }} />
             <UserRow username="Jun" trailing={{ kind: "remove", onRemove: () => {} }} />
+          </Subsection>
+
+          <Subsection title="User tile">
+            <View style={{ flexDirection: "row", gap: 8 }}>
+              <FriendTile username="Yuko" image={sampleImage} onPress={() => {}} />
+              <FriendTile username="Yuko" onPress={() => {}} />
+            </View>
+          </Subsection>
+
+          <Subsection title="Playlist card">
+            <View style={{ flexDirection: "row", gap: 8 }}>
+              <PlaylistCard
+                name="Sunday chill"
+                image={sampleImage}
+                trackCount={5}
+                onPress={() => {}}
+              />
+              <PlaylistCard name="Christmas" trackCount={15} onPress={() => {}} />
+            </View>
           </Subsection>
         </Section>
 

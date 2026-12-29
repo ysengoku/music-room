@@ -253,8 +253,8 @@ Two gradient layers at the top of a place screen, height `size-glow` (420), behi
 
 ### HorizontalList
 - Horizontally scrolling row, side padding `space-4`, `space-3` between tiles, no visible scroll bar. Shows at most 10 items.
-- FriendTile: Avatar 56, name `footnote` under it, width 64, one line.
-- PlaylistCard: Artwork 120, name `subheadline` semibold, "N tracks" `footnote` `text-secondary`, width 120.
+- FriendTile: Avatar 56, name `footnote` `text-primary` under it (`space-1` gap), width 64, one line. Pressable (opens the profile); hover goes to `opacity-hovered`.
+- PlaylistCard: Artwork 120 (playlist tile when there is no image), name `subheadline` semibold `text-primary` (one line), "N tracks" `footnote` `text-secondary`, `space-1` gap, width 120. Pressable (opens the playlist); hover goes to `opacity-hovered`.
 
 ## 6. Chips and small labels
 
