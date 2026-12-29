@@ -13,6 +13,7 @@ import {
   PlayButton,
   Screen,
   SectionHeader,
+  UserRow,
   VoteButton,
 } from "@/components";
 import { space, typography, useTheme } from "@/theme";
@@ -63,35 +64,59 @@ function ComponentsShowcase() {
         <Divider />
 
         <Section title="Display">
-          <View style={{ flexDirection: "row", gap: 8 }}>
-            <Artwork size={40} />
-            <Artwork size={40} icon="playlist" />
-            <Artwork size={40} image={sampleImage} />
-            <Artwork size={48} />
-            <Artwork size={48} icon="playlist" />
-            <Artwork size={48} image={sampleImage} />
-          </View>
-          <View style={{ flexDirection: "row", gap: 8 }}>
-            <Artwork size={120} />
-            <Artwork size={120} image={sampleImage} />
-          </View>
-          <View style={{ alignItems: "center" }}>
-            <Artwork size={334} />
-            <Artwork size={334} image={sampleImage} />
-          </View>
+          <Subsection title="Artwork">
+            <View style={{ flexDirection: "row", gap: 8 }}>
+              <Artwork size={40} />
+              <Artwork size={40} icon="playlist" />
+              <Artwork size={40} image={sampleImage} />
+              <Artwork size={48} />
+              <Artwork size={48} icon="playlist" />
+              <Artwork size={48} image={sampleImage} />
+            </View>
+            <View style={{ flexDirection: "row", gap: 8 }}>
+              <Artwork size={120} />
+              <Artwork size={120} image={sampleImage} />
+            </View>
+            <View style={{ alignItems: "center" }}>
+              <Artwork size={334} />
+              <Artwork size={334} image={sampleImage} />
+            </View>
+          </Subsection>
 
-          <View style={{ flexDirection: "row", gap: 8 }}>
-            <Avatar size={26} username="Yuko" />
-            <Avatar size={26} username="Yuko" image={sampleImage} />
-            <Avatar size={40} username="Yuko" />
-            <Avatar size={40} username="Yuko" image={sampleImage} />
-            <Avatar size={56} username="Yuko" />
-            <Avatar size={56} username="Yuko" image={sampleImage} />
-          </View>
-          <View style={{ flexDirection: "row", gap: 8 }}>
-            <Avatar size={96} username="Yuko" />
-            <Avatar size={96} username="Yuko" image={sampleImage} />
-          </View>
+          <Subsection title="Avatar">
+            <View style={{ flexDirection: "row", gap: 8 }}>
+              <Avatar size={26} username="Yuko" />
+              <Avatar size={26} username="Yuko" image={sampleImage} />
+              <Avatar size={40} username="Yuko" />
+              <Avatar size={40} username="Yuko" image={sampleImage} />
+              <Avatar size={56} username="Yuko" />
+              <Avatar size={56} username="Yuko" image={sampleImage} />
+            </View>
+            <View style={{ flexDirection: "row", gap: 8 }}>
+              <Avatar size={96} username="Yuko" />
+              <Avatar size={96} username="Yuko" image={sampleImage} />
+            </View>
+          </Subsection>
+
+          <Subsection title="User row">
+            <UserRow
+              username="Yuko"
+              image={sampleImage}
+              trailing={{ kind: "link", onPress: () => {} }}
+            />
+            <UserRow
+              username="Rio"
+              trailing={{ kind: "request", onAccept: () => {}, onDecline: () => {} }}
+            />
+            <UserRow
+              username="Tom"
+              subtitle="Request sent"
+              trailing={{ kind: "sent", onCancel: () => {} }}
+            />
+            <UserRow username="Milo" trailing={{ kind: "invite", onInvite: () => {} }} />
+            <UserRow username="Mika" trailing={{ kind: "status", status: "Collaborator" }} />
+            <UserRow username="Jun" trailing={{ kind: "remove", onRemove: () => {} }} />
+          </Subsection>
         </Section>
 
         <Divider />
@@ -136,6 +161,17 @@ function Section({ title, children }: { title: string; children: React.ReactNode
   );
 }
 
+function Subsection({ title, children }: { title: string; children: React.ReactNode }) {
+  const theme = useTheme();
+
+  return (
+    <View style={styles.subsection}>
+      <Text style={[typography.footnote, { color: theme.colors.textSecondary }]}>{title}</Text>
+      {children}
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
   content: {
     padding: space[4],
@@ -143,6 +179,9 @@ const styles = StyleSheet.create({
   },
   section: {
     gap: space[4],
+  },
+  subsection: {
+    gap: space[2],
   },
   row: {
     flexDirection: "row",

@@ -20,7 +20,7 @@ export { default as Avatar } from "./display/Avatar";
 // export { default as PlaylistRow } from "./display/PlaylistRow";
 // export { default as Tag } from "./display/Tag";
 // export { default as TrackRow } from "./display/TrackRow";
-// export { default as UserRow } from "./display/UserRow";
+export { default as UserRow } from "./display/UserRow";
 // export { default as VisibilityLabel } from "./display/VisibilityLabel";
 
 // export { default as ActivityLine } from "./feedback/ActivityLine";
