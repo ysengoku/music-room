@@ -21,7 +21,7 @@ export { default as FriendTile } from "./display/FriendTile";
 export { default as PlaylistCard } from "./display/PlaylistCard";
 // export { default as PlaylistRow } from "./display/PlaylistRow";
 // export { default as Tag } from "./display/Tag";
-// export { default as TrackRow } from "./display/TrackRow";
+export { default as TrackRow } from "./display/TrackRow";
 export { default as UserRow } from "./display/UserRow";
 // export { default as VisibilityLabel } from "./display/VisibilityLabel";
 

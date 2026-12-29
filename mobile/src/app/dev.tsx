@@ -16,6 +16,7 @@ import {
   PlaylistCard,
   Screen,
   SectionHeader,
+  TrackRow,
   UserRow,
   VoteButton,
 } from "@/components";
@@ -51,6 +52,7 @@ export default function DevScreen() {
 function ComponentsShowcase() {
   const [playing, setPlaying] = useState(false);
   const [voted, setVoted] = useState(false);
+  const [inList, setInList] = useState(false);
 
   return (
     <Screen scroll header={<NavBar title="Components" />}>
@@ -116,6 +118,40 @@ function ComponentsShowcase() {
               <Avatar size={96} username="Yuko" />
               <Avatar size={96} username="Yuko" image={sampleImage} />
             </View>
+          </Subsection>
+
+          <Subsection title="Track row">
+            <TrackRow
+              name="Holocene"
+              artist="Bon Iver"
+              image={sampleImage}
+              trailing={{
+                kind: "vote",
+                voted: voted,
+                voteCount: 12,
+                onPress: () => setVoted(!voted),
+              }}
+            />
+            <TrackRow
+              name="Nightcall"
+              artist="Kavinsky"
+              highlighted
+              trailing={{ kind: "edit", onRemove: () => {}, onDragStart: () => {} }}
+            />
+            <TrackRow
+              name="Get Lucky"
+              artist="Daft Punk"
+              trailing={{ kind: "add", inList: inList, onAdd: () => setInList(true) }}
+            />
+            <TrackRow
+              name="Around the World"
+              artist="Daft Punk"
+              trailing={{ kind: "add", inList: true, onAdd: () => {} }}
+            />
+            <TrackRow
+              name="Harder, Better, Faster, Stronger (a very long title)"
+              artist="Daft Punk"
+            />
           </Subsection>
 
           <Subsection title="User row">
