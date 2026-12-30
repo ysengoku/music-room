@@ -289,9 +289,10 @@ Two gradient layers at the top of a place screen, height `size-glow` (420), behi
 <img src="img/components/feedback.webp" alt="Feedback" width="600">
 
 ### Notice
-- Inline message: icon 20 + text `subheadline`, padding 12 / 14, `radius-md`.
-- `error`: `danger-text` on red-3. `warning`: `warning-text` on amber-3. Bold lead sentence, then the explanation.
-- `info`: no background, eye icon `icon-size-inline` (14) + `footnote` `text-secondary`.
+- Inline message: icon + text, `space-2` (8) between them. The text wraps under itself, not under the icon.
+- `error` and `warning`: `WarningCircle` icon `icon-size-xs` (20), text `subheadline` with a bold lead sentence, then the optional explanation. Padding `space-3` / `space-4` (12 / 16), `radius-md`. `error`: `danger-text` on `bg-danger`. `warning`: `warning-text` on `bg-warning`.
+- `info`: no background and no padding, so it lines up with the content around it. Eye icon `icon-size-inline` (14), one sentence in `footnote` `text-secondary`.
+- Content by `kind`: `{ kind: "error" | "warning"; lead; explanation? }` or `{ kind: "info"; lead }`.
 - Error uses the alert role; warning and info are plain text.
 
 Note: red-3 and amber-3 have no semantic tokens yet. Add them (for example `bg-danger`, `bg-warning`) when the Token reference is next updated.

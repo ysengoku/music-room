@@ -27,7 +27,7 @@ export { default as UserRow } from "./display/UserRow";
 // export { default as ActivityLine } from "./feedback/ActivityLine";
 // export { default as ConfirmDialog } from "./feedback/ConfirmDialog";
 // export { default as InvitationCard } from "./feedback/InvitationCard";
-// export { default as Notice } from "./feedback/Notice";
+export { default as Notice } from "./feedback/Notice";
 // export { default as StatusText } from "./feedback/StatusText";
 
 // export { default as CheckboxRow } from "./inputs/CheckboxRow";

@@ -26,6 +26,7 @@ Use the semantic tokens in product code, not the raw steps:
 | `bg-raised` | Inputs and cards on a surface |
 | `bg-subtle` | Missing artwork, avatars, skeletons, segmented-control track |
 | `bg-selected` | Selected rows, chips, the active web-sidebar item |
+| `bg-danger`, `bg-warning` | Backgrounds of error and warning Notices |
 | `text-primary` / `text-secondary` | Main and supporting text |
 | `brand` / `brand-text` | Violet solid / violet text and icons |
 | `accent` / `accent-text` | Magenta solid / magenta text and icons |
@@ -111,6 +112,8 @@ Themes: `dark` and `light`, following the device. In code, keep these as a theme
 | `bg-subtle` | `#232228` | `#f0eff8` | `gray-3` | Placeholder fills: missing artwork, avatars, skeletons. |
 | `bg-selected` | `#291a4d` | `#f3f0ff` | `violet-3` | Selected rows and the active item in the web sidebar. |
 | `bg-segment-selected` | `#3b3943` | `#fcfcff` | `gray-6`/`gray-1` | Selected segment of the SegmentedControl. |
+| `bg-danger` | `#3b1219` | `#feebec` | `red-3` | Background of an error Notice. |
+| `bg-warning` | `#302008` | `#fff7c2` | `amber-3` | Background of a warning Notice. |
 | `border` | `#3b3943` | `#dad8e5` | `gray-6` | Dividers between groups and around cards (decorative, not a control edge). |
 | `border-control` | `#6f6c7c` | `#8e8b9d` | `gray-9` | Edges of inputs, outline buttons and unchecked boxes (3:1 against the page). |
 | `border-subtle` | `#2a2930` | `#e8e7f1` | `gray-4` | Hairlines between list rows. |

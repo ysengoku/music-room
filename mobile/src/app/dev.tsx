@@ -16,6 +16,7 @@ import {
   LargeTitleHeader,
   LiveBadge,
   NavBar,
+  Notice,
   PlayButton,
   PlaylistCard,
   PlaylistRow,
@@ -286,6 +287,17 @@ function ComponentsShowcase() {
 
         <Section title="Feedback">
           <Text>Feedback</Text>
+          <Subsection title="Notice">
+            <Notice notice={{ kind: "error", lead: "Incorrect email or password." }} />
+            <Notice
+              notice={{
+                kind: "warning",
+                lead: "You cannot vote here.",
+                explanation: "Votes count only within 200m of the venue, 20:00 - 02:00.",
+              }}
+            />
+            <Notice notice={{ kind: "info", lead: "View only. You cannot edit this playlist." }} />
+          </Subsection>
         </Section>
 
         <Divider />
