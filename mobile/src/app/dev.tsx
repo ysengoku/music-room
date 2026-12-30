@@ -8,6 +8,7 @@ import {
   Avatar,
   Button,
   Divider,
+  EventRow,
   FriendTile,
   HorizontalList,
   InvitationRow,
@@ -42,6 +43,9 @@ const samplePlaylists = [
   { id: "4", name: "Workout", image: sampleImage, trackCount: 24 },
   { id: "5", name: "Late Night", trackCount: 0 },
 ];
+
+const liveStart = new Date(Date.now() - 60 * 60 * 1000);
+const liveEnd = new Date(Date.now() + 3 * 60 * 60 * 1000);
 
 // Dev only: a showcase of the shared components. Not reachable in production builds.
 export default function DevScreen() {
@@ -173,7 +177,44 @@ function ComponentsShowcase() {
             />
             <UserRow username="Milo" trailing={{ kind: "invite", onInvite: () => {} }} />
             <UserRow username="Mika" trailing={{ kind: "status", status: "Collaborator" }} />
-            <UserRow username="Jun" trailing={{ kind: "remove", onRemove: () => {} }} />
+            <UserRow
+              username="very_very_looooooong_username"
+              trailing={{ kind: "remove", onRemove: () => {} }}
+            />
+          </Subsection>
+
+          <Subsection title="Event row">
+            <EventRow
+              name="Friday Rooftop"
+              schedule={{
+                start: liveStart,
+                end: liveEnd,
+                place: "Rooftop, Paris",
+              }}
+              host="alex"
+              visibility="public"
+              isLive
+              onPress={() => {}}
+            />
+            <EventRow
+              name="Beach Sunset"
+              schedule={{
+                start: new Date(2027, 0, 9, 17, 0),
+                end: new Date(2027, 0, 9, 22, 0),
+                place: "Marseille",
+              }}
+              host="mika"
+              visibility="private"
+              isLive={false}
+              onPress={() => {}}
+            />
+            <EventRow
+              name="Office Party with a very very long name"
+              host="very_very_looooooong_username"
+              visibility="public"
+              isLive={false}
+              onPress={() => {}}
+            />
           </Subsection>
 
           <Subsection title="Playlist row">

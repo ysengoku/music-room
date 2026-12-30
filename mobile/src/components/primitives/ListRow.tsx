@@ -9,6 +9,7 @@ export default function ListRow({
   leading,
   title,
   subtitle,
+  badge,
   trailing,
   minHeight = 64,
   highlighted,
@@ -17,6 +18,7 @@ export default function ListRow({
   leading: React.ReactNode;
   title: string;
   subtitle?: React.ReactNode;
+  badge?: React.ReactNode;
   trailing?: React.ReactNode;
   minHeight?: 64 | 60;
   highlighted?: boolean;
@@ -29,9 +31,12 @@ export default function ListRow({
     <>
       {leading}
       <View style={styles.textBlock}>
-        <Text style={styles.title} numberOfLines={1}>
-          {title}
-        </Text>
+        <View style={styles.titleBlock}>
+          <Text style={styles.title} numberOfLines={1}>
+            {title}
+          </Text>
+          {badge}
+        </View>
         {!!subtitle &&
           (typeof subtitle === "string" ? (
             <Text style={styles.subtitle} numberOfLines={1}>
@@ -77,9 +82,15 @@ const createStyles = (theme: Theme) =>
     textBlock: {
       flex: 1,
     },
+    titleBlock: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: space[2],
+    },
     title: {
       ...typography.headline,
       color: theme.colors.textPrimary,
+      flexShrink: 1,
     },
     subtitle: {
       ...typography.subheadline,

@@ -222,6 +222,7 @@ Two gradient layers at the top of a place screen, height `size-glow` (420), behi
 - The subtitle can also be a component (EventRow, PlaylistRow, InvitationRow); that component styles its own text.
 - Optional `highlighted` background `bg-selected` (used for "just moved").
 - When the whole row opens something, it is one pressable with a chevron 18 in `text-secondary` as trailing.
+- Optional `badge` (LiveBadge) right after the title, `space-2` apart. A long title is cut with "…" first, so the badge stays visible.
 
 ### TrackRow
 - ListRow with Artwork 48.
@@ -237,8 +238,9 @@ Two gradient layers at the top of a place screen, height `size-glow` (420), behi
 
 ### EventRow, PlaylistRow
 - ListRow with a 48 tile (EventRow: calendar icon tile; PlaylistRow: Artwork of the first track, or the playlist tile).
-- EventRow text: name (+ LiveBadge when live), date · time · place in `subheadline`, "by host · VisibilityLabel" in `footnote`.
-- PlaylistRow: name, "N tracks · by owner · VisibilityLabel" in `footnote` ("1 track" for one). Lines below the name are `text-secondary`, one line each; the owner or host name is cut with "…" first so VisibilityLabel stays visible. The `footnote` lines start `space-1` below the line above them. Both lines of EventRow go in ListRow's `subtitle`, so the row grows taller than 64.
+- EventRow text: name (+ LiveBadge in `badge` when live); "{start} – {end} · {place}" in `subheadline`, with the dates and times from `formatDateTimeRange` ("Today 21:00 – 01:00 · Rooftop, Paris"); "by host · VisibilityLabel" in `footnote`. Start, end and place come together (one switch in Event settings): an event without them has no second line. Both lines go in ListRow's `subtitle`, `space-1` below the name, so the row grows taller than 64.
+- PlaylistRow: name, "N tracks · by owner · VisibilityLabel" in `footnote` ("1 track" for one), right under the name.
+- Lines below the name are `text-secondary`, one line each. The owner or host name is cut with "…" first so VisibilityLabel stays visible; a long place is cut at the end.
 - Trailing chevron; the row opens the event or playlist.
 
 ### InvitationRow
