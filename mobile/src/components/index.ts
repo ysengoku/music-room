@@ -1,6 +1,7 @@
 export { default as Button } from "./buttons/Button";
 export { default as IconButton } from "./buttons/IconButton";
 export { default as PlayButton } from "./buttons/PlayButton";
+export { default as ResendButton } from "./buttons/ResendButton";
 export { default as VoteButton } from "./buttons/VoteButton";
 
 // export { default as LinkRow } from "./composites/LinkRow";
@@ -28,7 +29,7 @@ export { default as UserRow } from "./display/UserRow";
 // export { default as ConfirmDialog } from "./feedback/ConfirmDialog";
 export { default as InvitationCard } from "./feedback/InvitationCard";
 export { default as Notice } from "./feedback/Notice";
-// export { default as StatusText } from "./feedback/StatusText";
+export { default as StatusText } from "./feedback/StatusText";
 
 // export { default as CheckboxRow } from "./inputs/CheckboxRow";
 // export { default as CodeField } from "./inputs/CodeField";

@@ -51,7 +51,7 @@ Change the account (email, password, Google link) and the profile (username, bio
 
 ### Components
 
-NavBar (title "Settings"), SettingsGroup ×4, ConfirmDialog, TextField, CodeField, PasswordField, PasswordChecklist, TextField (multiline, Bio), VisibilityControl ×3, Chip, Button (outline, text, destructive, disabled), StatusText (resend countdown).
+NavBar (title "Settings"), SettingsGroup ×4, ConfirmDialog, TextField, CodeField, PasswordField, PasswordChecklist, TextField (multiline, Bio), VisibilityControl ×3, Chip, Button (outline, text, destructive, disabled), ResendButton.
 
 ### Behavior
 
@@ -84,7 +84,7 @@ NavBar (title "Settings"), SettingsGroup ×4, ConfirmDialog, TextField, CodeFiel
 | Inside a group | — | `space-4` (16) between items |
 | Current email line | `subheadline` `text-secondary`, email in `text-primary` semibold | — |
 | New email + Send code | TextField + Button outline 44 in one row | `space-2` (8) between |
-| Pending block | hairline above, then text, CodeField, Verify (Button outline 44) + resend (StatusText) in one row, note `footnote` `text-secondary` | `space-3` (12) between parts |
+| Pending block | hairline above, then text, CodeField, Verify (Button outline 44) + ResendButton (no "Didn't get it?") in one row, note `footnote` `text-secondary` | `space-3` (12) between parts |
 | Change password | Button, full width (disabled until valid) | — |
 | Google row | "G" mark 32, status `body` + help `footnote` `text-secondary`, Button outline 44 "Link" | `space-3` (12) |
 | Profile items | Username / Bio + VisibilityControl / Music preferences + VisibilityControl / Friend list + VisibilityControl, with hairlines between | `space-5` (20) between items, 10 px between a field and its VisibilityControl |

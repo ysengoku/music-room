@@ -1,1 +1,1 @@
-export { formatDay, formatTime, formatDateTimeRange } from "./date";
+export { formatDay, formatTime, formatDateTimeRange, formatCountdown } from "./date";

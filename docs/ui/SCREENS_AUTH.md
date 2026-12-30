@@ -160,7 +160,7 @@ Verify the email address with a 6-digit code after sign-up. The same code entry 
 
 ### Components
 
-CodeField, Button (primary), StatusText (resend countdown).
+CodeField, Button (primary), ResendButton.
 
 ### Behavior
 
@@ -176,7 +176,7 @@ Uses the [shared auth layout](#shared-layout).
 | Title | `large-title` | `text-primary` | `space-2` below |
 | Lead text | `body` | `text-secondary`, the email in `text-primary` semibold | `space-6` below |
 | CodeField | — | — | — |
-| Resend line (StatusText) | — | — | `space-2` below the field |
+| Resend line (ResendButton, with "Didn't get it?") | — | — | `space-2` below the field |
 | Verify | Button primary | — | `space-4` (16) above |
 
 ### Copy
@@ -345,7 +345,7 @@ Enter the emailed code and choose a new password. The mockup shows every rule me
 
 ### Components
 
-CodeField, StatusText (resend countdown), PasswordField, PasswordChecklist, Button (primary).
+CodeField, ResendButton, PasswordField, PasswordChecklist, Button (primary).
 
 ### Behavior
 

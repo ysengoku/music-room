@@ -145,6 +145,13 @@ Two gradient layers at the top of a place screen, height `size-glow` (420), behi
 - States: not voted (outline heart, `text-secondary`, count `text-secondary`); voted (`fill` heart in `accent-text`, count `text-primary`); disabled (as not voted, not pressable).
 - Label "Vote, 12 votes" / "Remove vote, 12 votes"; pressed state in accessibility.
 
+### ResendButton
+- Resend link for a verification code: "Resend in m:ss" while it counts down, then "Resend". Text `footnote` semibold, `text-secondary` while counting (disabled), `brand-text` when it can be pressed. Hit area 44 tall (`hitSlop`).
+- Optional `message` before it, `footnote` `text-secondary`: "Didn't get it?" on the auth screens, none in Settings. Only the "Resend" part is pressable.
+- Takes `availableAt` (a `Date` from the backend) and counts down to it once a second, so the time stays right after the app was in the background. The time is formatted by `formatCountdown` in `utils/date.ts`.
+- Calls `onResend`; the screen sends the request and passes the new `availableAt`. The backend also rejects requests that come too early.
+- Not a live region: it changes every second.
+
 ## 4. Inputs
 
 <img src="img/components/inputs.webp" alt="Inputs" width="600">
@@ -311,9 +318,10 @@ Note: red-3 and amber-3 have no semantic tokens yet. Add them (for example `bg-d
 - Role alertdialog, labelled by the title and described by the message. Focus moves into the dialog when it opens (to the cancel button) and returns to where it was when it closes; focus stays inside while it is open.
 
 ### StatusText
-- One line in `footnote` `text-secondary`: result count, "Loading more…", empty state, resend countdown.
+- One line in `footnote` `text-secondary`: result count, "Loading more…", empty state.
 - Success variant ("Available"): check icon `icon-size-label` (16) + `success-text`.
 - Result counts and "Loading more…" are a status live region.
+- The "Resend countdown" sample in the image above is not a StatusText: see [ResendButton](#resendbutton).
 
 ### ActivityLine
 - Arrows icon `icon-size-inline` (14) + "{track} moved by {user} just now", `footnote` `brand-text`. Live region (polite).

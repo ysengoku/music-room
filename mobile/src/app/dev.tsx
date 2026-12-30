@@ -21,8 +21,10 @@ import {
   PlayButton,
   PlaylistCard,
   PlaylistRow,
+  ResendButton,
   Screen,
   SectionHeader,
+  StatusText,
   Tag,
   TrackRow,
   UserRow,
@@ -61,6 +63,7 @@ export default function DevScreen() {
 }
 
 function ComponentsShowcase() {
+  const [resendAt, setResendAt] = useState(() => new Date(Date.now() + 5 * 1000));
   const [playing, setPlaying] = useState(false);
   const [voted, setVoted] = useState(false);
   const [inList, setInList] = useState(false);
@@ -79,6 +82,15 @@ function ComponentsShowcase() {
             <PlayButton size={44} playing={playing} onPress={() => setPlaying(!playing)} />
           </View>
           <VoteButton voted={voted} voteCount={12} onPress={() => setVoted(!voted)} />
+          <ResendButton
+            availableAt={resendAt}
+            onResend={() => setResendAt(new Date(Date.now() + 65 * 1000))}
+            message="Didn't get it?"
+          />
+          <ResendButton
+            availableAt={resendAt}
+            onResend={() => setResendAt(new Date(Date.now() + 65 * 1000))}
+          />
         </Section>
 
         <Divider />
@@ -308,6 +320,13 @@ function ComponentsShowcase() {
               onAccept={() => {}}
               onDecline={() => {}}
             />
+          </Subsection>
+
+          <Subsection title="Status text">
+            <StatusText message="12 results" live />
+            <StatusText message="Loading more…" live />
+            <StatusText message="No events yet." />
+            <StatusText variant="success" message="Available" />
           </Subsection>
         </Section>
 
