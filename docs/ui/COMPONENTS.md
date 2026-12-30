@@ -126,7 +126,7 @@ Two gradient layers at the top of a place screen, height `size-glow` (420), behi
 - Pressed: `opacity-pressed`.
 
 ### IconButton
-- 44 × 44 round hit area, icon 24 (20 for remove / decline in rows), color `text-primary` in headers and `text-secondary` in rows.
+- Round, icon centered. Variants: `header` (44, icon 24, `text-primary`), `row` (44, icon 20, `text-secondary`; remove / decline in rows), `chip` (32 visible with a 44 hit area, icon `icon-size-label` 16, `text-secondary`; the × in a Chip).
 - Always has an accessibility label.
 - Disabled: `opacity-disabled`.
 - Hover (web): `bg-subtle` circle behind the icon.
@@ -276,7 +276,7 @@ Two gradient layers at the top of a place screen, height `size-glow` (420), behi
 - Read-only value. Height 36, pill, fill `bg-subtle`, label `subheadline` `text-primary`.
 
 ### Add genre
-- Not a separate component: Button `text` with a plus icon `icon-size-label` (16) ("Add genre").
+- Not a separate component: Button `text` with a plus icon ("Add genre"). The icon is `icon-size-xxs` (18), like every icon in a Button.
 
 ### LiveBadge
 - Height 20, pill, fill `accent`, a 6 px white dot and "Live" in `caption` bold, `text-on-action`.

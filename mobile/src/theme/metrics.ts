@@ -18,6 +18,7 @@ export const radius = {
 } as const;
 
 export const size = {
+  chip: 36,
   hit: 44,
   button: 48,
   artwork: 48,

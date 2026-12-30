@@ -312,6 +312,7 @@ Use these to change only the weight of a text style (for example, "label bold" o
  
 | Token | Value | Usage |
 |---|---|---|
+| `size-chip` | 36px | Height of a Chip and a Tag. |
 | `size-hit` | 44px | Minimum touch target for every control. |
 | `size-button` | 48px | Height of primary and outline buttons. |
 | `size-artwork` | 48px | Track artwork in list rows. |
@@ -327,7 +328,7 @@ Use these to change only the weight of a text style (for example, "label bold" o
 | Token | Value | Usage |
 |---|---|---|
 | `icon-size-inline` | 14px | Icons inside a line of `footnote` text: VisibilityLabel, the eye in an info Notice, the arrows in ActivityLine. |
-| `icon-size-label` | 16px | Icons next to a label: PasswordChecklist rules, the eye in VisibilityControl, the × in a Chip, the plus in "Add genre", the check in StatusText, the type label in MediaHeader. |
+| `icon-size-label` | 16px | Icons next to a label: PasswordChecklist rules, the eye in VisibilityControl, the × in a Chip, the check in StatusText, the type label in MediaHeader. |
 | `icon-size-xxs` | 18px | Leading icon in buttons, the mini-player play button, the clear button in search fields. |
 | `icon-size-xs` | 20px | Remove and decline buttons in rows, inline messages. |
 | `icon-size-sm` | 22px | Tab bar, the search icon in search fields. |

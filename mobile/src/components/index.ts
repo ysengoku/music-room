@@ -13,14 +13,14 @@ export { default as VoteButton } from "./buttons/VoteButton";
 
 export { default as Artwork } from "./display/Artwork";
 export { default as Avatar } from "./display/Avatar";
-// export { default as Chip } from "./display/Chip";
+export { default as Chip } from "./display/Chip";
 export { default as EventRow } from "./display/EventRow";
 export { default as FriendTile } from "./display/FriendTile";
 export { default as InvitationRow } from "./display/InvitationRow";
 export { default as LiveBadge } from "./display/LiveBadge";
 export { default as PlaylistCard } from "./display/PlaylistCard";
 export { default as PlaylistRow } from "./display/PlaylistRow";
-// export { default as Tag } from "./display/Tag";
+export { default as Tag } from "./display/Tag";
 export { default as TrackRow } from "./display/TrackRow";
 export { default as UserRow } from "./display/UserRow";
 

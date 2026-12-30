@@ -7,18 +7,21 @@ import {
   Artwork,
   Avatar,
   Button,
+  Chip,
   Divider,
   EventRow,
   FriendTile,
   HorizontalList,
   InvitationRow,
   LargeTitleHeader,
+  LiveBadge,
   NavBar,
   PlayButton,
   PlaylistCard,
   PlaylistRow,
   Screen,
   SectionHeader,
+  Tag,
   TrackRow,
   UserRow,
   VoteButton,
@@ -92,6 +95,14 @@ function ComponentsShowcase() {
         <Divider />
 
         <Section title="Display">
+          <Subsection title="Chip, Tag, Live Badge">
+            <View style={{ flexDirection: "row", gap: 8 }}>
+              <Chip label="House" onRemove={() => {}} />
+              <Tag label="Jazz" />
+              <LiveBadge />
+            </View>
+          </Subsection>
+
           <Subsection title="Artwork">
             <View style={{ flexDirection: "row", gap: 8 }}>
               <Artwork size={40} />

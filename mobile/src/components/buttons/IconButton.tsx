@@ -4,31 +4,45 @@ import type { Icon } from "phosphor-react-native";
 import { iconSize, opacity, radius, size, useTheme } from "@/theme";
 import PressableBase from "../primitives/PressableBase";
 
+type IconButtonVariant = "header" | "row" | "chip";
+
+const CHIP_BUTTON_SIZE = 32;
+const variantStyle: Record<IconButtonVariant, { box: number; icon: number }> = {
+  header: { box: size.hit, icon: iconSize.md },
+  row: { box: size.hit, icon: iconSize.xs },
+  chip: { box: CHIP_BUTTON_SIZE, icon: iconSize.label },
+};
+
 export default function IconButton({
   icon: IconComponent,
   label,
   onPress,
-  variant,
+  variant = "header",
   disabled,
 }: {
   icon: Icon;
   label: string;
   onPress: () => void;
-  variant?: "header" | "row";
+  variant?: IconButtonVariant;
   disabled?: boolean;
 }) {
   const theme = useTheme();
 
   return (
     <PressableBase
-      style={[styles.iconButtonContainer, disabled && styles.iconButtonDisabled]}
+      style={[
+        styles.iconButtonContainer,
+        { width: variantStyle[variant].box, height: variantStyle[variant].box },
+        disabled && styles.iconButtonDisabled,
+      ]}
       onPress={onPress}
       disabled={disabled}
       aria-label={label}
+      hitSlop={(size.hit - variantStyle[variant].box) / 2}
     >
       <IconComponent
-        size={variant === "row" ? iconSize.xs : iconSize.md}
-        color={variant === "row" ? theme.colors.textSecondary : theme.colors.textPrimary}
+        size={variantStyle[variant].icon}
+        color={variant === "header" ? theme.colors.textPrimary : theme.colors.textSecondary}
       />
     </PressableBase>
   );
@@ -36,8 +50,6 @@ export default function IconButton({
 
 const styles = StyleSheet.create({
   iconButtonContainer: {
-    width: size.hit,
-    height: size.hit,
     borderRadius: radius.pill,
     alignItems: "center",
     justifyContent: "center",
