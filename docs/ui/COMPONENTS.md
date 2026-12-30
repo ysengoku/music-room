@@ -312,10 +312,11 @@ Note: red-3 and amber-3 have no semantic tokens yet. Add them (for example `bg-d
 - Our own modal, used on iOS, Android and web alike (not the platform alert or `window.confirm()`), so it looks and behaves the same everywhere.
 - Built on React Native's `Modal` (transparent, fade animation), which also works on the web.
 - Backdrop: full screen, black at 60% opacity. Tapping the backdrop or pressing Escape (web) is the same as the cancel button.
-- Card: centered, width 320 (max 480 on wide web), `bg-surface`, `radius-xl`, padding `space-6` (24), `shadow-sheet`.
+- Card: centered, width 320 on every platform, `bg-surface`, `radius-xl`, padding `space-6` (24), `shadow-sheet`.
 - Title `title-3` `text-primary`; message `subheadline` `text-secondary`, `space-3` (12) below it.
-- Two buttons side by side, size 44: cancel as Button outline (left), confirm on the right as Button destructive for destructive actions, otherwise Button primary.
-- Role alertdialog, labelled by the title and described by the message. Focus moves into the dialog when it opens (to the cancel button) and returns to where it was when it closes; focus stays inside while it is open.
+- Two buttons side by side, size 44, each half the width, `space-2` (8) between them and `space-4` (16) below the message: cancel as Button outline (left), confirm on the right as Button destructive for destructive actions, otherwise Button primary.
+- Keep both labels short (two words at most, like "Keep editing" / "Discard"): longer labels wrap onto two lines.
+- Role alertdialog, labelled by the title; screen readers read the message next. Focus moves into the dialog when it opens (web: to the cancel button; iOS and Android screen readers: to the title) and returns to where it was when it closes; focus stays inside while it is open. `Modal` does the focus handling; the backdrop is hidden from focus and screen readers.
 
 ### StatusText
 - One line in `footnote` `text-secondary`: result count, "Loading more…", empty state.

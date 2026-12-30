@@ -8,6 +8,7 @@ import {
   Avatar,
   Button,
   Chip,
+  ConfirmDialog,
   Divider,
   EventRow,
   FriendTile,
@@ -67,6 +68,7 @@ function ComponentsShowcase() {
   const [playing, setPlaying] = useState(false);
   const [voted, setVoted] = useState(false);
   const [inList, setInList] = useState(false);
+  const [dialog, setDialog] = useState<"destructive" | "primary" | null>(null);
 
   return (
     <Screen scroll header={<NavBar title="Components" />}>
@@ -327,6 +329,43 @@ function ComponentsShowcase() {
             <StatusText message="Loading more…" live />
             <StatusText message="No events yet." />
             <StatusText variant="success" message="Available" />
+          </Subsection>
+
+          <Subsection title="Confirmation Dialog">
+            <Button
+              label="Open destructive"
+              variant="outline"
+              size={36}
+              onPress={() => setDialog("destructive")}
+            />
+            <Button
+              label="Open primary"
+              variant="outline"
+              size={36}
+              onPress={() => setDialog("primary")}
+            />
+            <ConfirmDialog
+              title="Discard changes?"
+              message="You have unsaved changes to your profile."
+              cancel={{ label: "Keep editing", onCancel: () => setDialog(null) }}
+              confirm={{
+                label: "Discard",
+                variant: "destructive",
+                onConfirm: () => setDialog(null),
+              }}
+              visible={dialog === "destructive"}
+            />
+            <ConfirmDialog
+              title="Make this playlist public?"
+              message="Anyone can find it and listen to it."
+              cancel={{ label: "Cancel", onCancel: () => setDialog(null) }}
+              confirm={{
+                label: "Make public",
+                variant: "primary",
+                onConfirm: () => setDialog(null),
+              }}
+              visible={dialog === "primary"}
+            />
           </Subsection>
         </Section>
 
