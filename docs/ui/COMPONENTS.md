@@ -298,8 +298,8 @@ Two gradient layers at the top of a place screen, height `size-glow` (420), behi
 Note: red-3 and amber-3 have no semantic tokens yet. Add them (for example `bg-danger`, `bg-warning`) when the Token reference is next updated.
 
 ### InvitationCard
-- Card `bg-surface`, `radius-lg`, padding 14. Text `subheadline`: inviter's name semibold, then what accepting allows.
-- Two buttons side by side, size 44: primary "Accept", outline "Decline".
+- Card `bg-surface`, `radius-lg`, padding `space-4` (16). Text `subheadline`: inviter's name semibold, then what accepting allows.
+- Two buttons side by side, size 44, each half the width, `space-4` apart: primary "Accept", outline "Decline".
 
 ### ConfirmDialog
 - Our own modal, used on iOS, Android and web alike (not the platform alert or `window.confirm()`), so it looks and behaves the same everywhere.

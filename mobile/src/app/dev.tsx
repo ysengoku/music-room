@@ -12,6 +12,7 @@ import {
   EventRow,
   FriendTile,
   HorizontalList,
+  InvitationCard,
   InvitationRow,
   LargeTitleHeader,
   LiveBadge,
@@ -125,16 +126,16 @@ function ComponentsShowcase() {
 
           <Subsection title="Avatar">
             <View style={{ flexDirection: "row", gap: 8 }}>
-              <Avatar size={26} username="Yuko" />
-              <Avatar size={26} username="Yuko" image={sampleImage} />
-              <Avatar size={40} username="Yuko" />
-              <Avatar size={40} username="Yuko" image={sampleImage} />
-              <Avatar size={56} username="Yuko" />
-              <Avatar size={56} username="Yuko" image={sampleImage} />
+              <Avatar size={26} username="Alice" />
+              <Avatar size={26} username="Alice" image={sampleImage} />
+              <Avatar size={40} username="Alice" />
+              <Avatar size={40} username="Alice" image={sampleImage} />
+              <Avatar size={56} username="Alice" />
+              <Avatar size={56} username="Alice" image={sampleImage} />
             </View>
             <View style={{ flexDirection: "row", gap: 8 }}>
-              <Avatar size={96} username="Yuko" />
-              <Avatar size={96} username="Yuko" image={sampleImage} />
+              <Avatar size={96} username="Alice" />
+              <Avatar size={96} username="Alice" image={sampleImage} />
             </View>
           </Subsection>
 
@@ -174,7 +175,7 @@ function ComponentsShowcase() {
 
           <Subsection title="User row">
             <UserRow
-              username="Yuko"
+              username="Alice"
               image={sampleImage}
               trailing={{ kind: "link", onPress: () => {} }}
             />
@@ -234,7 +235,7 @@ function ComponentsShowcase() {
               name="Sunday Chill"
               image={sampleImage}
               trackCount={8}
-              owner="Yuko"
+              owner="Alice"
               visibility="public"
               onPress={() => {}}
             />
@@ -244,14 +245,14 @@ function ComponentsShowcase() {
             <InvitationRow
               invitation={{ kind: "event", start: new Date(2027, 6, 30) }}
               name="Office Party"
-              host="Yuko"
+              host="Alice"
               onAccept={() => {}}
               onDecline={() => {}}
             />
             <InvitationRow
               invitation={{ kind: "playlist" }}
               name="Sunday Chill"
-              host="Yuko"
+              host="Alice"
               onAccept={() => {}}
               onDecline={() => {}}
             />
@@ -259,8 +260,8 @@ function ComponentsShowcase() {
 
           <Subsection title="User tile">
             <View style={{ flexDirection: "row", gap: 8 }}>
-              <FriendTile username="Yuko" image={sampleImage} onPress={() => {}} />
-              <FriendTile username="Yuko" onPress={() => {}} />
+              <FriendTile username="Alice" image={sampleImage} onPress={() => {}} />
+              <FriendTile username="Alice" onPress={() => {}} />
             </View>
           </Subsection>
 
@@ -297,6 +298,16 @@ function ComponentsShowcase() {
               }}
             />
             <Notice notice={{ kind: "info", lead: "View only. You cannot edit this playlist." }} />
+          </Subsection>
+
+          <Subsection title="Invitation card">
+            <InvitationCard inviter="Alice" kind="event" onAccept={() => {}} onDecline={() => {}} />
+            <InvitationCard
+              inviter="Alice"
+              kind="playlist"
+              onAccept={() => {}}
+              onDecline={() => {}}
+            />
           </Subsection>
         </Section>
 
