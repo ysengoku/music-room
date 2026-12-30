@@ -10,10 +10,12 @@ import {
   Divider,
   FriendTile,
   HorizontalList,
+  InvitationRow,
   LargeTitleHeader,
   NavBar,
   PlayButton,
   PlaylistCard,
+  PlaylistRow,
   Screen,
   SectionHeader,
   TrackRow,
@@ -172,6 +174,34 @@ function ComponentsShowcase() {
             <UserRow username="Milo" trailing={{ kind: "invite", onInvite: () => {} }} />
             <UserRow username="Mika" trailing={{ kind: "status", status: "Collaborator" }} />
             <UserRow username="Jun" trailing={{ kind: "remove", onRemove: () => {} }} />
+          </Subsection>
+
+          <Subsection title="Playlist row">
+            <PlaylistRow
+              name="Sunday Chill"
+              image={sampleImage}
+              trackCount={8}
+              owner="Yuko"
+              visibility="public"
+              onPress={() => {}}
+            />
+          </Subsection>
+
+          <Subsection title="Invitation row">
+            <InvitationRow
+              invitation={{ kind: "event", start: new Date(2027, 6, 30) }}
+              name="Office Party"
+              host="Yuko"
+              onAccept={() => {}}
+              onDecline={() => {}}
+            />
+            <InvitationRow
+              invitation={{ kind: "playlist" }}
+              name="Sunday Chill"
+              host="Yuko"
+              onAccept={() => {}}
+              onDecline={() => {}}
+            />
           </Subsection>
 
           <Subsection title="User tile">

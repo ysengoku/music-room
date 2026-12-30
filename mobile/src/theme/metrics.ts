@@ -30,6 +30,8 @@ export const size = {
 } as const;
 
 export const iconSize = {
+  inline: 14,
+  label: 16,
   xxs: 18,
   xs: 20,
   sm: 22,

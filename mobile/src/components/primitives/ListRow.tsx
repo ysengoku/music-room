@@ -16,7 +16,7 @@ export default function ListRow({
 }: {
   leading: React.ReactNode;
   title: string;
-  subtitle?: string;
+  subtitle?: React.ReactNode;
   trailing?: React.ReactNode;
   minHeight?: 64 | 60;
   highlighted?: boolean;
@@ -32,11 +32,14 @@ export default function ListRow({
         <Text style={styles.title} numberOfLines={1}>
           {title}
         </Text>
-        {!!subtitle && (
-          <Text style={styles.subtitle} numberOfLines={1}>
-            {subtitle}
-          </Text>
-        )}
+        {!!subtitle &&
+          (typeof subtitle === "string" ? (
+            <Text style={styles.subtitle} numberOfLines={1}>
+              {subtitle}
+            </Text>
+          ) : (
+            subtitle
+          ))}
       </View>
       {onPress ? (
         <CaretRightIcon size={iconSize.xxs} color={theme.colors.textSecondary} />

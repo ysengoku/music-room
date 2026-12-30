@@ -69,13 +69,23 @@ Icons come from [Phosphor](https://phosphoricons.com), installed with the packag
  
 - Default weight `regular` (a 1.5px line at 24px, rounded ends). Set it once with `IconContext.Provider`.
 - `fill` only for an "on" state: the active tab and the voted heart. Everything else stays `regular`. Don't use `thin`, `light`, `bold` or `duotone`.
-- Sizes: `icon-size-md` (24) by default, `icon-size-sm` (22) in the tab bar, `icon-size-xxs` (18) inside buttons. All sizes: see Icon sizes.
+- Sizes: `icon-size-md` (24) by default, `icon-size-sm` (22) in the tab bar, `icon-size-xxs` (18) inside buttons, `icon-size-label` (16) next to a label, `icon-size-inline` (14) inside a line of `footnote` text. All sizes: see Icon sizes.
 - Color: pass the text color of the context (`text-primary`, `text-secondary`, `brand-text`, `accent-text`). Icons have no colors of their own.
 - **No emoji**.
  
 ## Voice
  
 UI copy is English, sentence case, short and direct: “Suggest a track”, “Add genre”, “You can’t vote here.” Use “you/your”. Errors say what happened and what to do next. No exclamation marks on system messages.
+
+### Dates and times
+
+Format them with the helpers in `utils/date.ts`, never by hand, so every screen shows them the same way.
+
+- Day: "Today", "Tomorrow", otherwise "Fri 19 Dec". Add the year when it is not the current year: "Fri, 19 Dec 2027" (the format adds the comma).
+- Time: 24-hour, "21:00".
+- Day and time: "Today 21:00", "Fri 19 Dec 21:00".
+- Range shorter than 24 hours: one day, then both times with an en dash: "Fri 19 Dec 23:00 – 02:00". An end time earlier than the start means the next day.
+- Range of 24 hours or more: the day on both sides: "Fri 19 Dec 10:00 – Sun 21 Dec 18:00".
  
 ## Components
  
@@ -316,6 +326,8 @@ Use these to change only the weight of a text style (for example, "label bold" o
 
 | Token | Value | Usage |
 |---|---|---|
+| `icon-size-inline` | 14px | Icons inside a line of `footnote` text: VisibilityLabel, the eye in an info Notice, the arrows in ActivityLine. |
+| `icon-size-label` | 16px | Icons next to a label: PasswordChecklist rules, the eye in VisibilityControl, the × in a Chip, the plus in "Add genre", the check in StatusText, the type label in MediaHeader. |
 | `icon-size-xxs` | 18px | Leading icon in buttons, the mini-player play button, the clear button in search fields. |
 | `icon-size-xs` | 20px | Remove and decline buttons in rows, inline messages. |
 | `icon-size-sm` | 22px | Tab bar, the search icon in search fields. |

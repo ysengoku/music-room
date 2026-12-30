@@ -48,7 +48,7 @@ These rules apply to every component below.
 - SVG images (for example generated avatars later): `react-native-svg`.
 
 **Files**
-- Put each component in the folder of its category: `src/components/{layout,navigation,buttons,inputs,display,feedback,composites}/`. `primitives/` holds bases for other components (`PressableBase`); screens don't use them directly, so they are not exported from `index.ts`.
+- Put each component in the folder of its category: `src/components/{layout,navigation,buttons,inputs,display,feedback,composites}/`. `primitives/` holds bases for other components (`PressableBase`, `ListRow`, `Tile`); screens don't use them directly, so they are not exported from `index.ts`.
 - Export it from `src/components/index.ts`. Screens import from `@/components`; components import each other by relative path (to avoid import cycles).
 
 ---
@@ -162,7 +162,7 @@ Two gradient layers at the top of a place screen, height `size-glow` (420), behi
 
 ### PasswordChecklist
 - List under the new-password field, 4 px below it, 6 px between rows.
-- Rule row: icon 16 + text `footnote`. Met: check in `success-text`, text `text-secondary`. Not met: × in `danger-text`, text `text-primary` semibold. Each row also reads "(done)" / "(not yet)" for screen readers.
+- Rule row: icon `icon-size-label` (16) + text `footnote`. Met: check in `success-text`, text `text-secondary`. Not met: × in `danger-text`, text `text-primary` semibold. Each row also reads "(done)" / "(not yet)" for screen readers.
 - Hint: zxcvbn warning or suggestion in `footnote` `text-secondary`, only under "Not easy to guess", only while it is unmet and the field is not empty.
 - Updates as the user types; the list is a polite live region.
 
@@ -188,7 +188,7 @@ Two gradient layers at the top of a place screen, height `size-glow` (420), behi
 - Role: radio group; selected state on the selected segment.
 
 ### VisibilityControl
-- "Visible to" label with an eye icon 16 (`footnote`, `text-secondary`), then a 3-segment SegmentedControl: Private / Friends only / Public.
+- "Visible to" label with an eye icon `icon-size-label` (16) (`footnote`, `text-secondary`), then a 3-segment SegmentedControl: Private / Friends only / Public.
 - Placed under the field it controls.
 
 ### FilterTabs
@@ -219,12 +219,16 @@ Two gradient layers at the top of a place screen, height `size-glow` (420), behi
 - Base of every row. Leading slot, a text block (title + optional subtitle), trailing slot, hairline `border-subtle` below.
 - Padding: left `space-4` (16), top and bottom 8, right 8 (trailing controls carry their own 44 hit area). Gap between parts `space-3` (12). Min height 64 with a 48 leading image, 60 with a 40 avatar.
 - Title `headline` `text-primary`, one line. Subtitle `subheadline` `text-secondary`, one line.
+- The subtitle can also be a component (EventRow, PlaylistRow, InvitationRow); that component styles its own text.
 - Optional `highlighted` background `bg-selected` (used for "just moved").
 - When the whole row opens something, it is one pressable with a chevron 18 in `text-secondary` as trailing.
 
 ### TrackRow
 - ListRow with Artwork 48.
 - Trailing by context: VoteButton (Event); remove IconButton (trash) + drag handle (Playlist editor); Button outline 36 "Add" or "In list" with a check in `text-secondary` (Add track); nothing (view only).
+- Drag handle: not an IconButton. A PressableBase `space-1` after the trash button, with a 44 hit area and `DotsSixVertical` `icon-size-xs` in `text-secondary`; the drag starts when it is pressed (`onPressIn`), and the list moves the row.
+- "In list": a check `icon-size-xxs` and the words in `subheadline` `text-secondary`, right padding `space-2`. Not pressable.
+- Labels: "Remove {track}", "Reorder {track}", "Add {track}".
 - Highlighted while it was just moved by someone else.
 
 ### UserRow
@@ -233,17 +237,20 @@ Two gradient layers at the top of a place screen, height `size-glow` (420), behi
 
 ### EventRow, PlaylistRow
 - ListRow with a 48 tile (EventRow: calendar icon tile; PlaylistRow: Artwork of the first track, or the playlist tile).
-- EventRow text: name (+ LiveBadge when live), date · time · place, "by host · VisibilityLabel". PlaylistRow: name, "N tracks · by owner · VisibilityLabel".
+- EventRow text: name (+ LiveBadge when live), date · time · place in `subheadline`, "by host · VisibilityLabel" in `footnote`.
+- PlaylistRow: name, "N tracks · by owner · VisibilityLabel" in `footnote` ("1 track" for one). Lines below the name are `text-secondary`, one line each; the owner or host name is cut with "…" first so VisibilityLabel stays visible. The `footnote` lines start `space-1` below the line above them. Both lines of EventRow go in ListRow's `subtitle`, so the row grows taller than 64.
 - Trailing chevron; the row opens the event or playlist.
 
 ### InvitationRow
-- ListRow with a tile in `bg-selected` / `brand-text`, name, "{user} invited you · {date}" (or "invited you to edit").
-- Trailing: Button outline 36 "Accept" + IconButton decline.
+- ListRow with a 48 Tile in the `brand` tone: calendar icon for an event, list icon for a playlist.
+- Text: name, then in `footnote` `text-secondary`: the date, then "{user} invited you" on the next line (event), or "{user} invited you to edit" (playlist, no date). One line each, `space-1` below the name, so the row grows taller than 64 for an event.
+- Trailing: Button outline 36 "Accept" + IconButton decline. Labels "Accept invitation to {name}", "Decline invitation to {name}".
 
 ### Artwork
 - Square, sizes 40 (`size-artwork-mini`), 48 (`size-artwork`), 120, 334. Radius `radius-md` up to 48, `radius-lg` at 120, `radius-xl` at 334.
 - With an image: the image, cover-cropped. Without: `bg-subtle` tile with a music-note icon in `text-secondary`, icon `icon-size-xxs` at 40, `icon-size-xs` at 48, `icon-size-xl` at 120, `icon-size-xxl` at 334. Playlist tile (no artwork): list icon.
 - Decorative in rows (hidden from accessibility); labelled on the Player.
+- Built on Tile (`primitives/`): the square with the size rules above and a centered icon, in a `tone`: `default` (`bg-subtle` / `text-secondary`), `brand` (`bg-selected` / `brand-text`, InvitationRow) or `action` (`gradient-action` / `text-on-action`, MiniPlayer). Artwork puts its image inside the Tile; EventRow and InvitationRow use the Tile directly.
 
 ### Avatar
 - Circle, sizes 26, 40, 56, 96.
@@ -252,28 +259,28 @@ Two gradient layers at the top of a place screen, height `size-glow` (420), behi
 - Decorative (hidden from accessibility): the name is always shown next to it.
 
 ### HorizontalList
-- Horizontally scrolling row, side padding `space-4`, `space-3` between tiles, no visible scroll bar. Shows at most 10 items.
+- Horizontally scrolling row, side padding `space-4`, `space-3` between tiles, no visible scroll bar. Shows at most 10 items. Takes any tile through `data`, `renderItem` and `keyExtractor`.
 - FriendTile: Avatar 56, name `footnote` `text-primary` under it (`space-1` gap), width 64, one line. Pressable (opens the profile); hover goes to `opacity-hovered`.
-- PlaylistCard: Artwork 120 (playlist tile when there is no image), name `subheadline` semibold `text-primary` (one line), "N tracks" `footnote` `text-secondary`, `space-1` gap, width 120. Pressable (opens the playlist); hover goes to `opacity-hovered`.
+- PlaylistCard: Artwork 120 (playlist tile when there is no image), name `subheadline` semibold `text-primary` (one line), "N tracks" ("1 track" for one) `footnote` `text-secondary`, `space-1` gap, width 120. Pressable (opens the playlist); hover goes to `opacity-hovered`.
 
 ## 6. Chips and small labels
 
 <img src="img/components/chips-and-small-labels.webp" alt="Chips and small labels" width="600">
 
 ### Chip
-- Removable value. Height 36, pill, fill `bg-selected`, label `subheadline` `text-primary`, IconButton × 16 (32 visible, 44 hit) at the right in `text-secondary`. Label "Remove {value}".
+- Removable value. Height 36, pill, fill `bg-selected`, label `subheadline` `text-primary`, IconButton × `icon-size-label` (16; 32 visible, 44 hit) at the right in `text-secondary`. Label "Remove {value}".
 
 ### Tag
 - Read-only value. Height 36, pill, fill `bg-subtle`, label `subheadline` `text-primary`.
 
 ### Add genre
-- Not a separate component: Button `text` with a plus icon 16 ("Add genre").
+- Not a separate component: Button `text` with a plus icon `icon-size-label` (16) ("Add genre").
 
 ### LiveBadge
 - Height 20, pill, fill `accent`, a 6 px white dot and "Live" in `caption` bold, `text-on-action`.
 
 ### VisibilityLabel
-- Globe (Public) or lock (Private) icon 14 with the word, `footnote` `text-secondary`. Inline in secondary lines.
+- Globe (Public) or lock (Private) icon `icon-size-inline` (14) with the word (`space-1` gap), `footnote` `text-secondary`. Inline in secondary lines.
 
 ## 7. Feedback
 
@@ -282,7 +289,7 @@ Two gradient layers at the top of a place screen, height `size-glow` (420), behi
 ### Notice
 - Inline message: icon 20 + text `subheadline`, padding 12 / 14, `radius-md`.
 - `error`: `danger-text` on red-3. `warning`: `warning-text` on amber-3. Bold lead sentence, then the explanation.
-- `info`: no background, eye icon 14 + `footnote` `text-secondary`.
+- `info`: no background, eye icon `icon-size-inline` (14) + `footnote` `text-secondary`.
 - Error uses the alert role; warning and info are plain text.
 
 Note: red-3 and amber-3 have no semantic tokens yet. Add them (for example `bg-danger`, `bg-warning`) when the Token reference is next updated.
@@ -302,11 +309,11 @@ Note: red-3 and amber-3 have no semantic tokens yet. Add them (for example `bg-d
 
 ### StatusText
 - One line in `footnote` `text-secondary`: result count, "Loading more…", empty state, resend countdown.
-- Success variant ("Available"): check icon 16 + `success-text`.
+- Success variant ("Available"): check icon `icon-size-label` (16) + `success-text`.
 - Result counts and "Loading more…" are a status live region.
 
 ### ActivityLine
-- Arrows icon 14 + "{track} moved by {user} just now", `footnote` `brand-text`. Live region (polite).
+- Arrows icon `icon-size-inline` (14) + "{track} moved by {user} just now", `footnote` `brand-text`. Live region (polite).
 
 ### Divider
 - Hairline: 1 px `border-subtle`.
@@ -318,7 +325,7 @@ Note: red-3 and amber-3 have no semantic tokens yet. Add them (for example `bg-d
 
 ### MediaHeader
 - Header of Event and Playlist screens. Transparent; the screen's GlowBackground shows behind it.
-- Type label: icon 16 + `label-caps` `text-secondary` ("Event" with a calendar icon, "Playlist" with a list icon); LiveBadge next to it when live.
+- Type label: icon `icon-size-label` (16) + `label-caps` `text-secondary` ("Event" with a calendar icon, "Playlist" with a list icon); LiveBadge next to it when live.
 - Name `title-1`. Info line `subheadline` semibold `text-primary` (Event: date · time · place; Playlist: N tracks · duration). Owner line `subheadline` `text-secondary`.
 - Playlist variant: Artwork 120 (or the playlist tile) at the left, text at the right; a Button outline "Play" (height 40) below.
 
