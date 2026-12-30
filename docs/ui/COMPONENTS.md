@@ -324,7 +324,7 @@ Note: red-3 and amber-3 have no semantic tokens yet. Add them (for example `bg-d
 - The "Resend countdown" sample in the image above is not a StatusText: see [ResendButton](#resendbutton).
 
 ### ActivityLine
-- Arrows icon `icon-size-inline` (14) + "{track} moved by {user} just now", `footnote` `brand-text`. Live region (polite).
+- Used only on the Playlist screen, so it lives in `features/playlists/`, not in `components/`. Spec: [SCREENS_PLAYLISTS.md, Playlist](SCREENS_PLAYLISTS.md#playlist), Behavior.
 
 ### Divider
 - Hairline: 1 px `border-subtle`.

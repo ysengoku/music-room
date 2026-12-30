@@ -141,7 +141,7 @@ IconButton (back, settings), MediaHeader (playlist variant, with Button outline 
 - **Remove:** the trash button removes the track at once (to confirm: ask first with ConfirmDialog, or not).
 - **Add track:** opens Add track. New tracks go to the end of the list.
 - **Someone else's change:**
-  - The ActivityLine under "Tracks" says what happened ("{track} moved by {user} just now").
+  - ActivityLine (this screen only, `features/playlists/ActivityLine.tsx`): arrows icon `icon-size-inline` (14) + "{track} moved by {user} just now", `footnote` `brand-text`. Live region (polite).
   - The moved row is highlighted with `bg-selected` for 3 seconds.
   - If the user is dragging when a change arrives, their drop is applied to the updated list.
 - **Header info:** "{n} tracks · {duration}" updates with the list.
