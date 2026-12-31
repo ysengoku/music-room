@@ -65,8 +65,8 @@ Outer frame of every screen.
 - Background `bg-page`; safe-area padding top and bottom (no bottom padding inside the tabs: the TabBar has it).
 - Prop `glow`: when true, renders GlowBackground behind the content (place screens only; see DESIGN_SYSTEM.md, Principles, 2).
 - Scrolling content scrolls under a transparent top area; the glow scrolls away with the content.
-  - Prop `scroll`: the whole screen scrolls (ScrollView). The glow and the padding scroll with the content.
-  - Prop `list`: the child is a FlatList or SectionList that scrolls by itself. Screen adds no padding. Put ListHeader in `ListHeaderComponent`, and `paddingBottom` from `useScreenPadding` in `contentContainerStyle`. `glow` and `scroll` can't be used with `list`.
+  - Prop `scroll`: the whole screen scrolls (ScrollView). The glow and the padding scroll with the content. Taps on buttons reach them while the keyboard is open (`keyboardShouldPersistTaps="handled"`).
+  - Prop `list`: the child is a FlatList or SectionList that scrolls by itself. Screen adds no padding. Put ListHeader in `ListHeaderComponent`, and `paddingBottom` from `useScreenPadding` in `contentContainerStyle`. `glow` and `scroll` can't be used with `list`. If the screen has an input, also set `keyboardShouldPersistTaps="handled"` on the list, or the first tap on a button only closes the keyboard.
   - Prop `header`: a fixed top bar such as NavBar. It stays in place while the content scrolls, and takes the top safe-area padding. Works with `scroll` and `list` (ListHeader then adds no top padding).
   - Prop `miniPlayer`: shows the MiniPlayer under the content (Event and Playlist screens). It stays in place while the content scrolls; on mobile it sits right above the TabBar.
 
@@ -179,7 +179,7 @@ Two gradient layers at the top of a place screen, height `size-glow` (420), behi
 
 ### SearchField
 - Pill (`radius-pill`), height `size-hit` (44), fill `bg-raised`, 1.5 px `border-control`.
-- Search icon 22 at the left (`text-secondary`); a clear IconButton (× 18) at the right when it has a value.
+- Search icon 22 at the left (`text-secondary`); a clear IconButton (× 16) at the right when it has a value.
 - Placeholder says what is searched ("Search genres", "Search users by username").
 
 ### Switch

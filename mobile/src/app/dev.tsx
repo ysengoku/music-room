@@ -26,6 +26,7 @@ import {
   PlaylistRow,
   ResendButton,
   Screen,
+  SearchField,
   SectionHeader,
   StatusText,
   Tag,
@@ -75,6 +76,7 @@ function ComponentsShowcase() {
   const [bio, setBio] = useState("");
   const [password, setPassword] = useState("");
   const [code, setCode] = useState("");
+  const [keyword, setKeyword] = useState("");
 
   return (
     <Screen scroll header={<NavBar title="Components" />}>
@@ -403,6 +405,14 @@ function ComponentsShowcase() {
           <Subsection title="Code field">
             <CodeField value={code} onChangeText={setCode} />
             <CodeField value="123456" onChangeText={() => {}} error="Incorrect code" />
+          </Subsection>
+
+          <Subsection title="Search field">
+            <SearchField
+              value={keyword}
+              placeholder="Search users by username"
+              onChangeText={setKeyword}
+            />
           </Subsection>
         </Section>
 

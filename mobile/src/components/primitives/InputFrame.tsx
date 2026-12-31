@@ -66,6 +66,6 @@ const createStyles = (theme: Theme) =>
       outlineColor: theme.colors.focusRing,
     },
     leading: {
-      marginBlockStart: INPUT_HORIZONTAL_PADDING,
+      marginStart: INPUT_HORIZONTAL_PADDING,
     },
   });

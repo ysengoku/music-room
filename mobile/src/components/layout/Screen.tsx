@@ -36,7 +36,10 @@ export default function Screen({ children, glow, scroll, list, header, miniPlaye
     <View style={styles.root}>
       {header && <View style={{ paddingTop }}>{header}</View>}
       <ScreenHeaderContext.Provider value={header !== undefined}>
-        <Container style={styles.container}>
+        <Container
+          style={styles.container}
+          {...(scroll && { keyboardShouldPersistTaps: "handled" as const })}
+        >
           {glow && <GlowBackground />}
           <View
             style={[
