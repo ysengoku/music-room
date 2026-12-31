@@ -42,7 +42,7 @@ export { default as StatusText } from "./feedback/StatusText";
 // export { default as Slider } from "./inputs/Slider";
 // export { default as SortButton } from "./inputs/SortButton";
 // export { default as Switch } from "./inputs/Switch";
-// export { default as TextField } from "./inputs/TextField";
+export { default as TextField } from "./inputs/TextField";
 // export { default as VisibilityControl } from "./inputs/VisibilityControl";
 
 export { default as Divider } from "./layout/Divider";

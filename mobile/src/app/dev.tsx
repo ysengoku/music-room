@@ -27,6 +27,7 @@ import {
   SectionHeader,
   StatusText,
   Tag,
+  TextField,
   TrackRow,
   UserRow,
   VoteButton,
@@ -69,6 +70,7 @@ function ComponentsShowcase() {
   const [voted, setVoted] = useState(false);
   const [inList, setInList] = useState(false);
   const [dialog, setDialog] = useState<"destructive" | "primary" | null>(null);
+  const [bio, setBio] = useState("");
 
   return (
     <Screen scroll header={<NavBar title="Components" />}>
@@ -83,7 +85,6 @@ function ComponentsShowcase() {
             <PlayButton size={72} playing={playing} onPress={() => setPlaying(!playing)} />
             <PlayButton size={44} playing={playing} onPress={() => setPlaying(!playing)} />
           </View>
-          <VoteButton voted={voted} voteCount={12} onPress={() => setVoted(!voted)} />
           <ResendButton
             availableAt={resendAt}
             onResend={() => setResendAt(new Date(Date.now() + 65 * 1000))}
@@ -93,32 +94,18 @@ function ComponentsShowcase() {
             availableAt={resendAt}
             onResend={() => setResendAt(new Date(Date.now() + 65 * 1000))}
           />
+          <VoteButton voted={voted} voteCount={12} onPress={() => setVoted(!voted)} />
         </Section>
 
         <Divider />
 
-        <Section title="Navigation">
-          <LargeTitleHeader title="Large Title Header" />
-          <LargeTitleHeader
-            title="Large Title"
-            action={<Button size={36} label="Create" onPress={() => {}} icon={PlusIcon} />}
-          />
-          <SectionHeader label="Section Header" />
-          <SectionHeader label="Section Header" onSeeAll={() => {}} />
-          <SectionHeader label="Section Header" caption="Caption" />
+        <Section title="Composites">
+          <Text>Composites</Text>
         </Section>
 
         <Divider />
 
         <Section title="Display">
-          <Subsection title="Chip, Tag, Live Badge">
-            <View style={{ flexDirection: "row", gap: 8 }}>
-              <Chip label="House" onRemove={() => {}} />
-              <Tag label="Jazz" />
-              <LiveBadge />
-            </View>
-          </Subsection>
-
           <Subsection title="Artwork">
             <View style={{ flexDirection: "row", gap: 8 }}>
               <Artwork size={40} />
@@ -133,7 +120,6 @@ function ComponentsShowcase() {
               <Artwork size={120} image={sampleImage} />
             </View>
             <View style={{ alignItems: "center" }}>
-              <Artwork size={334} />
               <Artwork size={334} image={sampleImage} />
             </View>
           </Subsection>
@@ -151,6 +137,95 @@ function ComponentsShowcase() {
               <Avatar size={96} username="Alice" />
               <Avatar size={96} username="Alice" image={sampleImage} />
             </View>
+          </Subsection>
+
+          <Subsection title="Chip, Tag, Live Badge">
+            <View style={{ flexDirection: "row", gap: 8 }}>
+              <Chip label="House" onRemove={() => {}} />
+              <Tag label="Jazz" />
+              <LiveBadge />
+            </View>
+          </Subsection>
+
+          <Subsection title="Event row">
+            <EventRow
+              name="Friday Rooftop"
+              schedule={{
+                start: liveStart,
+                end: liveEnd,
+                place: "Rooftop, Paris",
+              }}
+              host="alex"
+              visibility="public"
+              isLive
+              onPress={() => {}}
+            />
+            <EventRow
+              name="Beach Sunset"
+              schedule={{
+                start: new Date(2027, 0, 9, 17, 0),
+                end: new Date(2027, 0, 9, 22, 0),
+                place: "Marseille",
+              }}
+              host="mika"
+              visibility="private"
+              isLive={false}
+              onPress={() => {}}
+            />
+            <EventRow
+              name="Office Party with a very very long name"
+              host="very_very_looooooong_username"
+              visibility="public"
+              isLive={false}
+              onPress={() => {}}
+            />
+          </Subsection>
+
+          <Subsection title="Friend Tile">
+            <View style={{ flexDirection: "row", gap: 8 }}>
+              <FriendTile username="Alice" image={sampleImage} onPress={() => {}} />
+              <FriendTile username="Alice" onPress={() => {}} />
+            </View>
+          </Subsection>
+
+          <Subsection title="Invitation row">
+            <InvitationRow
+              invitation={{ kind: "event", start: new Date(2027, 6, 30) }}
+              name="Office Party"
+              host="Alice"
+              onAccept={() => {}}
+              onDecline={() => {}}
+            />
+            <InvitationRow
+              invitation={{ kind: "playlist" }}
+              name="Sunday Chill"
+              host="Alice"
+              onAccept={() => {}}
+              onDecline={() => {}}
+            />
+          </Subsection>
+
+          <Subsection title="Playlist card">
+            <View style={{ flexDirection: "row", gap: 8 }}>
+              <PlaylistCard
+                name="Sunday chill"
+                image={sampleImage}
+                trackCount={5}
+                onPress={() => {}}
+              />
+              <PlaylistCard name="Christmas" trackCount={15} onPress={() => {}} />
+            </View>
+          </Subsection>
+
+          <Subsection title="Playlist row">
+            <PlaylistRow
+              name="Sunday Chill"
+              image={sampleImage}
+              trackCount={8}
+              owner="Alice"
+              visibility="public"
+              onPress={() => {}}
+            />
           </Subsection>
 
           <Subsection title="Track row">
@@ -209,129 +284,13 @@ function ComponentsShowcase() {
               trailing={{ kind: "remove", onRemove: () => {} }}
             />
           </Subsection>
-
-          <Subsection title="Event row">
-            <EventRow
-              name="Friday Rooftop"
-              schedule={{
-                start: liveStart,
-                end: liveEnd,
-                place: "Rooftop, Paris",
-              }}
-              host="alex"
-              visibility="public"
-              isLive
-              onPress={() => {}}
-            />
-            <EventRow
-              name="Beach Sunset"
-              schedule={{
-                start: new Date(2027, 0, 9, 17, 0),
-                end: new Date(2027, 0, 9, 22, 0),
-                place: "Marseille",
-              }}
-              host="mika"
-              visibility="private"
-              isLive={false}
-              onPress={() => {}}
-            />
-            <EventRow
-              name="Office Party with a very very long name"
-              host="very_very_looooooong_username"
-              visibility="public"
-              isLive={false}
-              onPress={() => {}}
-            />
-          </Subsection>
-
-          <Subsection title="Playlist row">
-            <PlaylistRow
-              name="Sunday Chill"
-              image={sampleImage}
-              trackCount={8}
-              owner="Alice"
-              visibility="public"
-              onPress={() => {}}
-            />
-          </Subsection>
-
-          <Subsection title="Invitation row">
-            <InvitationRow
-              invitation={{ kind: "event", start: new Date(2027, 6, 30) }}
-              name="Office Party"
-              host="Alice"
-              onAccept={() => {}}
-              onDecline={() => {}}
-            />
-            <InvitationRow
-              invitation={{ kind: "playlist" }}
-              name="Sunday Chill"
-              host="Alice"
-              onAccept={() => {}}
-              onDecline={() => {}}
-            />
-          </Subsection>
-
-          <Subsection title="User tile">
-            <View style={{ flexDirection: "row", gap: 8 }}>
-              <FriendTile username="Alice" image={sampleImage} onPress={() => {}} />
-              <FriendTile username="Alice" onPress={() => {}} />
-            </View>
-          </Subsection>
-
-          <Subsection title="Playlist card">
-            <View style={{ flexDirection: "row", gap: 8 }}>
-              <PlaylistCard
-                name="Sunday chill"
-                image={sampleImage}
-                trackCount={5}
-                onPress={() => {}}
-              />
-              <PlaylistCard name="Christmas" trackCount={15} onPress={() => {}} />
-            </View>
-          </Subsection>
-        </Section>
-
-        <Divider />
-
-        <Section title="Inputs">
-          <Text>Inputs</Text>
         </Section>
 
         <Divider />
 
         <Section title="Feedback">
           <Text>Feedback</Text>
-          <Subsection title="Notice">
-            <Notice notice={{ kind: "error", lead: "Incorrect email or password." }} />
-            <Notice
-              notice={{
-                kind: "warning",
-                lead: "You cannot vote here.",
-                explanation: "Votes count only within 200m of the venue, 20:00 - 02:00.",
-              }}
-            />
-            <Notice notice={{ kind: "info", lead: "View only. You cannot edit this playlist." }} />
-          </Subsection>
-
-          <Subsection title="Invitation card">
-            <InvitationCard inviter="Alice" kind="event" onAccept={() => {}} onDecline={() => {}} />
-            <InvitationCard
-              inviter="Alice"
-              kind="playlist"
-              onAccept={() => {}}
-              onDecline={() => {}}
-            />
-          </Subsection>
-
-          <Subsection title="Status text">
-            <StatusText message="12 results" live />
-            <StatusText message="Loading more…" live />
-            <StatusText message="No events yet." />
-            <StatusText variant="success" message="Available" />
-          </Subsection>
-
-          <Subsection title="Confirmation Dialog">
+          <Subsection title="Confirm Dialog">
             <Button
               label="Open destructive"
               variant="outline"
@@ -367,12 +326,59 @@ function ComponentsShowcase() {
               visible={dialog === "primary"}
             />
           </Subsection>
+
+          <Subsection title="Invitation card">
+            <InvitationCard inviter="Alice" kind="event" onAccept={() => {}} onDecline={() => {}} />
+            <InvitationCard
+              inviter="Alice"
+              kind="playlist"
+              onAccept={() => {}}
+              onDecline={() => {}}
+            />
+          </Subsection>
+
+          <Subsection title="Notice">
+            <Notice notice={{ kind: "error", lead: "Incorrect email or password." }} />
+            <Notice
+              notice={{
+                kind: "warning",
+                lead: "You cannot vote here.",
+                explanation: "Votes count only within 200m of the venue, 20:00 - 02:00.",
+              }}
+            />
+            <Notice notice={{ kind: "info", lead: "View only. You cannot edit this playlist." }} />
+          </Subsection>
+
+          <Subsection title="Status text">
+            <StatusText message="12 results" live />
+            <StatusText message="Loading more…" live />
+            <StatusText message="No events yet." />
+            <StatusText variant="success" message="Available" />
+          </Subsection>
         </Section>
 
         <Divider />
 
-        <Section title="Composites">
-          <Text>Composites</Text>
+        <Section title="Inputs">
+          <Text>Inputs</Text>
+          <Subsection title="Text field">
+            <TextField label="Email" placeholder="email@example.com" onChangeText={() => {}} />
+            <TextField
+              label="Email"
+              value="alice@example.com"
+              placeholder="email@example.com"
+              error="Invalid email"
+              onChangeText={() => {}}
+            />
+            <TextField
+              label="Bio"
+              placeholder="About you"
+              value={bio}
+              onChangeText={setBio}
+              multiline
+              maxLength={160}
+            />
+          </Subsection>
         </Section>
 
         <Divider />
@@ -406,6 +412,19 @@ function ComponentsShowcase() {
               />
             </View>
           </Subsection>
+        </Section>
+
+        <Divider />
+
+        <Section title="Navigation">
+          <LargeTitleHeader title="Large Title Header" />
+          <LargeTitleHeader
+            title="Large Title"
+            action={<Button size={36} label="Create" onPress={() => {}} icon={PlusIcon} />}
+          />
+          <SectionHeader label="Section Header" />
+          <SectionHeader label="Section Header" onSeeAll={() => {}} />
+          <SectionHeader label="Section Header" caption="Caption" />
         </Section>
 
         <Divider />
