@@ -7,12 +7,14 @@ import {
   Artwork,
   Avatar,
   Button,
+  CheckboxRow,
   Chip,
   CodeField,
   ConfirmDialog,
   DateTimeField,
   Divider,
   EventRow,
+  FilterButton,
   FriendTile,
   HorizontalList,
   InvitationCard,
@@ -30,7 +32,9 @@ import {
   Screen,
   SearchField,
   SectionHeader,
+  SortButton,
   StatusText,
+  Switch,
   Tag,
   TextField,
   TrackRow,
@@ -80,6 +84,9 @@ function ComponentsShowcase() {
   const [code, setCode] = useState("");
   const [keyword, setKeyword] = useState("");
   const [date, setDate] = useState(() => new Date());
+  const [limitVoting, setLimitVoting] = useState(false);
+  const [checked, setChecked] = useState(false);
+  const [sort, setSort] = useState<"recent" | "soonest">("recent");
 
   return (
     <Screen scroll header={<NavBar title="Components" />}>
@@ -437,6 +444,43 @@ function ComponentsShowcase() {
               placeholder="Search users by username"
               onChangeText={setKeyword}
             />
+          </Subsection>
+
+          <Subsection title="Switch">
+            <Switch
+              label="Limit voting to a place and time"
+              value={limitVoting}
+              onValueChange={setLimitVoting}
+            />
+            <Switch
+              label="A very long label that wraps onto a second line to check the layout"
+              value={true}
+              onValueChange={() => {}}
+            />
+          </Subsection>
+
+          <Subsection title="Sort button">
+            <View style={{ flexDirection: "row", gap: 16 }}>
+              <SortButton
+                options={[
+                  { value: "recent", label: "Recent" },
+                  { value: "soonest", label: "Starting soon" },
+                ]}
+                selected={sort}
+                onChange={setSort}
+              />
+            </View>
+          </Subsection>
+
+          <Subsection title="Filter button">
+            <View style={{ flexDirection: "row", gap: 16 }}>
+              <FilterButton label="Genre" onPress={() => {}} />
+              <FilterButton label="Genre" count={2} onPress={() => {}} />
+            </View>
+          </Subsection>
+
+          <Subsection title="Checkbox row">
+            <CheckboxRow label="Blues" checked={checked} onValueChange={setChecked} />
           </Subsection>
 
           <Subsection title="DateTime field">
