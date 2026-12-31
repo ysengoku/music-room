@@ -1,3 +1,14 @@
+export function formatDateTime(date: Date): string {
+  return new Intl.DateTimeFormat("en-GB", {
+    weekday: "short",
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  }).format(date);
+}
+
 export function formatDay(date: Date): string {
   const today = new Date();
   const tomorrow = new Date(today);

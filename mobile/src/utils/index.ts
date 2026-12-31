@@ -1,2 +1,8 @@
 export { fieldLabel } from "./accessibility";
-export { formatDay, formatTime, formatDateTimeRange, formatCountdown } from "./date";
+export {
+  formatDateTime,
+  formatDay,
+  formatTime,
+  formatDateTimeRange,
+  formatCountdown,
+} from "./date";

@@ -32,7 +32,7 @@ export { default as StatusText } from "./feedback/StatusText";
 
 // export { default as CheckboxRow } from "./inputs/CheckboxRow";
 export { default as CodeField } from "./inputs/CodeField";
-// export { default as DateTimeField } from "./inputs/DateTimeField";
+export { default as DateTimeField } from "./inputs/DateTimeField";
 // export { default as FilterButton } from "./inputs/FilterButton";
 // export { default as FilterTabs } from "./inputs/FilterTabs";
 export { default as PasswordChecklist, type PasswordRule } from "./inputs/PasswordChecklist";

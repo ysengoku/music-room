@@ -10,6 +10,7 @@ import {
   Chip,
   CodeField,
   ConfirmDialog,
+  DateTimeField,
   Divider,
   EventRow,
   FriendTile,
@@ -78,6 +79,7 @@ function ComponentsShowcase() {
   const [password, setPassword] = useState("");
   const [code, setCode] = useState("");
   const [keyword, setKeyword] = useState("");
+  const [date, setDate] = useState(() => new Date());
 
   return (
     <Screen scroll header={<NavBar title="Components" />}>
@@ -435,6 +437,10 @@ function ComponentsShowcase() {
               placeholder="Search users by username"
               onChangeText={setKeyword}
             />
+          </Subsection>
+
+          <Subsection title="DateTime field">
+            <DateTimeField label="Start" date={date} onChange={setDate} />
           </Subsection>
         </Section>
 

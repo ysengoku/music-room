@@ -4,7 +4,7 @@ import { colors, shadow } from "./colors";
 import { glow } from "./gradients";
 
 export function useTheme() {
-  const scheme = useColorScheme() === "light" ? "light" : "dark";
+  const scheme: "light" | "dark" = useColorScheme() === "light" ? "light" : "dark";
   return useMemo(
     () => ({
       scheme,
