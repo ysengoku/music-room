@@ -20,6 +20,7 @@ import {
   LiveBadge,
   NavBar,
   Notice,
+  PasswordChecklist,
   PasswordField,
   PlayButton,
   PlaylistCard,
@@ -399,6 +400,27 @@ function ComponentsShowcase() {
               onChangeText={() => {}}
               autoComplete="new-password"
               error="Use at least 8 characters"
+            />
+          </Subsection>
+
+          <Subsection title="Password checklist">
+            <PasswordChecklist
+              rules={[
+                { label: "At least 8 characters", met: true },
+                { label: "Doesn't include your username or email", met: true },
+                { label: "Not easy to guess", met: true },
+              ]}
+            />
+            <PasswordChecklist
+              rules={[
+                { label: "At least 8 characters", met: true },
+                { label: "Doesn't include your username or email", met: false },
+                {
+                  label: "Not easy to guess",
+                  met: false,
+                  hint: "This is similar to a commonly used password.",
+                },
+              ]}
             />
           </Subsection>
 
