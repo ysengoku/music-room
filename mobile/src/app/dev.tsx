@@ -8,6 +8,7 @@ import {
   Avatar,
   Button,
   Chip,
+  CodeField,
   ConfirmDialog,
   Divider,
   EventRow,
@@ -19,6 +20,7 @@ import {
   LiveBadge,
   NavBar,
   Notice,
+  PasswordField,
   PlayButton,
   PlaylistCard,
   PlaylistRow,
@@ -65,12 +67,14 @@ export default function DevScreen() {
 }
 
 function ComponentsShowcase() {
-  const [resendAt, setResendAt] = useState(() => new Date(Date.now() + 5 * 1000));
   const [playing, setPlaying] = useState(false);
+  const [resendAt, setResendAt] = useState(() => new Date(Date.now() + 5 * 1000));
   const [voted, setVoted] = useState(false);
   const [inList, setInList] = useState(false);
   const [dialog, setDialog] = useState<"destructive" | "primary" | null>(null);
   const [bio, setBio] = useState("");
+  const [password, setPassword] = useState("");
+  const [code, setCode] = useState("");
 
   return (
     <Screen scroll header={<NavBar title="Components" />}>
@@ -378,6 +382,27 @@ function ComponentsShowcase() {
               multiline
               maxLength={160}
             />
+          </Subsection>
+
+          <Subsection title="Password field">
+            <PasswordField
+              label="Password"
+              value={password}
+              onChangeText={setPassword}
+              autoComplete="current-password"
+            />
+            <PasswordField
+              label="New password"
+              value="short"
+              onChangeText={() => {}}
+              autoComplete="new-password"
+              error="Use at least 8 characters"
+            />
+          </Subsection>
+
+          <Subsection title="Code field">
+            <CodeField value={code} onChangeText={setCode} />
+            <CodeField value="123456" onChangeText={() => {}} error="Incorrect code" />
           </Subsection>
         </Section>
 

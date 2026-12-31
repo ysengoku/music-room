@@ -31,13 +31,13 @@ export { default as Notice } from "./feedback/Notice";
 export { default as StatusText } from "./feedback/StatusText";
 
 // export { default as CheckboxRow } from "./inputs/CheckboxRow";
-// export { default as CodeField } from "./inputs/CodeField";
+export { default as CodeField } from "./inputs/CodeField";
 // export { default as DateTimeField } from "./inputs/DateTimeField";
 // export { default as FilterButton } from "./inputs/FilterButton";
 // export { default as FilterTabs } from "./inputs/FilterTabs";
 // export { default as PasswordChecklist } from "./inputs/PasswordChecklist";
-// export { default as PasswordField } from "./inputs/PasswordField";
-// export { default as SearchField } from "./inputs/SearchField";
+export { default as PasswordField } from "./inputs/PasswordField";
+export { default as SearchField } from "./inputs/SearchField";
 // export { default as SegmentedControl } from "./inputs/SegmentedControl";
 // export { default as Slider } from "./inputs/Slider";
 // export { default as SortButton } from "./inputs/SortButton";

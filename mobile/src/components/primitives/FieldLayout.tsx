@@ -11,7 +11,7 @@ export default function FieldLayout({
   counter,
   children,
 }: {
-  label: string;
+  label?: string;
   error?: string;
   counter?: string;
   children: React.ReactNode;
@@ -20,9 +20,11 @@ export default function FieldLayout({
 
   return (
     <View>
-      <Text style={styles.label} aria-hidden>
-        {label}
-      </Text>
+      {!!label && (
+        <Text style={styles.label} aria-hidden>
+          {label}
+        </Text>
+      )}
       {children}
       {!!counter && <Text style={styles.counter}>{counter}</Text>}
       {!!error && (

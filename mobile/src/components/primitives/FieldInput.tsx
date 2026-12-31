@@ -13,7 +13,7 @@ export default function FieldInput({ style, ...props }: TextInputProps) {
     <TextInput
       placeholderTextColor={theme.colors.textSecondary}
       {...props}
-      style={[styles.input, props.multiline && styles.multiline]}
+      style={[styles.input, props.multiline && styles.multiline, style]}
     />
   );
 }
