@@ -33,6 +33,7 @@ import {
   Screen,
   SearchField,
   SectionHeader,
+  SegmentedControl,
   SortButton,
   StatusText,
   Switch,
@@ -43,6 +44,8 @@ import {
   VoteButton,
 } from "@/components";
 import { space, typography, useTheme } from "@/theme";
+import VisibilityControl from "@/features/profile/VisibilityControl";
+import type { ProfileVisibility } from "@/types";
 
 const sampleImage = "https://github.com/ysengoku.png";
 
@@ -87,6 +90,9 @@ function ComponentsShowcase() {
   const [code, setCode] = useState("");
   const [keyword, setKeyword] = useState("");
   const [date, setDate] = useState(() => new Date());
+  const [whoCanVote, setWhoCanVote] = useState<"everyone" | "invited">("everyone");
+  const [visibility, setVisibility] = useState("friends");
+  const [profileVisibility, setProfileVisibility] = useState<ProfileVisibility>("friends");
   const [limitVoting, setLimitVoting] = useState(false);
   const [checked, setChecked] = useState(false);
   const [filter, setFilter] = useState<"all" | "public" | "mine" | "invited">("all");
@@ -447,6 +453,36 @@ function ComponentsShowcase() {
               value={keyword}
               placeholder="Search users by username"
               onChangeText={setKeyword}
+            />
+          </Subsection>
+
+          <Subsection title="Segmented control">
+            <SegmentedControl
+              label="Who can vote"
+              segments={[
+                { value: "everyone", label: "Everyone" },
+                { value: "invited", label: "Invited only" },
+              ]}
+              selected={whoCanVote}
+              onChange={setWhoCanVote}
+            />
+            <SegmentedControl
+              label="Visible to"
+              segments={[
+                { value: "public", label: "Public" },
+                { value: "friends", label: "Friends only" },
+                { value: "private", label: "Private" },
+              ]}
+              selected={visibility}
+              onChange={setVisibility}
+            />
+          </Subsection>
+
+          <Subsection title="Visibility control">
+            <VisibilityControl
+              field="Bio"
+              selected={profileVisibility}
+              onChange={setProfileVisibility}
             />
           </Subsection>
 

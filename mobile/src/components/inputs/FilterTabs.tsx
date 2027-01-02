@@ -9,31 +9,6 @@ type FilterOption<T extends string> = {
   label: string;
 };
 
-type Styles = ReturnType<typeof createStyles>;
-
-function FilterTab({
-  label,
-  active,
-  onPress,
-  styles,
-}: {
-  label: string;
-  active: boolean;
-  onPress: () => void;
-  styles: Styles;
-}) {
-  return (
-    <PressableBase
-      style={[styles.tab, active && styles.tabSelected]}
-      onPress={onPress}
-      role="tab"
-      aria-selected={active}
-    >
-      <Text style={[styles.label, active && styles.labelSelected]}>{label}</Text>
-    </PressableBase>
-  );
-}
-
 export default function FilterTabs<T extends string>({
   options,
   selected,
@@ -47,15 +22,21 @@ export default function FilterTabs<T extends string>({
 
   return (
     <View style={styles.container} role="tablist">
-      {options.map((option) => (
-        <FilterTab
-          key={option.value}
-          label={option.label}
-          active={option.value === selected}
-          onPress={() => onChange(option.value)}
-          styles={styles}
-        />
-      ))}
+      {options.map((option) => {
+        const active = option.value === selected;
+
+        return (
+          <PressableBase
+            key={option.value}
+            style={[styles.tab, active && styles.tabSelected]}
+            onPress={() => onChange(option.value)}
+            role="tab"
+            aria-selected={active}
+          >
+            <Text style={[styles.label, active && styles.labelSelected]}>{option.label}</Text>
+          </PressableBase>
+        );
+      })}
     </View>
   );
 }

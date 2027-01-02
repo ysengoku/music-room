@@ -38,12 +38,11 @@ export { default as FilterTabs } from "./inputs/FilterTabs";
 export { default as PasswordChecklist, type PasswordRule } from "./inputs/PasswordChecklist";
 export { default as PasswordField } from "./inputs/PasswordField";
 export { default as SearchField } from "./inputs/SearchField";
-// export { default as SegmentedControl } from "./inputs/SegmentedControl";
+export { default as SegmentedControl, type Segments } from "./inputs/SegmentedControl";
 // export { default as Slider } from "./inputs/Slider";
 export { default as SortButton } from "./inputs/SortButton";
 export { default as Switch } from "./inputs/Switch";
 export { default as TextField } from "./inputs/TextField";
-// export { default as VisibilityControl } from "./inputs/VisibilityControl";
 
 export { default as Divider } from "./layout/Divider";
 export { default as GlowBackground } from "./layout/GlowBackground";

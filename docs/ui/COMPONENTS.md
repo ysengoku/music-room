@@ -195,8 +195,8 @@ Two gradient layers at the top of a place screen, height `size-glow` (420), behi
 - Role: radio group; selected state on the selected segment.
 
 ### VisibilityControl
+- Used only on the Settings screen, so it lives in `features/profile/`, not in `components/`. Placed under the field it controls: [SCREENS_SETTINGS_PROFILE.md, Settings](SCREENS_SETTINGS_PROFILE.md#settings), Layout.
 - "Visible to" label with an eye icon `icon-size-label` (16) (`footnote`, `text-secondary`), then a 3-segment SegmentedControl: Private / Friends only / Public.
-- Placed under the field it controls.
 
 ### FilterTabs
 - Text tabs in one row, `space-5` (20) apart, 44 tall, text `subheadline`. No hairline of its own: the row it sits in has one (see [SCREENS_EVENTS.md, Events, Layout](SCREENS_EVENTS.md#layout)).
@@ -302,8 +302,6 @@ Two gradient layers at the top of a place screen, height `size-glow` (420), behi
 - `info`: no background and no padding, so it lines up with the content around it. Eye icon `icon-size-inline` (14), one sentence in `footnote` `text-secondary`.
 - Content by `kind`: `{ kind: "error" | "warning"; lead; explanation? }` or `{ kind: "info"; lead }`.
 - Error uses the alert role; warning and info are plain text.
-
-Note: red-3 and amber-3 have no semantic tokens yet. Add them (for example `bg-danger`, `bg-warning`) when the Token reference is next updated.
 
 ### InvitationCard
 - Card `bg-surface`, `radius-lg`, padding `space-4` (16). Text `subheadline`: inviter's name semibold, then what accepting allows.
