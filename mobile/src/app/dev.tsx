@@ -15,6 +15,7 @@ import {
   Divider,
   EventRow,
   FilterButton,
+  FilterTabs,
   FriendTile,
   HorizontalList,
   InvitationCard,
@@ -74,6 +75,8 @@ export default function DevScreen() {
 }
 
 function ComponentsShowcase() {
+  const theme = useTheme();
+
   const [playing, setPlaying] = useState(false);
   const [resendAt, setResendAt] = useState(() => new Date(Date.now() + 5 * 1000));
   const [voted, setVoted] = useState(false);
@@ -86,6 +89,7 @@ function ComponentsShowcase() {
   const [date, setDate] = useState(() => new Date());
   const [limitVoting, setLimitVoting] = useState(false);
   const [checked, setChecked] = useState(false);
+  const [filter, setFilter] = useState<"all" | "public" | "mine" | "invited">("all");
   const [sort, setSort] = useState<"recent" | "soonest">("recent");
 
   return (
@@ -459,8 +463,25 @@ function ComponentsShowcase() {
             />
           </Subsection>
 
-          <Subsection title="Sort button">
-            <View style={{ flexDirection: "row", gap: 16 }}>
+          <Subsection title="Filter tabs & Sort button">
+            <View
+              style={{
+                flexDirection: "row",
+                justifyContent: "space-between",
+                borderBottomWidth: StyleSheet.hairlineWidth,
+                borderBottomColor: theme.colors.borderSubtle,
+              }}
+            >
+              <FilterTabs
+                options={[
+                  { value: "all", label: "All" },
+                  { value: "public", label: "Public" },
+                  { value: "mine", label: "Mine" },
+                  { value: "invited", label: "Invited" },
+                ]}
+                selected={filter}
+                onChange={setFilter}
+              />
               <SortButton
                 options={[
                   { value: "recent", label: "Recent" },

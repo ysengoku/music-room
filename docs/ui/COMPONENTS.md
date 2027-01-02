@@ -199,8 +199,9 @@ Two gradient layers at the top of a place screen, height `size-glow` (420), behi
 - Placed under the field it controls.
 
 ### FilterTabs
-- Text tabs in one row, `space-5` (20) apart, 44 tall, with a hairline `border-subtle` under the row.
-- Selected: `text-primary` semibold with a 2 px `brand` underline. Others: `text-secondary`.
+- Text tabs in one row, `space-5` (20) apart, 44 tall, text `subheadline`. No hairline of its own: the row it sits in has one (see [SCREENS_EVENTS.md, Events, Layout](SCREENS_EVENTS.md#layout)).
+- Selected: `text-primary` semibold with a 2 px `brand` underline at the bottom of the row. Others: `text-secondary`.
+- Role tablist; each tab has role tab with the selected state.
 
 ### SortButton
 - Current sort ("Recent") in `subheadline` `text-secondary` with a caret 16. Opens a menu of sort options.
