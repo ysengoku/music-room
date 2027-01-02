@@ -34,6 +34,7 @@ import {
   SearchField,
   SectionHeader,
   SegmentedControl,
+  Slider,
   SortButton,
   StatusText,
   Switch,
@@ -97,6 +98,7 @@ function ComponentsShowcase() {
   const [checked, setChecked] = useState(false);
   const [filter, setFilter] = useState<"all" | "public" | "mine" | "invited">("all");
   const [sort, setSort] = useState<"recent" | "soonest">("recent");
+  const [radius, setRadius] = useState(200);
 
   return (
     <Screen scroll header={<NavBar title="Components" />}>
@@ -538,6 +540,18 @@ function ComponentsShowcase() {
 
           <Subsection title="Checkbox row">
             <CheckboxRow label="Blues" checked={checked} onValueChange={setChecked} />
+          </Subsection>
+
+          <Subsection title="Slider">
+            <Slider
+              label="Radius"
+              value={radius}
+              onValueChange={setRadius}
+              min={50}
+              max={1000}
+              step={50}
+            />
+            <Text style={{ color: theme.colors.textSecondary }}>{radius} m</Text>
           </Subsection>
 
           <Subsection title="DateTime field">

@@ -39,7 +39,7 @@ export { default as PasswordChecklist, type PasswordRule } from "./inputs/Passwo
 export { default as PasswordField } from "./inputs/PasswordField";
 export { default as SearchField } from "./inputs/SearchField";
 export { default as SegmentedControl, type Segments } from "./inputs/SegmentedControl";
-// export { default as Slider } from "./inputs/Slider";
+export { default as Slider } from "./inputs/Slider";
 export { default as SortButton } from "./inputs/SortButton";
 export { default as Switch } from "./inputs/Switch";
 export { default as TextField } from "./inputs/TextField";
